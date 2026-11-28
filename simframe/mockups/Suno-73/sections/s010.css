@@ -25,8 +25,8 @@ html.noanim *, html.noanim *::before, html.noanim *::after { transition: none !i
    fill the shelf shows (.72 dark, .74 light), frosted at the top stop, clear glass at the bottom;
    .win.lightframe defines its own --win, so it is matched with the same weight. html.opaque pins every
    layer fully opaque again. */
-[data-mode="dark"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265 / calc(.72 * var(--fscale))); }
-[data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.97 0.004 265 / calc(.66 * var(--fscale))); }
+[data-mode="dark"] :is(.win, .win.lightframe), [data-mode="dark"] .win.lightframe { --win: oklch(0.208 0.006 265 / calc(.72 * var(--fscale))); }
+[data-mode="light"] :is(.win, .win.lightframe), [data-mode="light"] .win.lightframe { --win: oklch(0.97 0.004 265 / calc(.66 * var(--fscale))); }
 /* the islands' fill follows the frost slider inside windows too — the shell token was pinned on the window
    element without the factor, so the slider scaled only the blur, never the alpha */
 [data-mode="dark"] .win { --float: oklch(0.27 0.008 265 / calc(.78 * var(--fscale))); }
@@ -255,14 +255,19 @@ html:not(.opaque) body[data-mode="dark"] .win :is(.fbar, .flo, .mbar, .pop, .crp
   box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.4), inset 0 1.5px 0 oklch(1 0 0 / .26), inset 0 -1px 0 rgba(0,0,0,.45),
               inset 0 0 0 1px oklch(1 0 0 / .1), 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
 
-/* ═══ SunoOS 0.1: windows take the transparency ═══════════════════════════
+/* ═══ SunoOS 0.1: windows take the transparency ═════════════════════════════
    Layer 1 (the frame and the sidebar on it) follows the transparency rules in
-   every material now: the frost-in-light kit pinned an opaque --win at (0,2,1),
-   one point above the layered-window rule, so frost windows kept a solid frame
-   while the slider moved everything else. Matched weight-for-weight here, later
-   in the cascade. The rail (the one sidebar that paints its own fill, --side)
-   joins the same way — a hole in the frame's glass, no blur of its own, the
-   window's backdrop-filter already frosted what sits behind it.
+   every material now. The frame paints from --frame and BOTH kits pin it: solid
+   (the default material, remembered in the store) an opaque gradient at (0,3,1)
+   with --blur-win: none, frost a fixed translucent gradient at (0,2,1) the
+   slider never touched — so pinning --win moved nothing, and in the material
+   that ships by default windows could never be glass at all. When windows take
+   the transparency, the frame joins the same glass in either material: its own
+   alfas scale with the slider, the .win gate above already frosts what sits
+   behind it. Frost keeps its smoked frame in the light mode too (only the
+   island turns light); solid goes light, like its own kit. The rail (the one
+   sidebar that paints its own fill, --side) joins the same way — a hole in the
+   frame's glass, no blur of its own.
    The Appearance switch 'Windows take the transparency' mirrors solidwin on the
    root (cfSurf): pinned opaque frame and rail, no frame blur — windows keep
    their fill, rim and elevation, they just stop being glass. */
@@ -272,3 +277,14 @@ html:not(.opaque):not(.solidwin) [data-mode="light"] .rail { --side: oklch(0.962
 html.solidwin body[data-mode="dark"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265); }
 html.solidwin body[data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0.002 265); }
 html.solidwin body[data-mat="frost"][data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265); }
+/* the frame's own alfas scale with the slider, in either material; (0,4,2) —
+   above the solid kit's (0,3,1) and the frost kit's (0,2,1) — gated, so the two
+   "no window glass" states (Transparency off, or 'Windows take the transparency'
+   off) fall through to the pins below. Dark: the smoked frame both kits share.
+   Solid light: its own cool grey, translucent. Frost light keeps the smoked one. */
+html:not(.opaque):not(.solidwin) body[data-mode="dark"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.07), transparent 60%), linear-gradient(180deg, rgba(40,40,46,calc(.74 * var(--fscale))), rgba(22,22,26,calc(.82 * var(--fscale)))); }
+html:not(.opaque):not(.solidwin) body[data-mat="frost"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.07), transparent 60%), linear-gradient(180deg, rgba(40,40,46,calc(.74 * var(--fscale))), rgba(22,22,26,calc(.82 * var(--fscale)))); }
+html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.45), transparent 60%), linear-gradient(180deg, rgba(240,241,243,calc(.78 * var(--fscale))), rgba(230,232,236,calc(.84 * var(--fscale)))); }
+/* the two "no window glass" states get the solid kit's frame, no blur, in either material */
+html.opaque body[data-mode="dark"] .iwin, html.solidwin body[data-mode="dark"] .iwin { --frame: linear-gradient(180deg, #232428, #1c1d20); --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"] .iwin { --frame: #eceef1; --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
