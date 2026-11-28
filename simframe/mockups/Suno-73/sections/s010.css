@@ -299,3 +299,8 @@ html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"]
 .cfwin .cfside { padding-top: 8px; mask-image: none; }
 #cf-me { flex: none; }
 .cfwin .cfside .scr { margin-top: -10px; padding-top: 10px; mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 16px), transparent); }
+
+/* SunoOS 0.1: Tide's deck is part of the frame — its fill is --win, so the WINDOW dials already
+   scale its alpha and pin it solid when windows stay solid or transparency is off; the blur now
+   joins the frame's chain, scaled by --wbscale and off in the same two states. */
+html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
