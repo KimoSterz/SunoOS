@@ -73,9 +73,15 @@ html.opaque [data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0
    island's drop shadow reads as lift. Depot keeps its own margin-left: 0. */
 .isle { margin: 8px; }
 /* Photos: the picture fills the whole working field edge to edge, and the action island below is the dock's glass. */
-.viewer { padding: 0; }
+.viewer { padding: 0; overflow: hidden; }
 #w-photos .viewer.editing { padding-bottom: 0; }
-.viewer img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+/* the photo is contained — always fully visible, margins on one axis; the wheel's zoom and the pan ride on
+   this transform (fit = scale 1, so a window resize re-fits on its own; the buttons animate, the wheel and
+   the drag stay live) */
+.viewer img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; box-shadow: none; transform-origin: center; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.viewer img.panim { transition: transform .22s var(--ease); }
+.viewer.pzoomed img { cursor: grab; }
+.viewer.pzoomed.ppan img { cursor: grabbing; }
 .iwin .fbar { background: var(--float); }
 /* SunoOS 0.1: the Settings sidebar starts level with the content window, one breathing step lower — the
    first row sits 10px below the frame's top, so the scroll fade (which lives in the sidebar's own mask,

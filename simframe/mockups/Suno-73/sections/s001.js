@@ -291,7 +291,7 @@
   function photosBar() {
     const win = $('#w-photos'); if ($('#p-view')) $('#p-view').hidden = P.viewer != null; $('#p-main .viewer')?.remove(); $('#p-main .panel')?.remove(); win.classList.toggle('viewing', P.viewer != null); if (P.viewer == null) { P.edit = false; $('#p-ed')?.remove(); $('#p-bar').hidden = false; } pDet(); pCorner();
     if (pNarrow()) { if (P.viewer != null) { const set = pset(), at = set.findIndex(p => p.i === P.viewer), p = PHOTOS[P.viewer];
-        $('#p-main').insertAdjacentHTML('beforeend', `<div class="viewer${P.edit ? ' editing' : ''}"><div class="vt"><b>${esc(p.t)}</b><span>${esc(p.place)} · ${esc(DAYSUB[p.day])} · ${esc(p.time)}</span></div><img id="p-img" src="${p.src}" alt="${esc(p.t)}"${pStyle(P.edit ? P.ed : P.edits[p.i])}></div>`);
+        $('#p-main').insertAdjacentHTML('beforeend', `<div class="viewer${P.edit ? ' editing' : ''}"><div class="vt"><b>${esc(p.t)}</b><span>${esc(p.place)} · ${esc(DAYSUB[p.day])} · ${esc(p.time)}</span></div><img id="p-img" src="${p.src}" alt="${esc(p.t)}"${pStyle(P.edit ? P.ed : P.edits[p.i])} draggable="false"></div>`);
         if (P.edit) { P.px = ''; photosEditor(p); $('#p-bar').hidden = true; }
         else { const im = $('#p-main .viewer'); let x0 = null; im.onpointerdown = e => { x0 = e.clientX; }; im.onpointerup = e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null;
           if (Math.abs(dx) > 40) { const nx = set[at + (dx < 0 ? 1 : -1)]; if (nx) { P.viewer = nx.i; P.px = ''; photosBar(); } } else if (P.px) { P.px = ''; photosBar(); } else win.classList.toggle('pimm'); }; } }
@@ -306,15 +306,35 @@
       const q = $('#p-q'); q.oninput = () => { P.q = q.value; photosBody(); }; return;
     }
     const set = pset(), at = set.findIndex(p => p.i === P.viewer), p = PHOTOS[P.viewer];
-    $('#p-main').insertAdjacentHTML('beforeend', `<div class="viewer${P.edit ? ' editing' : ''}"><div class="vt"><b>${esc(p.t)}</b><span>${esc(p.place)} · ${esc(DAYSUB[p.day])} · ${esc(p.time)}</span></div><img id="p-img" src="${p.src}" alt="${esc(p.t)}"${pStyle(P.edit ? P.ed : P.edits[p.i])}></div>`);
+    $('#p-main').insertAdjacentHTML('beforeend', `<div class="viewer${P.edit ? ' editing' : ''}"><div class="vt"><b>${esc(p.t)}</b><span>${esc(p.place)} · ${esc(DAYSUB[p.day])} · ${esc(p.time)}</span></div><img id="p-img" src="${p.src}" alt="${esc(p.t)}"${pStyle(P.edit ? P.ed : P.edits[p.i])} draggable="false"></div>`);
+    pZoom(win);
     /* Edit grows the bar into the editor in place (SunoUI action center), never a side panel: the tool groups as a switch in its header,
        the chosen group's controls, then Revert, Cancel and Done. The photo sits above it. */
     photosEditor(p);
     const back = (PNAV.find(x => x && x[0] === P.view) || [0, 'Library'])[1];
     $('#p-bar').hidden = !!P.edit; if (P.edit) { pCorner(); return; }   /* the bar became the editor */
     /* The photo's own actions sit top right (Favorite, Share, Information, Edit, ···); the bar keeps what you do right now: back and step */
-    setBar($('#p-bar'), `<button class="bt pback" type="button" data-pclose title="Back to ${esc(back)}">${ic('chevron-left')}${esc(back)}</button>
+    setBar($('#p-bar'), `<button class="bt pback" type="button" data-pclose title="Back to ${esc(back)}">${ic('chevron-left')}${esc(back)}</button><button class="ib" type="button" data-pfit aria-label="Fit to window" title="Fit to window">${ic('minimize-2')}</button><button class="ib" type="button" data-p1to1 aria-label="Show at original size" title="Show at original size (100%)">${ic('percent')}</button>
       <span class="pager"><button class="ib" type="button" data-pstep="-1" ${at > 0 ? '' : 'disabled'} aria-label="Previous" title="Previous">${ic('chevron-left')}</button><span class="count">${at + 1} of ${set.length}</span><button class="ib" type="button" data-pstep="1" ${at < set.length - 1 ? '' : 'disabled'} aria-label="Next" title="Next">${ic('chevron-right')}</button></span>`);
+  }
+  /* Photos viewer zoom & pan: the photo is contained at scale 1 — always fully visible, margins on one axis.
+     The wheel zooms toward the cursor (1…8×, back to 1 snaps to fit), the bar offers Fit and 1:1, and once
+     zoomed the photo pans by press-and-hold drag. A fresh viewer (photo step, edit, close) starts at fit. */
+  function pZoom(win) {
+    const v = $('#p-main .viewer'), im = $('#p-img'); if (!v || !im || v.dataset.zoomBound) return; v.dataset.zoomBound = '1';
+    const Z = { z: 1, x: 0, y: 0, max: 8 };
+    const contain = () => { const ar = (im.naturalWidth || 1) / (im.naturalHeight || 1), w = v.clientWidth, h = v.clientHeight; return w / h > ar ? [h * ar, h] : [w, w / ar]; };
+    const clampPan = () => { const [rw, rh] = contain(), ow = Math.max(0, Z.z * rw - v.clientWidth) / 2, oh = Math.max(0, Z.z * rh - v.clientHeight) / 2; Z.x = Math.max(-ow, Math.min(ow, Z.x)); Z.y = Math.max(-oh, Math.min(oh, Z.y)); };
+    const draw = anim => { v.classList.toggle('pzoomed', Z.z > 1.001); if (anim) { im.classList.add('panim'); setTimeout(() => im.classList.remove('panim'), 260); } im.style.transform = `translate(${Z.x.toFixed(1)}px, ${Z.y.toFixed(1)}px) scale(${Z.z.toFixed(3)})`; };
+    v.addEventListener('wheel', e => { e.preventDefault(); const r = v.getBoundingClientRect(), cx = e.clientX - r.left - r.width / 2, cy = e.clientY - r.top - r.height / 2, nz = Math.max(1, Math.min(Z.max, Z.z * (e.deltaY < 0 ? 1.18 : 1 / 1.18)));
+      Z.x = cx - (cx - Z.x) * nz / Z.z; Z.y = cy - (cy - Z.y) * nz / Z.z; Z.z = nz; if (Z.z === 1) { Z.x = 0; Z.y = 0; } clampPan(); draw(false); }, { passive: false });
+    v.addEventListener('pointerdown', e => { if (Z.z <= 1 || e.button !== 0) return; e.preventDefault(); v.setPointerCapture(e.pointerId); v.classList.add('ppan'); const sx = e.clientX - Z.x, sy = e.clientY - Z.y;
+      const mv = ev => { Z.x = ev.clientX - sx; Z.y = ev.clientY - sy; clampPan(); draw(false); };
+      const up = () => { v.classList.remove('ppan'); v.removeEventListener('pointermove', mv); v.removeEventListener('pointerup', up); v.removeEventListener('pointercancel', up); };
+      v.addEventListener('pointermove', mv); v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up); });
+    new ResizeObserver(() => { clampPan(); draw(false); }).observe(v);   /* a resize keeps the whole photo in view: fit rides on contain, a zoomed pan is re-clamped */
+    win.pzoom = { fit: () => { Z.z = 1; Z.x = 0; Z.y = 0; clampPan(); draw(true); },
+      one: () => { const [rw] = contain(); Z.z = Math.max(1, Math.min(Z.max, (im.naturalWidth || 1) / (rw || 1))); Z.x = 0; Z.y = 0; clampPan(); draw(true); } };
   }
   function photosEditor(p) {
     const pedsl = (k, n) => `<div class="pedsl"><span><b>${n}</b><em data-pedv="${k}">${(P.ed[k] || 0) > 0 ? '+' : ''}${P.ed[k] || 0}</em></span><input type="range" min="-100" max="100" step="1" value="${P.ed[k] || 0}" data-ped="${k}" aria-label="${n}"></div>`;

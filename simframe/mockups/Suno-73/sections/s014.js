@@ -117,6 +117,8 @@
       if (hit('[data-palbum]')) { $('#lmenu')?.remove(); lToast(win, 'Added to Launch', { icon: 'folder-plus' }); return; }
       if (hit('[data-pdel]')) { $('#lmenu')?.remove(); const p = PHOTOS[P.viewer], s = pset(), at = s.indexOf(p), nx = s[at + 1] || s[at - 1]; p.del = true; P.viewer = nx ? nx.i : null; photosBar(); photosBody(); renderPhotos();
         lToast(win, 'Moved to Deleted', { icon: 'trash-2', undo: () => { p.del = false; P.viewer = p.i; renderPhotos(); } }); return; }
+      if (hit('[data-pfit]')) { win.pzoom?.fit(); return; }
+      if (hit('[data-p1to1]')) { win.pzoom?.one(); return; }
       const st = hit('[data-pstep]'); if (st) { const s = pset(), at = s.findIndex(p => p.i === P.viewer), nx = s[at + +st.dataset.pstep]; if (nx) { P.viewer = nx.i; photosBar(); } return; }
     }
     if (app === 'viola') {
