@@ -290,3 +290,11 @@ html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .iwin
 /* the two "no window glass" states get the solid kit's frame, no blur, in either material */
 html.opaque body[data-mode="dark"] .iwin, html.solidwin body[data-mode="dark"] .iwin { --frame: linear-gradient(180deg, #232428, #1c1d20); --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"] .iwin { --frame: #eceef1; --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* SunoOS 0.1: Settings — the search island moves into the sidebar (still an island, at its
+   top, above the account card), and the account card leaves the masked scroll so the top fade
+   never runs over it: the fade belongs to the list's scroll, not to the whole sidebar. */
+.cfwin .cfside { mask-image: none; }
+.cfwin .cfside .cfsrch { position: static; transform: none; width: auto; max-width: none; margin: 0 0 10px; flex: none; }
+#cf-me { flex: none; }
+.cfwin .cfside .scr { mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 16px), transparent); }

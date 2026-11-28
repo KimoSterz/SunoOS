@@ -591,7 +591,8 @@
   function cfSide() { const q = CFV.q.toLowerCase(), hits = q ? cfSearch(q) : null;
     const row = id => { const p = CFP[id], n = hits ? hits.filter(h => cfRoot(h.pg) === id).length : 0, on = !hits && cfRoot(CFV.pg) === id;
       return `<button class="si${on ? ' on' : ''}${hits && !n ? ' dim' : ''}" type="button" data-cfp="${id}">${ic(p.i)}<span class="lab">${esc(p.n)}</span>${hits ? lCount(n) : p.em ? `<em>${esc(p.em())}</em>` : ''}</button>`; };
-    $('#cf-nav').innerHTML = `<button class="cfme lacct${cfRoot(CFV.pg) === 'me' && !hits ? ' on' : ''}" type="button" data-cfp="me">${av('me', 34)}<span><b>Nick</b><em>Suno account</em></span>${ic('chevron-right')}</button>` + CFGRPS.map(([h, ids]) => `${h ? `<div class="sh">${h}</div>` : ''}${ids.map(row).join('')}`).join('');
+    $('#cf-me').innerHTML = `<button class="cfme lacct${cfRoot(CFV.pg) === 'me' && !hits ? ' on' : ''}" type="button" data-cfp="me">${av('me', 34)}<span><b>Nick</b><em>Suno account</em></span>${ic('chevron-right')}</button>`;
+    $('#cf-nav').innerHTML = CFGRPS.map(([h, ids]) => `${h ? `<div class="sh">${h}</div>` : ''}${ids.map(row).join('')}`).join('');
   }
   function cfMain() { const b = $('#cf-body'), w = $('#w-settings'); CFV.pk = {};
     if (CFV.q) { const hits = cfSearch(CFV.q.toLowerCase()), by = []; hits.forEach(h => { let g = by.find(x => x.pg === h.pg); if (!g) by.push(g = { pg: h.pg, r: [] }); if (h.r) g.r.push(h.r); });

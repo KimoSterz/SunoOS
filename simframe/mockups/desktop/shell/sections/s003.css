@@ -413,3 +413,14 @@
 .screen[data-theme="dark"][data-sv="line"] .row:not(.prot) .island.status.mat:hover,
 .screen[data-theme="dark"][data-sv="line"] .row:not(.prot) .island.status.mat.act {
   background: rgba(76,79,85,calc(.6 * var(--fscale))) !important; }
+
+/* SunoOS 0.1: the notification window (the card and the tray) rides the WINDOW dials like a
+   frame — fill alfas scale with --wfscale, blur with --wbscale; 'Windows take the transparency'
+   off (solidwin) or transparency off (opaque) give it the solid kit's face, no blur. The idle
+   lip stays a float, like the dock. */
+:host(:not(.opaque):not(.solidwin)) .screen[data-theme="dark"] .nl:is(.card, .tray) { --bg: oklch(0.208 0.006 265 / calc(.72 * var(--wfscale, 1))); --blur: blur(calc(24px * var(--wbscale, 1))) saturate(1.5); }
+:host(:not(.opaque):not(.solidwin)) .screen[data-mat="frost"] .nl:is(.card, .tray) { --bg: oklch(0.208 0.006 265 / calc(.72 * var(--wfscale, 1))); --blur: blur(calc(24px * var(--wbscale, 1))) saturate(1.5); }
+:host(:not(.opaque):not(.solidwin)) .screen[data-theme="light"]:not([data-mat="frost"]) .nl:is(.card, .tray) { --bg: oklch(0.97 0.004 265 / calc(.66 * var(--wfscale, 1))); --blur: blur(calc(24px * var(--wbscale, 1))) saturate(1.5); }
+:host(:is(.opaque, .solidwin)) .screen[data-theme="dark"] .nl:is(.card, .tray) { --bg: oklch(0.208 0.006 265); --blur: none; }
+:host(:is(.opaque, .solidwin)) .screen[data-theme="light"] .nl:is(.card, .tray) { --bg: #eceef1; --blur: none; }
+:host(:is(.opaque, .solidwin)) .screen[data-mat="frost"] .nl:is(.card, .tray) { --bg: oklch(0.208 0.006 265); --blur: none; }
