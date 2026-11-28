@@ -35,9 +35,9 @@ html.noanim *, html.noanim *::before, html.noanim *::after { transition: none !i
    tokens (s001:16 frost pins the whole dark palette on .win at (0,3,0) and on the isle surfaces at (0,5,0);
    s006:433 solid pins opaque whites at (0,2,1)), and the paint rules use them at (0,3,1) — so the light
    theme's glass never followed the frost slider. Matched weight-for-weight here, later in the cascade. */
-body[data-mode="light"] :is(.win, .win.lightframe) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.88 * var(--fscale))); --float-solid: #fff; }
+body[data-mode="light"] :is(.win, .win.lightframe) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.8 * var(--fscale))); --float-solid: #fff; }
 /* the isle surfaces carry their own (0,5,0) frost pin — same shape, with the factor */
-[data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.88 * var(--fscale))); --float-solid: #fff; }
+[data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.8 * var(--fscale))); --float-solid: #fff; }
 /* the kits also paint from their own fills (--frame, --m-bar, --m-pop) — those give way to the global glass
    in light; dark keeps its kits. s006 pins the frost kit's solid fill (used by the Transparency toggle) to
    charcoal for both themes — the four selector shapes are mirrored so no container between the body tokens
@@ -98,7 +98,7 @@ html.opaque :is(.pop, .crpop) { background: var(--float-solid) !important; -webk
    tokens (s001's .win.viewing set): they are the global glass — the frost slider and the Transparency toggle
    steer them like every other island. Narrow windows put the actions island back in the corner. */
 .win.viewing :is(.fbar, .flo) { --float: inherit; --bar: inherit; --bar-edge: inherit; --ink: inherit; --ink-2: inherit; --ink-3: inherit; --fill-1: inherit; --fill-2: inherit; --hair: inherit; --primary: inherit; --primary-ink: inherit; --chip: inherit; }
-#w-photos.viewing #p-corner { box-shadow: var(--bar-edge); }
+/* the thick-glass block at the end owns the islands' edge now — the corner keeps only its placement here */
 /* s006 pins the viewer's light ink on the pager island for both themes — inherited here, so the light theme
    reads dark ink on light glass; the pager pill defers to the kit's well (fill and edge together) instead of
    s006's hard dark pill */
@@ -123,5 +123,32 @@ html.opaque :is(.crpop, .shmenu):not(#_) { background: var(--float-solid) !impor
    back in the corner. */
 #w-photos:not(.phone) .pview { top: auto; left: calc(50% + 5.5px); right: auto; bottom: 16px; z-index: 20; height: var(--isle-h); transform: none; }
 #w-photos:not(.phone) #p-bar { left: auto; right: calc(50% + 5.5px); transform: none; }
-#w-photos:not(.phone) :is(#p-bar, .pview) { background: var(--float); -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); box-shadow: var(--bar-edge); }
+#w-photos:not(.phone) :is(#p-bar, .pview) { background-color: var(--float); -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); }
 @container win (max-width: 640px) { #w-photos:not(.phone) .pview { top: 16px; left: auto; right: 16px; bottom: auto; height: auto; } #w-photos:not(.phone) #p-bar { left: 50%; right: auto; transform: translateX(-50%); } }
+
+/* ═══ SunoOS 0.1: thick glass — one treatment for every glass surface (islands, floats, menus, dialogs) ═══
+   The references: a bright reflection pooling from the top edge a little way down, a lit rim all round,
+   a shadow that lifts the whole pane off the layer beneath, and a slight bend of the image at the edges
+   so the pane reads as thick, rounded glass. The bend is a masked extra-blur ring on the islands' free
+   ::before — plain backdrop-filter, no SVG filter — so where masks are unsupported it quietly fades to
+   nothing instead of taking the whole effect down. */
+
+/* the pooled top reflection rides inside the edge stack (an inset shadow, so it never fights the paint
+   rules that own background) — deeper on light glass, quieter on dark */
+body[data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf) {
+  box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.65), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,22,26,.14),
+              inset 0 0 0 1px rgba(20,22,26,.08), 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
+body[data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf) {
+  box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.4), inset 0 1.5px 0 oklch(1 0 0 / .26), inset 0 -1px 0 rgba(0,0,0,.45),
+              inset 0 0 0 1px oklch(1 0 0 / .1), 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
+/* opaque mode keeps the fill but drops the blur — the edge stack stays, the rings go quiet */
+html.opaque :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf)::before { content: none; }
+
+/* the rounded-pane illusion: a 3px ring hugging the edge blurs the scene a second time, so whatever sits
+   behind the glass bends near the border like it does behind real thick glass. The ring lives under the
+   island's own content (z-index -1) and over its fill. */
+:is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac)::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; pointer-events: none; z-index: -1;
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
