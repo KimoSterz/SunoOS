@@ -384,3 +384,17 @@
 .screen[data-theme="light"] :is(.row:not(.prot) .island.mat, .free > .island.mat, .row.prot .island.mat, .row.prot.mat) {
   box-shadow: inset 0 10px 12px -10px rgba(255,255,255,.7), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,22,26,.12),
               inset 0 0 0 1px var(--fl-stroke), 0 2px 6px rgba(20,22,26,.14), 0 10px 28px -8px rgba(20,22,26,.24) !important; }
+
+/* ═══ SunoOS 0.1: refraction ring on the dock islands ═══════════════════════════════════════════════════
+   The window islands' edge-blur ring (s010) carried over: a 3 px band at the rim blurs the backdrop a step
+   harder, so the glass reads as bent at the edges. Safe here after all: an .island.mat only exists in the
+   separate/free layouts (joined shelves put the material on the slot or the row), every one of them paints
+   through backdrop-filter — its own stacking context and containing block, so the pseudo anchors to the
+   island, stays under its content and cannot escape; and with no glass (Transparency off) the ring is
+   dropped along with the blur. */
+.screen .island.mat::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; pointer-events: none; z-index: -1;
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+:host(.opaque) .screen .island.mat::before { content: none; }

@@ -35,7 +35,7 @@ html.noanim *, html.noanim *::before, html.noanim *::after { transition: none !i
    tokens (s001:16 frost pins the whole dark palette on .win at (0,3,0) and on the isle surfaces at (0,5,0);
    s006:433 solid pins opaque whites at (0,2,1)), and the paint rules use them at (0,3,1) — so the light
    theme's glass never followed the frost slider. Matched weight-for-weight here, later in the cascade. */
-body[data-mode="light"] :is(.win, .win.lightframe) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.8 * var(--fscale))); --float-solid: #fff; }
+body[data-mode="light"] :is(.win, .win.lightframe) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.8 * var(--fscale))); --float-solid: #fff; --blur-bar: blur(calc(24px * var(--bscale))) saturate(1.7); }
 /* the isle surfaces carry their own (0,5,0) frost pin — same shape, with the factor */
 [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.8 * var(--fscale))); --float-solid: #fff; }
 /* the kits also paint from their own fills (--frame, --m-bar, --m-pop) — those give way to the global glass
@@ -46,6 +46,11 @@ body[data-mode="light"] .iwin { --frame: initial; }
 body[data-mode="light"] .win :is(.fbar:not(.aricomp), .flo, .supill) { --m-bar: initial; }
 body[data-mode="light"] .win :is(.pop, .crpop) { --m-pop: initial; background: var(--float); -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); }
 body[data-mode="light"] .iwin :is(.fbar, .flo, .pop, .crpop), body[data-mode="light"] .iwin .isle :is(.fbar, .flo, .pop, .crpop), body[data-mode="light"] .iwin > :not(.isle), body[data-mode="light"] .iwin > .ibody > :not(.isle) { --float-solid: inherit; }
+/* dark, same story: the solid-dark kit (s006:429) pins an opaque #2e3137 --bar at (0,3,1) on .iwin, which is
+   what kept the floating islands (the viewer's action island above all) milky in the dark appearance. Same
+   weight, one step above on the body, later in the cascade. Frost keeps its kit — its paint already reads a
+   translucent gradient there. --blur-bar rides along so the frost slider scales the islands' blur too. */
+body[data-mat="solid"][data-mode="dark"] :is(.win, .win.lightframe) { --bar: oklch(0.305 0.006 265 / calc(.8 * var(--fscale))); --blur-bar: blur(calc(24px * var(--bscale))) saturate(1.7); }
 html:not(.opaque) .win { -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); }
 html.opaque [data-mode="dark"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265); }
 html.opaque [data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0.002 265); }
@@ -54,7 +59,7 @@ html.opaque [data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0
 [data-mode="dark"] :is(.iwin, #w-filer) { --isle-out: 0 0 0 1px oklch(1 0 0 / .06), 0 1px 2px rgba(0,0,0,.4), 0 10px 24px -8px rgba(0,0,0,.5); }
 [data-mode="light"] :is(.iwin, #w-filer) { --isle-out: 0 0 0 1px rgba(255,255,255,.8), 0 1px 2px rgba(20,22,26,.12), 0 10px 24px -8px rgba(20,22,26,.3); }
 /* Layer 3 — the action bar is the dock's glass: --bar and the viewing bar follow the same factors. */
-[data-mode="dark"] .win, [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) { --bar: oklch(0.305 0.006 265 / calc(.88 * var(--fscale))); }
+[data-mode="dark"] .win, [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) { --bar: oklch(0.305 0.006 265 / calc(.8 * var(--fscale))); }
 [data-mode="light"] .win, [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) { --bar: rgba(255,255,255,calc(.88 * var(--fscale))); }
 [data-mode="dark"] .iwin.viewing .fbar { --bar: rgba(38,38,42,calc(.78 * var(--fscale))); }
 :is(.fbar, .panel, .flo, .mbar) { -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); }
