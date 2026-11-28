@@ -196,3 +196,25 @@ html.opaque [data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .c
   box-shadow: 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
 html.opaque [data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
   box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
+
+/* ═══ SunoOS 0.1: wells join the glass ═══════════════════════════════════════
+   The recessed controls — the search field, the segmented control, the pager,
+   form fields — were pinned opaque (--well had no alpha), so islands that carry
+   them read as flat plastic patches on the glass. A well is a hole in the glass:
+   its fill scales with the frost slider like every other surface, the glass bends
+   over it, and its edge keeps the recess plus a thin top reflection. Opaque mode
+   (transparency off) falls back to the original solid wells by not matching.
+   Raised states stay solid on purpose: the selected chip and primary keys. */
+html:not(.opaque) [data-mode="dark"] .win {
+  --well: oklch(0.212 0.006 265 / calc(.5 * var(--fscale)));
+  --well-edge: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 1px 2px rgba(0,0,0,.24), inset 0 1px 0 oklch(1 0 0 / .1), 0 1px 0 oklch(1 0 0 / .06); }
+html:not(.opaque) [data-mode="light"] .win {
+  --well: oklch(0.955 0.004 265 / calc(.5 * var(--fscale)));
+  --well-edge: inset 0 0 0 1px rgba(20,22,26,.09), inset 0 1px 2px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.8), 0 1px 0 rgba(255,255,255,.7); }
+/* frost in the light theme pins its (dark) well kit one level deeper — match the shape to win */
+html:not(.opaque) [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) {
+  --well: oklch(0.212 0.006 265 / calc(.5 * var(--fscale)));
+  --well-edge: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 1px 2px rgba(0,0,0,.24), inset 0 1px 0 oklch(1 0 0 / .1), 0 1px 0 oklch(1 0 0 / .06); }
+html:not(.opaque) .win :is(.srch, .seg, .pager) {
+  -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7);
+  backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
