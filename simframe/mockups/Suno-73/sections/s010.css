@@ -218,3 +218,16 @@ html:not(.opaque) [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .f
 html:not(.opaque) .win :is(.srch, .seg, .pager) {
   -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7);
   backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
+
+/* ═══ SunoOS 0.1: glass keeps a body over photographs ═══════════════════════
+   Measured on the dark theme at low frost: the viewer's islands read rgb(12,12,13)
+   over a pitch-black photo while the library island reads rgb(37,40,45) over the
+   bright grid — same fill, different backdrop. Dark glass scaled by the slider
+   (alfa .78 × fscale ≈ .19 at the bottom stop) contributes almost nothing over a
+   dark photograph, so the island melts into the image and reads as "no glass".
+   The surfaces that float ON a photo get an alpha floor: the slider still thins
+   them, but the body never drops below ~.55. At full frost the curve lands on the
+   same .78 as every other island, and light glass (a bright body) needs no floor. */
+html:not(.opaque) [data-mode="dark"] .win.viewing :is(.fbar, .flo),
+html:not(.opaque) [data-mode="dark"] .win.viewing .lac {
+  --float: oklch(0.27 0.008 265 / calc(.55 + .23 * var(--fscale))); }
