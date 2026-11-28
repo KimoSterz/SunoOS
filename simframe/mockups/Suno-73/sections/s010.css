@@ -290,10 +290,12 @@ html.opaque body[data-mode="dark"] .iwin, html.solidwin body[data-mode="dark"] .
 html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"] .iwin { --frame: #eceef1; --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* SunoOS 0.1: Settings — the search lives in the sidebar's foot as a well (the original
-   Luma arrangement), and the account card leaves the masked scroll so the top fade never
-   runs over it: the fade belongs to the list's scroll, not to the whole sidebar. The
-   sidebar's head sits 8px down, so the account card's top edge lines up with the content
-   island's top edge (the isle keeps its 8px margin). */
+   Luma arrangement), and the account card leaves the masked scroll so the fade belongs to
+   the list's scroll alone. That fade hugs the account card: a 10px runway of padding sits
+   under the card (a matching negative margin keeps the geometry), so at rest nothing is
+   faded — the first row (Wi-Fi has no group header) only ever fades while scrolling away.
+   The sidebar's head sits 8px down, so the account card's top edge lines up with the
+   content island's top edge (the isle keeps its 8px margin). */
 .cfwin .cfside { padding-top: 8px; mask-image: none; }
 #cf-me { flex: none; }
-.cfwin .cfside .scr { mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 16px), transparent); }
+.cfwin .cfside .scr { margin-top: -10px; padding-top: 10px; mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 16px), transparent); }
