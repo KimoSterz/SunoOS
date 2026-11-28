@@ -404,11 +404,12 @@
   box-shadow: var(--fl-shadow) !important; }
 
 /* ═══ SunoOS 0.1: hovering the status island keeps the glass ═══════════════════════════════════════════
-   s002 pins the dark hover/active fill at rgba(52,54,59,.84) — opaque, whatever the slider says, so the
-   island switched material under the cursor. The dark appearance takes the light theme's pattern instead:
-   one step lighter, the alpha scaled by the frost slider like every other surface. */
+   s002 pins the dark hover/active fill at rgba(52,54,59,.84) — opaque and unscaled, whatever the slider
+   says, so at low frost the island jumped from ~19% fill to 84%: it read as losing all transparency.
+   The dark appearance takes the light theme's pattern (which reads well) instead: one step LIGHTER at a
+   LOWER alpha, the whole thing scaled by the frost slider — the hover can only lighten the glass. */
 .screen[data-theme="dark"][data-sv="panel"] .row:not(.prot) .island.status.mat:hover,
 .screen[data-theme="dark"][data-sv="panel"] .row:not(.prot) .island.status.mat.act,
 .screen[data-theme="dark"][data-sv="line"] .row:not(.prot) .island.status.mat:hover,
 .screen[data-theme="dark"][data-sv="line"] .row:not(.prot) .island.status.mat.act {
-  background: rgba(64,66,71,calc(.8 * var(--fscale))) !important; }
+  background: rgba(76,79,85,calc(.6 * var(--fscale))) !important; }
