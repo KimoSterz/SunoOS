@@ -238,3 +238,19 @@ html:not(.opaque) [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .f
 html:not(.opaque) [data-mode="dark"] .win.viewing :is(.fbar, .flo),
 html:not(.opaque) [data-mode="dark"] .win.viewing .lac {
   --float: oklch(0.27 0.008 265 / calc(.55 + .23 * var(--fscale))); }
+
+/* ═══ SunoOS 0.1: the bar joins the thick glass ════════════════════════════
+   The thick-glass edge stack (pooled top reflection, lit rim, lift) rode on a
+   (0,2,1) selector — and the mockup's own `.win .fbar:not(.aricomp)` rule
+   (0,3,0) out-ranks it, so every .fbar kept the old weak --bar-edge hairline
+   while the .flo island beside it got the full reflection. Measured on the
+   dark viewer: the corner island's band 122→38 over ~15 px, the bar's 47→30
+   over 2 px — same design intent, one specificity point apart. Re-assert the
+   stack one level up so bars, floats and menus all wear the same glass;
+   opaque mode keeps its flat stack by not matching. */
+html:not(.opaque) body[data-mode="light"] .win :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+  box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.65), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,22,26,.14),
+              inset 0 0 0 1px rgba(20,22,26,.08), 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
+html:not(.opaque) body[data-mode="dark"] .win :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+  box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.4), inset 0 1.5px 0 oklch(1 0 0 / .26), inset 0 -1px 0 rgba(0,0,0,.45),
+              inset 0 0 0 1px oklch(1 0 0 / .1), 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
