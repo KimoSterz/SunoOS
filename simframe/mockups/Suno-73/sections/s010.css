@@ -63,3 +63,10 @@ html.opaque [data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0
 /* the search field leaves the sidebar and floats on its own glass island at the bottom of the content window */
 .cfwin .cfsrch { bottom: 12px; padding: 6px; justify-content: center; }
 .cfwin .cfsrch .cfq { width: min(430px, 100%); height: 38px; margin: 0; }
+/* Photos: the view island (Years…All, the photo-size slider) leaves the top-right corner and docks at the
+   bottom beside the search island — two separate islands, the dock's pattern; the seam between them holds
+   the window's center (11px, the shelf's gap). The island takes the action bar's glass and edge. Narrow
+   windows put it back in the corner. */
+#w-photos:not(.phone) .pview { top: auto; right: calc(50% + 5.5px); bottom: 16px; z-index: 20; transform: none; background: var(--float); box-shadow: var(--bar-edge); }
+#w-photos:not(.phone) #p-bar { left: calc(50% + 5.5px); transform: none; }
+@container win (max-width: 640px) { #w-photos:not(.phone) .pview { top: 16px; right: 16px; bottom: auto; } #w-photos:not(.phone) #p-bar { left: 50%; transform: translateX(-50%); } }
