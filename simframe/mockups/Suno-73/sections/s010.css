@@ -215,9 +215,16 @@ html:not(.opaque) [data-mode="light"] .win {
 html:not(.opaque) [data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) {
   --well: oklch(0.212 0.006 265 / calc(.5 * var(--fscale)));
   --well-edge: inset 0 0 0 1px rgba(0,0,0,.3), inset 0 1px 2px rgba(0,0,0,.24), inset 0 1px 0 oklch(1 0 0 / .1), 0 1px 0 oklch(1 0 0 / .06); }
-html:not(.opaque) .win :is(.srch, .seg, .pager) {
-  -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7);
-  backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
+/* ═══ SunoOS 0.1: wells are holes, not panes ══════════════════════════════
+   The wells joined the glass (translucent fill, below) — but they also carried
+   their own backdrop-filter, and a well is 36 of the island's 44 px tall: its
+   blur re-sampled the backdrop together with the island's painted top reflection
+   and smeared the 4 px highlight into mush. Measured on the dark library: the
+   search island's pooled band read rgb(60→34) over five pixels while the seg
+   island's read rgb(157→34) — same stack, the well's own blur was the only
+   difference. The parent island already bends and frosts the whole scene, so
+   the well keeps its translucent fill and edge and shows the parent's glass —
+   one blur, the reflection intact across the full island. */
 
 /* ═══ SunoOS 0.1: glass keeps a body over photographs ═══════════════════════
    Measured on the dark theme at low frost: the viewer's islands read rgb(12,12,13)
