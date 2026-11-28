@@ -142,10 +142,10 @@ html.opaque :is(.crpop, .shmenu):not(#_) { background: var(--float-solid) !impor
 
 /* the pooled top reflection rides inside the edge stack (an inset shadow, so it never fights the paint
    rules that own background) — deeper on light glass, quieter on dark */
-body[data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf) {
+body[data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
   box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.65), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,22,26,.14),
               inset 0 0 0 1px rgba(20,22,26,.08), 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
-body[data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf) {
+body[data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
   box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.4), inset 0 1.5px 0 oklch(1 0 0 / .26), inset 0 -1px 0 rgba(0,0,0,.45),
               inset 0 0 0 1px oklch(1 0 0 / .1), 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
 /* opaque mode keeps the fill but drops the blur — the edge stack stays, the rings go quiet */
@@ -154,6 +154,10 @@ html.opaque :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf)
 /* the rounded-pane illusion: a 3px ring hugging the edge blurs the scene a second time, so whatever sits
    behind the glass bends near the border like it does behind real thick glass. The ring lives under the
    island's own content (z-index -1) and over its fill. */
+/* the share sheet is a scroll container, so no ring pseudo on it (a ring would scroll away with the list);
+   its whole surface takes the bend through the backdrop-filter instead */
+.lshare { background: var(--float); -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
+html.opaque .lshare { background: var(--float-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac)::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; pointer-events: none; z-index: -1;
   -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
@@ -177,3 +181,12 @@ html:not(.opaque) .shelf {
 html:not(.opaque) :is(.fbar, .panel, .flo, .mbar, .pview, .cfsrch) {
   -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7);
   -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
+
+/* ═══ SunoOS 0.1: opaque sits flat ═════════════════════════════════════════════════════════════════════
+   With the Transparency toggle off the glass reflections (the pooled top glow, the lit rim) belong to the
+   glass, not to the material — every surface keeps its fill and the floating shadow, but reads flat, the
+   way the shell's islands do in opaque. Appended last: same weight as the thick-glass blocks, later wins. */
+html.opaque [data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+  box-shadow: 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
+html.opaque [data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+  box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }

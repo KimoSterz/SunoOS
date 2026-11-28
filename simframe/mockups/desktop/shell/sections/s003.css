@@ -398,3 +398,7 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
 :host(.opaque) .screen .island.mat::before { content: none; }
+
+/* ═══ SunoOS 0.1: opaque sits flat on the dock too — material and lift, no glass reflections ══════════ */
+:host(.opaque) .screen :is(.row:not(.prot) .island.mat, .free > .island.mat, .row.prot .island.mat, .row.prot.mat) {
+  box-shadow: var(--fl-shadow) !important; }
