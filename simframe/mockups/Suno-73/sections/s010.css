@@ -25,8 +25,8 @@ html.noanim *, html.noanim *::before, html.noanim *::after { transition: none !i
    fill the shelf shows (.72 dark, .74 light), frosted at the top stop, clear glass at the bottom;
    .win.lightframe defines its own --win, so it is matched with the same weight. html.opaque pins every
    layer fully opaque again. */
-[data-mode="dark"] :is(.win, .win.lightframe), [data-mode="dark"] .win.lightframe { --win: oklch(0.208 0.006 265 / calc(.72 * var(--fscale))); }
-[data-mode="light"] :is(.win, .win.lightframe), [data-mode="light"] .win.lightframe { --win: oklch(0.97 0.004 265 / calc(.66 * var(--fscale))); }
+[data-mode="dark"] :is(.win, .win.lightframe), [data-mode="dark"] .win.lightframe { --win: oklch(0.208 0.006 265 / calc(.72 * var(--wfscale))); }
+[data-mode="light"] :is(.win, .win.lightframe), [data-mode="light"] .win.lightframe { --win: oklch(0.97 0.004 265 / calc(.66 * var(--wfscale))); }
 /* the islands' fill follows the frost slider inside windows too — the shell token was pinned on the window
    element without the factor, so the slider scaled only the blur, never the alpha */
 [data-mode="dark"] .win { --float: oklch(0.27 0.008 265 / calc(.78 * var(--fscale))); }
@@ -53,7 +53,7 @@ body[data-mode="light"] .iwin :is(.fbar, .flo, .pop, .crpop), body[data-mode="li
 body[data-mat="solid"][data-mode="dark"] :is(.win, .win.lightframe) { --bar: oklch(0.305 0.006 265 / calc(.8 * var(--fscale))); --blur-bar: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
 /* frost keeps its kit's 40 px blur but gains the bend and the slider's blur factor the same way */
 body[data-mat="frost"] .iwin { --blur-bar: url(#suno-warp) blur(calc(40px * var(--bscale))) saturate(1.6); --blur-pop: url(#suno-warp) blur(calc(40px * var(--bscale))) saturate(1.6); }
-html:not(.opaque):not(.solidwin) .win { -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); }
+html:not(.opaque):not(.solidwin) .win { -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
 html.opaque [data-mode="dark"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265); }
 html.opaque [data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0.002 265); }
 /* Layer 2 — the content island: kept fully opaque for readability, and given a shadow so it reads as floating
@@ -271,20 +271,22 @@ html:not(.opaque) body[data-mode="dark"] .win :is(.fbar, .flo, .mbar, .pop, .crp
    The Appearance switch 'Windows take the transparency' mirrors solidwin on the
    root (cfSurf): pinned opaque frame and rail, no frame blur — windows keep
    their fill, rim and elevation, they just stop being glass. */
-body[data-mat="frost"][data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265 / calc(.72 * var(--fscale))); }
-html:not(.opaque):not(.solidwin) [data-mode="dark"] .rail { --side: oklch(0.182 0.006 265 / calc(.72 * var(--fscale))); }
-html:not(.opaque):not(.solidwin) [data-mode="light"] .rail { --side: oklch(0.962 0.004 265 / calc(.66 * var(--fscale))); }
+body[data-mat="frost"][data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265 / calc(.72 * var(--wfscale))); }
+html:not(.opaque):not(.solidwin) [data-mode="dark"] .rail { --side: oklch(0.182 0.006 265 / calc(.72 * var(--wfscale))); }
+html:not(.opaque):not(.solidwin) [data-mode="light"] .rail { --side: oklch(0.962 0.004 265 / calc(.66 * var(--wfscale))); }
 html.solidwin body[data-mode="dark"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265); }
 html.solidwin body[data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0.002 265); }
 html.solidwin body[data-mat="frost"][data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265); }
-/* the frame's own alfas scale with the slider, in either material; (0,4,2) —
-   above the solid kit's (0,3,1) and the frost kit's (0,2,1) — gated, so the two
-   "no window glass" states (Transparency off, or 'Windows take the transparency'
-   off) fall through to the pins below. Dark: the smoked frame both kits share.
-   Solid light: its own cool grey, translucent. Frost light keeps the smoked one. */
-html:not(.opaque):not(.solidwin) body[data-mode="dark"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.07), transparent 60%), linear-gradient(180deg, rgba(40,40,46,calc(.74 * var(--fscale))), rgba(22,22,26,calc(.82 * var(--fscale)))); }
-html:not(.opaque):not(.solidwin) body[data-mat="frost"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.07), transparent 60%), linear-gradient(180deg, rgba(40,40,46,calc(.74 * var(--fscale))), rgba(22,22,26,calc(.82 * var(--fscale)))); }
-html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.45), transparent 60%), linear-gradient(180deg, rgba(240,241,243,calc(.78 * var(--fscale))), rgba(230,232,236,calc(.84 * var(--fscale)))); }
+/* the frame's own alfas scale with the WINDOW slider (--wfscale, cfSurf), in
+   either material; (0,4,2) — above the solid kit's (0,3,1) and the frost kit's
+   (0,2,1) — gated, so the two "no window glass" states (Transparency off, or
+   'Windows take the transparency' off) fall through to the pins below. Dark:
+   the smoked frame both kits share. Solid light: its own cool grey, translucent.
+   Frost light keeps the smoked one. The islands keep --fscale (the global
+   surface slider) — the window glass has its own dial now. */
+html:not(.opaque):not(.solidwin) body[data-mode="dark"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.07), transparent 60%), linear-gradient(180deg, rgba(40,40,46,calc(.74 * var(--wfscale))), rgba(22,22,26,calc(.82 * var(--wfscale)))); }
+html:not(.opaque):not(.solidwin) body[data-mat="frost"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.07), transparent 60%), linear-gradient(180deg, rgba(40,40,46,calc(.74 * var(--wfscale))), rgba(22,22,26,calc(.82 * var(--wfscale)))); }
+html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .iwin { --frame: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,.45), transparent 60%), linear-gradient(180deg, rgba(240,241,243,calc(.78 * var(--wfscale))), rgba(230,232,236,calc(.84 * var(--wfscale)))); }
 /* the two "no window glass" states get the solid kit's frame, no blur, in either material */
 html.opaque body[data-mode="dark"] .iwin, html.solidwin body[data-mode="dark"] .iwin { --frame: linear-gradient(180deg, #232428, #1c1d20); --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"] .iwin { --frame: #eceef1; --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }

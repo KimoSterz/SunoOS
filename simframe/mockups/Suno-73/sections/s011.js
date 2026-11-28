@@ -224,7 +224,7 @@
     pmode: 'bal', charge: 'max', pbtn: 'suspend', pct: true, autoBright: true, dim: true, autoSaver: true, blank: '5', susBat: true, susBatD: '15', susAc: false, susAcD: '60',
     mtab: 'touchpad', mBtn: 'left', mSpeed: 0, mAccel: true, mNat: false, tp: true, tpType: true, tSpeed: 20, tSec: 'two', tTap: true, tScroll: 'two', tNat: true,
     srcs: ['English (US)'], src: 'English (US)', perWin: 'all', altKey: 'AltRight', compose: 'off',
-    acc: 250, wall: 'prism', tint: true, anim: true, trans: true, frost: 100, winglass: true,
+    acc: 250, wall: 'prism', tint: true, anim: true, trans: true, frost: 100, winglass: true, winfrost: 100,
     preset: 'suno', edge: 'bottom', spread: 'spread', joined: 'separate', float: 'floating', hide: 'never', isz: 40,
     tile: true, gap: 8, edgeTile: true, hot: true, edges: true, ws: 'dynamic', wsN: 4, wsMon: 'primary', swi: 'current',
     dnd: false, lockN: true, nshow: '6', na: { messages: true, charlie: true, calendar: true, phone: true, tasks: true, clock: true, depot: true, tide: false, maps: false },
@@ -369,8 +369,8 @@
       hero: () => `<div class="cfstyles">${['light', 'dark'].map(m => `<button class="cfstyle${document.body.dataset.mode === m ? ' on' : ''}" type="button" data-cfmode="${m}"><span class="cfmini ${m}" style="background-image:url('${WP}${CF.wall}.png')"><i class="w"><i></i><i></i><i></i></i><i class="w2"></i></span><b>${m === 'light' ? 'Light' : 'Dark'}</b></button>`).join('')}</div>`,
       body: () => [{ h: 'Accent', r: [rCu(`<div class="cfaccs">${CFACC.map(([h, n]) => `<button class="cfacc${CF.acc === h ? ' on' : ''}" type="button" data-cfacc="${h}" style="--h:${h}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`, { t: 'Accent colour' })] },
         { h: 'Background', r: [rCu(`<div class="cfwalls">${CFWALL.map(([k, n]) => `<button class="cfwall${CF.wall === k ? ' on' : ''}" type="button" data-cfwall="${k}" title="${n}" style="background-image:url('${WP}${k}.png')"></button>`).join('')}<button class="cfwall add" type="button" data-cfact="addwall" title="Add a picture">${ic('plus')}</button></div>`, { t: 'Background wallpaper' })] },
-        { h: 'Windows', r: [rSw('tint', 'Tint windows with what they hold', 'A frame takes a little colour from its album, photo or folder'), rSw('winglass', 'Windows take the transparency', 'The frame and the sidebar follow the transparency slider; turn off to keep windows solid', { hide: CF.trans === false })] },
-        { h: 'Effects', r: [rSw('anim', 'Animations', 'Turn off to save memory and battery on slower hardware'), rSw('trans', 'Transparency', 'Show what is behind windows with Frost or Glass'), rRg('frost', 'Surface translucency', 'From clear glass to frosted with 15 percent see-through', 0, 100, 5, { fmt: v => v + '%', hide: CF.trans === false })] }] },
+        { h: 'Windows', r: [rSw('tint', 'Tint windows with what they hold', 'A frame takes a little colour from its album, photo or folder')] },
+        { h: 'Effects', r: [rSw('anim', 'Animations', 'Turn off to save memory and battery on slower hardware'), rSw('trans', 'Transparency', 'Show what is behind windows with Frost or Glass'), rRg('frost', 'Surface translucency', 'From clear glass to frosted with 15 percent see-through', 0, 100, 5, { fmt: v => v + '%', hide: CF.trans === false }), rSw('winglass', 'Windows take the transparency', 'The frame and the sidebar follow the window translucency slider; turn off to keep windows solid', { hide: CF.trans === false }), rRg('winfrost', 'Window translucency', 'How much the frame and the sidebar let the wallpaper through', 0, 100, 5, { fmt: v => v + '%', hide: CF.trans === false || CF.winglass === false })] }] },
     shelf: { n: 'Shelf', i: 'panel-bottom', g: 'Desktop', h: 190, meta: () => `${CFPRE.find(p => p[0] === CF.preset)?.[1] || 'Custom'} · ${CF.hide === 'never' ? 'always shown' : CF.hide === 'touch' ? 'hides when a window touches it' : 'hides until you point at it'}`,
       hero: () => `<div class="cfdesk" style="background-image:url('${WP}${CF.wall}.png')">${cfShelf()}</div><div class="cfpres">${CFPRE.map(([k, n]) => `<button type="button" class="${CF.preset === k ? 'on' : ''}" data-cfpre="${k}">${n}</button>`).join('')}</div>`,
       body: () => [{ h: 'Arrangement', r: [rSg('edge', 'Position', '', [['bottom', 'Bottom'], ['left', 'Left'], ['right', 'Right']]), rSg('spread', 'Islands', 'Together in the middle, or spread to the ends', [['together', 'Together'], ['spread', 'Spread']]),
@@ -650,7 +650,7 @@
     if (k === 'hc') $('#w-settings').classList.toggle('cfhc', CF.hc);
     if (k === 'dnd') window.lumaShell?.dnd(CF.dnd);
     if (k === 'anim') cfAnim();
-    if (k === 'trans' || k === 'frost' || k === 'winglass') cfSurf();
+    if (k === 'trans' || k === 'frost' || k === 'winglass' || k === 'winfrost') cfSurf();
     if (k === 'airplane' && CF.airplane) { CF.wifi = false; CF.bt = false; }
     if ((k === 'wifi' || k === 'bt') && cfG(k)) CF.airplane = false;
     if (k === 'wifi' && !CF.wifi) CFV.joinNet = null;
@@ -664,8 +664,8 @@
      rules and inherited custom properties from the document cannot cross the shadow boundary on their own */
   const cfHost = () => document.getElementById('lshell');
   function cfAnim() { const no = CF.anim === false; document.documentElement.classList.toggle('noanim', no); cfHost()?.classList.toggle('noanim', no); }
-  function cfSurf() { const h = document.documentElement, host = cfHost(), lvl = 5 + 0.95 * Math.max(0, Math.min(100, CF.frost ?? 100))   /* the slider's floor is remapped: its minimum lands on what used to be 5% (a hair of frost, so the rim treatment keeps its footing), the top stays 100% */, fs = (0.2 + 0.8 * lvl / 100).toFixed(3)   /* the fill reaches genuinely clear glass (was floored at .45 — the slider never got past milky) */, bs = (0.02 + 0.98 * lvl / 100).toFixed(3), op = CF.trans === false, so = CF.winglass === false;
-    h.classList.toggle('opaque', op); h.classList.toggle('solidwin', so); h.style.setProperty('--fscale', fs); h.style.setProperty('--bscale', bs);
-    if (host) { host.classList.toggle('opaque', op); host.classList.toggle('solidwin', so); host.style.setProperty('--fscale', fs); host.style.setProperty('--bscale', bs); } }
+  function cfSurf() { const h = document.documentElement, host = cfHost(), lvl = 5 + 0.95 * Math.max(0, Math.min(100, CF.frost ?? 100))   /* the slider's floor is remapped: its minimum lands on what used to be 5% (a hair of frost, so the rim treatment keeps its footing), the top stays 100% */, fs = (0.2 + 0.8 * lvl / 100).toFixed(3)   /* the fill reaches genuinely clear glass (was floored at .45 — the slider never got past milky) */, bs = (0.02 + 0.98 * lvl / 100).toFixed(3), wl = 5 + 0.95 * Math.max(0, Math.min(100, CF.winfrost ?? 100))   /* the window slider rides the same floor remap, but scales only the window's layer 1 */, wfs = (0.2 + 0.8 * wl / 100).toFixed(3), wbs = (0.02 + 0.98 * wl / 100).toFixed(3), op = CF.trans === false, so = CF.winglass === false;
+    h.classList.toggle('opaque', op); h.classList.toggle('solidwin', so); h.style.setProperty('--fscale', fs); h.style.setProperty('--bscale', bs); h.style.setProperty('--wfscale', wfs); h.style.setProperty('--wbscale', wbs);
+    if (host) { host.classList.toggle('opaque', op); host.classList.toggle('solidwin', so); host.style.setProperty('--fscale', fs); host.style.setProperty('--bscale', bs); host.style.setProperty('--wfscale', wfs); host.style.setProperty('--wbscale', wbs); } }
   cfAnim(); cfSurf();
   function cfScan() { CFV.near = 0; clearTimeout(cfScan.t); const next = () => { if (CFV.pg !== 'bluetooth' || !CF.bt || CFV.near >= CFNEAR.length) return; CFV.near++; if (!CFV.q) cfMain(); cfScan.t = setTimeout(next, 2200); }; cfScan.t = setTimeout(next, 1400); }
