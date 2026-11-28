@@ -31,6 +31,21 @@ html.noanim *, html.noanim *::before, html.noanim *::after { transition: none !i
    element without the factor, so the slider scaled only the blur, never the alpha */
 [data-mode="dark"] .win { --float: oklch(0.27 0.008 265 / calc(.78 * var(--fscale))); }
 [data-mode="light"] .win { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); }
+/* ==== SunoOS 0.1: light theme — one glass. The material kits pin their own fills above the plain mode
+   tokens (s001:16 frost pins the whole dark palette on .win at (0,3,0) and on the isle surfaces at (0,5,0);
+   s006:433 solid pins opaque whites at (0,2,1)), and the paint rules use them at (0,3,1) — so the light
+   theme's glass never followed the frost slider. Matched weight-for-weight here, later in the cascade. */
+body[data-mode="light"] :is(.win, .win.lightframe) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.88 * var(--fscale))); --float-solid: #fff; }
+/* the isle surfaces carry their own (0,5,0) frost pin — same shape, with the factor */
+[data-mat="frost"][data-mode="light"] .win .isle :is(.fbar, .flo, .pop, .crpop) { --float: oklch(0.99 0.002 265 / calc(.8 * var(--fscale))); --bar: rgba(255,255,255,calc(.88 * var(--fscale))); --float-solid: #fff; }
+/* the kits also paint from their own fills (--frame, --m-bar, --m-pop) — those give way to the global glass
+   in light; dark keeps its kits. s006 pins the frost kit's solid fill (used by the Transparency toggle) to
+   charcoal for both themes — the four selector shapes are mirrored so no container between the body tokens
+   and the element re-pins it. */
+body[data-mode="light"] .iwin { --frame: initial; }
+body[data-mode="light"] .win :is(.fbar:not(.aricomp), .flo, .supill) { --m-bar: initial; }
+body[data-mode="light"] .win :is(.pop, .crpop) { --m-pop: initial; background: var(--float); -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); }
+body[data-mode="light"] .iwin :is(.fbar, .flo, .pop, .crpop), body[data-mode="light"] .iwin .isle :is(.fbar, .flo, .pop, .crpop), body[data-mode="light"] .iwin > :not(.isle), body[data-mode="light"] .iwin > .ibody > :not(.isle) { --float-solid: inherit; }
 html:not(.opaque) .win { -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); }
 html.opaque [data-mode="dark"] :is(.win, .win.lightframe) { --win: oklch(0.208 0.006 265); }
 html.opaque [data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0.002 265); }
@@ -84,6 +99,11 @@ html.opaque :is(.pop, .crpop) { background: var(--float-solid) !important; -webk
    steer them like every other island. Narrow windows put the actions island back in the corner. */
 .win.viewing :is(.fbar, .flo) { --float: inherit; --bar: inherit; --bar-edge: inherit; --ink: inherit; --ink-2: inherit; --ink-3: inherit; --fill-1: inherit; --fill-2: inherit; --hair: inherit; --primary: inherit; --primary-ink: inherit; --chip: inherit; }
 #w-photos.viewing #p-corner { box-shadow: var(--bar-edge); }
+/* s006 pins the viewer's light ink on the pager island for both themes — inherited here, so the light theme
+   reads dark ink on light glass; the pager pill defers to the kit's well (fill and edge together) instead of
+   s006's hard dark pill */
+#w-photos.viewing :is(.fbar, .flo) { --ink: inherit; --ink-2: inherit; --ink-3: inherit; }
+body[data-mode="light"] .iwin.viewing .pager { background: var(--well); box-shadow: var(--well-edge); }
 #w-photos.viewing:not(.phone) #p-bar { left: auto; right: calc(50% + 5.5px); }
 #w-photos.viewing:not(.phone) #p-corner { top: auto; right: auto; left: calc(50% + 5.5px); bottom: 16px; height: var(--isle-h); }
 @container win (max-width: 640px) { #w-photos.viewing:not(.phone) #p-bar { left: 50%; right: auto; transform: translateX(-50%); } #w-photos.viewing:not(.phone) #p-corner { top: 16px; left: auto; right: 16px; bottom: auto; height: auto; } }
