@@ -28,12 +28,6 @@ const apps = [
   L('filer', 'Filer', 'Files, with a tray you can carry', 'tools', { icon: 'files', pk: 'system', size: '21 MB', version: '1.0.2', updated: 'Oct 2, 2026', shots: S('filer'),
     desc: ['Your files and drives, with a tray that holds what you\'re moving between folders and windows. Filer comes with Suno and updates with it.'],
     rating: R(4.8, 655, [540, 88, 15, 7, 5]), reach: [['hard-drive', 'Every drive and folder', 'It is the file manager']], alt: ['File Explorer', 'Finder'] }),
-  L('write', 'Write', 'Documents, beautifully set and easy to share', 'work', { icon: 'documents', size: '62 MB', version: '0.1.0', updated: 'Oct 6, 2026', shots: S('write'),
-    desc: ['A word processor that sets your text well without a ribbon. Opens and saves Word documents, exports to PDF, and shares a live copy anyone can read in a browser.'],
-    news: { v: '0.1.0', date: 'Oct 6', items: ['The first release'] }, rating: R(4.7, 188, [150, 24, 8, 3, 3]), reach: [FILES], alt: ['Microsoft Word', 'Pages', 'Microsoft Office', 'Google Docs'] }),
-  L('viola', 'Viola', 'A calmer way to browse', 'work', { icon: 'browser', pk: 'system', size: '118 MB', version: '1.0', updated: 'Oct 20, 2026', shots: S('viola'),
-    desc: ['The web, with tabs in a sidebar you can name and keep. Viola comes with Suno and updates with it.'],
-    rating: R(4.6, 1418, [1020, 280, 70, 28, 20]), reach: [NET, ['download', 'Downloads', 'Where it saves files']], alt: ['Chrome', 'Edge', 'Safari'] }),
   L('messages', 'Messages', 'Talk to anyone, privately', 'work', { size: '33 MB', version: '1.0.1', updated: 'Oct 16, 2026', shots: S('messages'),
     desc: ['Messages and calls, end-to-end encrypted, on your own Suno network. Your @username finds people; your number never has to.'],
     rating: R(4.8, 433, [380, 36, 9, 5, 3]), reach: [NET, ['mic', 'Microphone and camera', 'Only during a call you start or answer'], ['bell', 'Notifications', 'For new messages']], alt: ['WhatsApp', 'iMessage', 'Telegram'] }),
@@ -76,7 +70,7 @@ const apps = [
   L('reel', 'Reel', 'Edit video on a timeline that stays out of the way', 'create', { icon: 'video-editor', size: '140 MB', version: '0.3', updated: 'Oct 11, 2026', shots: S('reel'), inst: 0,
     desc: ['Cut, trim and grade on a magnetic timeline; export for anywhere you post.'], reach: [FILES], alt: ['Premiere', 'Final Cut', 'iMovie'] }),
   L('vault', 'Vault', 'Passwords and passkeys, synced privately', 'tools', { size: '15 MB', version: '0.1', updated: 'Oct 19, 2026', inst: 0, win: null,
-    desc: ['Your passwords and passkeys, end-to-end encrypted and synced through your Connect account. It fills them in for you in Viola and in apps.'], reach: [NET, ['key-round', 'Sign-in forms', 'Only to fill them when you ask']], alt: ['1Password', 'LastPass', 'Keychain'] }),
+    desc: ['Your passwords and passkeys, end-to-end encrypted and synced through your Connect account. It fills them in for you in your apps.'], reach: [NET, ['key-round', 'Sign-in forms', 'Only to fill them when you ask']], alt: ['1Password', 'LastPass', 'Keychain'] }),
 
   /* from other developers: most things, rarely everything; their own marks, never redrawn */
   X('blender', 'Blender', 'Blender Foundation', 'Free and open 3D creation', 'create', { verified: true, mark: { file: 'blender', bg: '#E87D0D' }, size: '477 MB', version: '4.5.3', updated: 'Oct 7, 2026', license: 'GPL-3.0-or-later', site: 'blender.org',
@@ -134,11 +128,11 @@ const D = window.DEPOT_DATA = {
   stories: [
     { id: 'studio', kick: 'Start a studio', title: 'Make music on Suno', blurb: 'Record in Sessions, clean up in Audacity, listen back in Tide. No subscriptions.', hue: 25, apps: ['session', 'audacity', 'tide'] },
     { id: 'games', kick: 'Game night', title: 'Your games already work here', blurb: 'Steam, Epic and GOG libraries run as they are. Stream the rest from your PC.', hue: 150, apps: ['steam', 'heroic', 'moonlight', 'supertux'] },
-    { id: 'office', kick: 'Work', title: 'An office with no subscription', blurb: 'Documents, spreadsheets and slides that open the files you already have.', hue: 250, apps: ['write', 'grid', 'stage', 'libreoffice'] },
+    { id: 'office', kick: 'Work', title: 'An office with no subscription', blurb: 'Documents, spreadsheets and slides that open the files you already have.', hue: 250, apps: ['grid', 'stage', 'libreoffice'] },
     { id: 'private', kick: 'Private by default', title: 'Keep your things yours', blurb: 'Messages, passwords and notes that stay encrypted and stay with you.', hue: 200, apps: ['messages', 'signal', 'vault', 'bitwarden'] },
   ],
   /* the names people arrive with; search knows them too */
-  switching: [['Photoshop', ['gimp', 'krita', 'darkroom']], ['Microsoft Office', ['libreoffice', 'write', 'grid', 'stage']], ['iTunes', ['tide', 'spotify']], ['WhatsApp', ['signal', 'messages', 'telegram']], ['Premiere', ['reel', 'kdenlive']], ['Notion', ['obsidian', 'notes']], ['Outlook', ['charlie', 'thunderbird']], ['1Password', ['vault', 'bitwarden']]],
+  switching: [['Photoshop', ['gimp', 'krita', 'darkroom']], ['Microsoft Office', ['libreoffice', 'grid', 'stage']], ['iTunes', ['tide', 'spotify']], ['WhatsApp', ['signal', 'messages', 'telegram']], ['Premiere', ['reel', 'kdenlive']], ['Notion', ['obsidian', 'notes']], ['Outlook', ['charlie', 'thunderbird']], ['1Password', ['vault', 'bitwarden']]],
   popular: ['blender', 'obsidian', 'spotify', 'signal', 'vlc', 'steam', 'gimp', 'discord', 'libreoffice', 'firefox', 'krita', 'obs'],
   fresh: ['youtube', 'vault', 'tide', 'krita', 'obsidian', 'godot', 'discord', 'darkroom'],
   system: { name: 'SunoOS 0.1 · nightly October 22', size: '312 MB', blurb: 'Faster wake from sleep, Tide crossfades, plus 14 more changes.', running: 'SunoOS 0.1 · nightly October 16', channel: 'Nightly', from: 'dl.simplyluma.com', checked: '6 hours ago',

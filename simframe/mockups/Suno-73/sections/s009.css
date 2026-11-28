@@ -1,5 +1,5 @@
-html[data-phone] .win.phone.navopen :is(.pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) .srch { height: 42px; border-radius: 14px; font-size: 16px; }
-html[data-phone] .win.phone.navopen :is(.pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) .srch input { font-size: 16px; }
+html[data-phone] .win.phone.navopen :is(.pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) .srch { height: 42px; border-radius: 14px; font-size: 16px; }
+html[data-phone] .win.phone.navopen :is(.pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) .srch input { font-size: 16px; }
 
 /* ══ Playground (v73): build something by talking to an agent ════════════════════════════════════════
    Three things in one window: the projects and their goals (the rail), the conversation for the goal you're in

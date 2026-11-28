@@ -644,7 +644,7 @@ html[data-solo="calc"] body #w-calc.cawin.sci { left: calc(50% - 370px) !importa
    option you picked use the one raised-chip selection, while layers keep the selection tint they share with the canvas box;
    every floating palette and popover is a bottom drawer on a phone; Grid's header row is the SunoUI table header;
    Darkroom's photo information is the SunoUI details pane. */
-.suwin :is(.supage, .wrph, .suinsph > b, .suinsph .suname, .selibh b) { font: var(--t-title-2); font-size: 14px; letter-spacing: -.01em; }
+.suwin :is(.supage, .suinsph > b, .suinsph .suname, .selibh b) { font: var(--t-title-2); font-size: 14px; letter-spacing: -.01em; }
 .suwin .suh, .suwin .susec > header b { font: var(--t-label); letter-spacing: .01em; }
 .suwin .susec > header b { color: var(--ink-2); }
 .suwin :is(.sunote, .drhint, .suem, .stnotes > header span) { font: var(--t-caption); letter-spacing: .01em; font-variant-numeric: tabular-nums; }

@@ -1,67 +1,3 @@
-  function wrClick(e, hit) {
-    if (wrNarrow()) { const px = hit('[data-wpx]'); if (px) { const k = px.dataset.wpx; W.px = W.px === k ? '' : k; writeBar(); return true; }
-      if (hit('[data-wblock]') || hit('[data-wins]') || hit('[data-wgo]') || hit('[data-wfocus]') || hit('[data-wtodo]') || hit('[data-wcomment]') || hit('[data-wdone]')) { W.px = ''; setTimeout(writeBar); }
-      if (hit('[data-walign]')) { wFocus(); document.execCommand({ left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight' }[hit('[data-walign]').dataset.walign]); return true; }
-      if (hit('[data-whlc]')) { wFocus(); document.execCommand('hiliteColor', false, hit('[data-whlc]').dataset.whlc); return true; } }
-    const fig = hit('#wr-doc figure'); if (fig && !hit('figcaption')) { W.img = fig; W.pickT = Date.now(); wSetCtx('image'); W.right = W.right || false; writeBar(); writeInsp(); selBar(); return true; }
-    const cmd = hit('[data-wcmd]'); if (cmd) { wFocus(); document.execCommand(cmd.dataset.wcmd); W.range = getSelection().rangeCount ? getSelection().getRangeAt(0).cloneRange() : W.range; writeBar(); writeInsp(); writeOutRows(); selBar(); return true; }
-    if (hit('[data-wcheck]')) { wFocus(); document.execCommand('insertUnorderedList'); const b = blockAt(); if (b?.tagName === 'UL') b.classList.toggle('check'); writeInsp(); return true; }
-    if (hit('[data-wlink]')) { wFocus(); document.execCommand('createLink', false, 'https://simplyluma.com'); selBar(); return true; }
-    if (hit('[data-wcomment]')) { wFocus(); addComment(); return true; }
-    const cl = hit('[data-wcolor]'); if (cl) { wFocus(); document.execCommand('foreColor', false, cl.dataset.wcolor); return true; }
-    const hl = hit('[data-whlc]'); if (hl) { $('#lmenu')?.remove(); wFocus(); document.execCommand('hiliteColor', false, hl.dataset.whlc); return true; }
-    const sty = hit('[data-wstyles]'); if (sty) { const cur = styleOf(W.blk); wMenu(sty, 'sty', `<h6>Paragraph style</h6>${STY.map(([k, n, c]) => crMi(`data-wblock="${k}"`, '', `<span class="${c}">${n}</span>`, k === cur ? ' on' : '')).join('')}`); return true; }
-    const bl = hit('[data-wblock]'); if (bl) { $('#lmenu')?.remove(); wFocus(); document.execCommand('formatBlock', false, bl.dataset.wblock); W.blk = blockAt(); renderWrite(); return true; }
-    const fn = hit('[data-wfont]'); if (fn) { wMenu(fn, 'font', `<h6>Font</h6>${WFONTS.map(([n, f]) => crMi(`data-wfontset="${n}"`, '', `<span style="font-family:${f}">${n}</span>`)).join('')}`); return true; }
-    const fs = hit('[data-wfontset]'); if (fs) { $('#lmenu')?.remove(); if (W.blk) W.blk.style.fontFamily = WFONTS.find(f => f[0] === fs.dataset.wfontset)[1]; writeInsp(); return true; }
-    const hm = hit('[data-whl]'); if (hm) { wMenu(hm, 'hl', `<h6>Highlight</h6><div class="wrsw2" style="padding:4px 6px 6px;width:216px">${WHL.map(([n, c]) => `<button type="button" class="${c === 'transparent' ? 'none' : ''}" style="--c:${c}" data-whlc="${c}" title="${n}" aria-label="${n}"></button>`).join('')}</div>`); return true; }
-    const am = hit('[data-walignm]'); if (am) { wMenu(am, 'al', `<h6>Alignment</h6>${[['left', 'align-left', 'Left'], ['center', 'align-center', 'Centre'], ['right', 'align-right', 'Right'], ['justify', 'align-justify', 'Justify']].map(([k, i, n]) => crMi(`data-walign="${k}"`, i, n)).join('')}`); return true; }
-    const al = hit('[data-walign]'); if (al) { $('#lmenu')?.remove(); wFocus(); document.execCommand({ left: 'justifyLeft', center: 'justifyCenter', right: 'justifyRight', justify: 'justifyFull' }[al.dataset.walign]); writeBar(); writeInsp(); return true; }
-    const ins = hit('[data-winsert]'); if (ins) { wMenu(ins, 'ins', `<h6>Insert</h6>${crMi('data-wins="image"', 'image', 'Photo')}${crMi('data-wins="table"', 'table', 'Table')}${crMi('data-wins="check"', 'list-checks', 'Checklist')}${crMi('data-wins="rule"', 'minus', 'Divider')}${crMi('data-wins="quote"', 'text-quote', 'Quote')}`); return true; }
-    const wi = hit('[data-wins]'); if (wi) { $('#lmenu')?.remove(); wFocus(); const k = wi.dataset.wins;
-      if (k === 'check') { document.execCommand('insertHTML', false, '<ul class="check"><li>&nbsp;</li></ul>'); }
-      else if (k === 'quote') document.execCommand('formatBlock', false, 'blockquote');
-      else document.execCommand('insertHTML', false, k === 'table' ? '<table><tr><th>Column</th><th>Column</th><th>Column</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table><p><br></p>' : k === 'rule' ? '<hr><p><br></p>' : `<figure contenteditable="false"><img src="${PH}life-hero-writing.webp" alt=""></figure><p><br></p>`);
-      writeOutRows(); writeStat(); return true; }
-    const pg = hit('[data-wpage]'); if (pg) { wMenu(pg, 'pg', `<h6>Page size</h6>${Object.entries(WPAGE).map(([k, p]) => crMi(`data-wpageset="${k}"`, '', `${p.n} · ${p.d}`, k === W.page ? ' on' : '')).join('')}`); return true; }
-    const ps = hit('[data-wpageset]'); if (ps) { $('#lmenu')?.remove(); W.page = ps.dataset.wpageset; writeFit(); writeInsp(); return true; }
-    const mg = hit('[data-wmargin]'); if (mg) { wMenu(mg, 'mg', `<h6>Margins</h6>${Object.entries(WMARG).map(([k, [n]]) => crMi(`data-wmarginset="${k}"`, '', n, k === W.margin ? ' on' : '')).join('')}`); return true; }
-    const ms = hit('[data-wmarginset]'); if (ms) { $('#lmenu')?.remove(); W.margin = ms.dataset.wmarginset; writeFit(); writeInsp(); return true; }
-    const zm = hit('[data-wzoom]'); if (zm) { wMenu(zm, 'zm', `<h6>Zoom</h6>${crMi('data-wz="fit"', '', 'Fit to window', W.zoom === 'fit' ? ' on' : '')}<span class="crsep"></span>${[.75, 1, 1.25, 1.5].map(z => crMi(`data-wz="${z}"`, '', Math.round(z * 100) + '%', W.zoom === z ? ' on' : '')).join('')}`); return true; }
-    const wz = hit('[data-wz]'); if (wz) { $('#lmenu')?.remove(); W.zoom = wz.dataset.wz === 'fit' ? 'fit' : +wz.dataset.wz; writeFit(); return true; }
-    const stt = hit('[data-wstat]'); if (stt) { const c = wCounts(); wMenu(stt, 'st', `<h6>This document</h6><div class="wrinfo"><span>Words</span><b>${c.w.toLocaleString()}</b><span>Characters</span><b>${c.ch.toLocaleString()}</b><span>Paragraphs</span><b>${c.para}</b><span>Pages</span><b>${c.pages}</b><span>Reading time</span><b>${c.min} min</b></div>`); return true; }
-    if (hit('[data-wleft]')) { W.left = !W.left; writeOut(); writeFit(); return true; }
-    if (hit('[data-wright]')) { W.right = !W.right; writeInsp(); writeTop(); writeFit(); return true; }
-    const rt = hit('[data-wrtab]'); if (rt) { W.rtab = rt.dataset.wrtab; writeInsp(); writeTop(); return true; }
-    if (hit('[data-wfind]')) { if (W.left && document.activeElement?.id === 'd-fq') { W.left = false; closeFind(); writeOut(); writeFit(); } else openFind(); return true; }
-    if (hit('[data-wfmt]')) { const open = W.right && W.rtab === 'format'; W.right = !open; W.rtab = 'format'; W.focus = false; writeInsp(); writeTop(); writeFit(); return true; }
-    if (hit('[data-wcms]')) { const open = W.right && W.rtab === 'comments'; W.right = !open; W.rtab = 'comments'; W.focus = false; writeInsp(); writeTop(); writeFit(); return true; }
-    if (hit('[data-wfocus]')) { W.focus = !W.focus; renderWrite(); $('#d-sel').classList.remove('show'); return true; }
-    const fst = hit('[data-wfstep]'); if (fst) { if (W.fcount) { W.fi = (W.fi + +fst.dataset.wfstep + W.fcount) % W.fcount; runFind(); wFindGo(); } return true; }
-    if (hit('[data-wrep]')) { W.rep = !W.rep; writeOut(); $(W.rep ? '#d-fr' : '#d-fq')?.focus(); return true; }
-    if (hit('[data-wrepone]') || hit('[data-wrepall]')) { const v = $('#d-fr')?.value ?? '', all = !!hit('[data-wrepall]'), rs = all ? [...(W.franges || [])].reverse() : [W.franges?.[W.fi]].filter(Boolean);
-      rs.forEach(r => { r.deleteContents(); r.insertNode(document.createTextNode(v)); }); doc().normalize(); const n = rs.length; runFind(); writeOutRows(); writeStat(); if (n) lToast($('#w-write'), all ? `Replaced ${n}` : 'Replaced 1'); return true; }
-    const go = hit('[data-wgo]'); if (go) { const h = wHs()[+go.dataset.wgo], d = $('#d-desk'); d.scrollTo({ top: d.scrollTop + h.getBoundingClientRect().top - d.getBoundingClientRect().top - 24, behavior: 'smooth' }); W.here = h; writeOutRows(); return true; }
-    const mk = hit('#wr-doc mark.cm'); if (mk) { W.cm = mk.dataset.cm; W.right = true; W.rtab = 'comments'; wMarks(); writeInsp(); writeTop(); writeFit(); $(`[data-wcm="${W.cm}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return false; }
-    const rs = hit('[data-wresolve]'); if (rs) { const id = rs.dataset.wresolve, c = CMS.find(x => x.id === id), m = doc().querySelector(`mark[data-cm="${id}"]`); if (m) m.replaceWith(...m.childNodes); CMS.splice(CMS.indexOf(c), 1); W.cm = null; writeInsp(); writeTop(); if (!c.draft) lToast($('#w-write'), 'Comment resolved'); return true; }
-    const po = hit('[data-wpost]'); if (po) { const c = CMS.find(x => x.id === po.dataset.wpost), v = $(`[data-wdraft="${c.id}"]`).value.trim(); if (!v) return true; c.t = v; c.draft = false; writeInsp(); writeTop(); return true; }
-    const rp = hit('[data-wreply]'); if (rp) { const c = CMS.find(x => x.id === rp.dataset.wreply); c.replying = !c.replying; writeInsp(); if (c.replying) $(`[data-wreplyt="${c.id}"]`)?.focus(); return true; }
-    const rq = hit('[data-wrepost]'); if (rq) { const c = CMS.find(x => x.id === rq.dataset.wrepost), v = $(`[data-wreplyt="${c.id}"]`).value.trim(); if (!v) return true; (c.re = c.re || []).push({ who: 'me', at: 'Now', t: v }); c.replying = false; writeInsp(); return true; }
-    const cc = hit('[data-wcm]'); if (cc && !hit('button,textarea')) { W.cm = cc.dataset.wcm; wMarks(); writeInsp(); wToCm(W.cm); return true; }
-    const tb = hit('[data-wtbl]'); if (tb) { wTbl(tb.dataset.wtbl); return true; }
-    const sw = hit('[data-wsw]'); if (sw) { wSwitch(sw.dataset.wsw); return true; }
-    const im = hit('[data-wimg]'); if (im) { wImg(im.dataset.wimg); return true; }
-    const isz = hit('[data-wimgsz]'); if (isz && W.img) { const k = isz.dataset.wimgsz; W.img.classList.remove('s', 'm', 'l'); if (k !== 'full') W.img.classList.add(k); W.img.dataset.sz = k; writeBar(); writeInsp(); return true; }
-    if (hit('[data-wdone]')) { const o = W.ctx === 'table' ? W.tbl : W.img, nx = o?.nextElementSibling; W.img = null; wSetCtx('text'); W.range = null;   // Done leaves the caret just after the object
-      if (nx) { const r = document.createRange(); r.selectNodeContents(nx); r.collapse(true); W.range = r; } wFocus(); writeBar(); writeInsp(); return true; }
-    const td = hit('[data-wtodo]'); if (td) { lToast($('#w-write'), td.dataset.wtodo); return true; }
-    if (W.ctx === 'image' && !hit('#d-insp') && !hit('#d-bar') && !hit('#lmenu')) { W.img = null; wSetCtx('text'); writeBar(); writeInsp(); }
-    return false; }
-  function wrChange(e) { const t = e.target, b = W.blk && doc().contains(W.blk) ? W.blk : null;
-    if (t.matches('[data-wprop]') && b) { const v = parseFloat(t.value); if (isNaN(v)) return; const k = t.dataset.wprop;
-      if (k === 'size') b.style.fontSize = (v / .75) + 'px'; else if (k === 'line') b.style.lineHeight = v; else if (k === 'before') b.style.marginTop = (v / .75) + 'px'; else if (k === 'after') b.style.marginBottom = (v / .75) + 'px'; writeStat(); }
-    if (t.matches('[data-walt]') && W.img) W.img.querySelector('img').alt = t.value; }
-
   /* ══ Tide ══════════════════════════════════════════════════════════════ */
   const secs = t => { const [m, s] = t.split(':').map(Number); return m * 60 + s; }, mmss = n => Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0'), tl = l => l.map(([t, d]) => ({ t, d }));
   const ALBUMS = [
@@ -308,13 +244,12 @@
       <button class="flo mwho" type="button" data-mdetails title="Details">${cvAv(c, 36)}<span><b>${esc(who(c).n)}</b><span>${sub}</span></span></button><span class="sp"></span>
       <span class="flo macts"><button class="ib" type="button" data-mcall="voice" aria-label="Call">${ic('phone')}</button><button class="ib" type="button" data-mcall="video" aria-label="Video call">${ic('video')}</button><button class="ib${c.pinned ? ' lit' : ''}" type="button" data-mpin aria-label="${c.pinned ? 'Unpin' : 'Pin'}" title="${c.pinned ? 'Unpin' : 'Pin'}">${ic('pin')}</button><button class="ib${MS.details ? ' on' : ''}" type="button" data-mdetails aria-label="Details" title="Details">${SVG.info}</button></span>`;
     hueOf(c, h => { $('#w-messages').style.setProperty('--ch', h); }); }
-  const MFILE = { presentations: ['Stage presentation', 'Stage'], editor: ['Markdown', 'Write'], documents: ['Write document', 'Write'], spreadsheets: ['Grid spreadsheet', 'Grid'] };
   function bubble(c, x, i, arr) { const prev = arr[i - 1], next = arr[i + 1], same = (a, b) => a && b && a.from === b.from && !b.day;
     const first = !same(prev, x), last = !same(x, next), mine = x.from === 'me', p = ppl(x.from);
     let inner = '';
     if (x.reply) { const r = c.msgs.find(y => y.id === x.reply); if (r) inner += `<button class="rq" type="button" data-mjump="${r.id}"><b>${r.from === 'me' ? 'You' : ppl(r.from).n.split(' ')[0]}</b><span>${esc(preview({}, r).replace(/^You: /, ''))}</span></button>`; }
     if (x.kind === 'photo') inner += `<img class="mph" src="${x.src}" alt="">`;
-    else if (x.kind === 'file') { const fk = { presentations: 'deck', editor: 'md', documents: 'doc', spreadsheets: 'sheet', notes: 'note' }[x.app] || 'deck'; inner += lFile({ n: x.name, k: fk, sz: x.size }, { open: `data-mtodo="Opening in ${lFileApp(fk)}"` }); }
+    else if (x.kind === 'file') { const fk = { presentations: 'deck', editor: 'md', documents: 'md', spreadsheets: 'sheet', notes: 'note' }[x.app] || 'deck'; inner += lFile({ n: x.name, k: fk, sz: x.size }, { open: `data-mtodo="Opening in ${lFileApp(fk)}"` }); }
     else if (x.kind === 'voice') { const at = MS.voiceAt[x.id] || 0, on = MS.playing === x.id, bars = Array.from({ length: 34 }, (_, k) => 5 + Math.round(Math.abs(Math.sin(k * 1.7 + x.id) * 13) + (k % 3) * 2));
       inner += `<span class="mvoice"><button class="mkey round" type="button" data-mplay="${x.id}" aria-label="${on ? 'Pause' : 'Play'}">${ic(on ? 'pause' : 'play')}</button><span class="wave">${bars.map((h, k) => `<i style="height:${h}px" class="${k / bars.length < at / x.dur ? 'p' : ''}"></i>`).join('')}</span><span class="vd num">${mmss2(on || at ? x.dur - at : x.dur)}</span></span>`; }
     else if (x.card) inner += { place: lPlaceCard, event: lEventCard, song: lSongCard, contact: lContactCard }[x.kind](x.card);

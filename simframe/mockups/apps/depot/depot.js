@@ -211,7 +211,7 @@
       + sec('', 'Recently', `<div class="dq-done">${D().done.map(([id, what, when, where]) => { const it = id === 'suno' ? null : item('app', id); return `<div class="dq-donerow">${it ? face(it, 'xs') : `<i class="dq-face glyph xs" style="--h:290">${ic('sparkles')}</i>`}<span><b>${it ? esc(it.name) : 'Suno'}</b><small>${esc(what)} · ${esc(where)}</small></span><time>${esc(when)}</time>${id === 'suno' ? `<button class="dq-link" type="button" data-dq-rollback>Go back to this</button>` : ''}</div>`; }).join('')}</div>`); }
 
   /* Library: what you have, against where you have it */
-  const libApps = () => { const ids = new Set(); devs().forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'write', 'notes'].forEach(id => ids.add(id)); Object.keys(ST.sent).filter(k => k.startsWith('app')).forEach(k => ids.add(k.slice(3))); return [...ids].map(id => item('app', id)).filter(Boolean); };
+  const libApps = () => { const ids = new Set(); devs().forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'notes'].forEach(id => ids.add(id)); Object.keys(ST.sent).filter(k => k.startsWith('app')).forEach(k => ids.add(k.slice(3))); return [...ids].map(id => item('app', id)).filter(Boolean); };
   function library() { const ds = devs(), its = libApps().sort((a, b) => a.name.localeCompare(b.name)), me = here();
     const upd = new Set(pending().flatMap(p => p.devs.map(d => p.app + d)));
     const cell = (it, d) => { const can = it.runs.includes(d.form), has = onDevices(it).includes(d.id);

@@ -57,37 +57,6 @@ html[data-phone] .win.phone .crphbar .crpo { flex: 1.6 1 0 !important; width: au
 .crinfo2 { gap: 6px; } .crprow { display: flex; align-items: center; gap: 12px; padding: 4px 6px; } .crprow > span { display: grid; min-width: 0; } .crprow b { font-size: 14.5px; font-weight: 650; } .crprow small { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .crinfo2 dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 6px 0 2px; padding: 8px 6px 0; box-shadow: inset 0 1px 0 var(--hair); font-size: 13.5px; } .crinfo2 dt { color: var(--ink-3); } .crinfo2 dd { margin: 0; text-align: right; }
 
-/* Viola on a phone: the page reaches the status bar; one bar (Back, address, tabs, ⋯); the sample site is responsive too */
-#w-viola.vnarrow #v-top { display: none !important; }
-html[data-phone] .win.phone .vphbar { left: 16px !important; right: auto; width: calc(100% - 32px) !important; max-width: none !important; transform: none; margin: 0 !important; bottom: 34px !important; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px !important; border-radius: 26px !important; }
-html[data-phone] .win.phone .vphbar .fexp { flex: 0 0 100%; max-height: 560px; overflow-y: auto; scrollbar-width: none; }
-html[data-phone] .win.phone .vphbar > .srch { flex: 1; } html[data-phone] .win.phone .vphbar > .ib { flex: none !important; }
-html[data-phone] #w-viola.phone .vphbar .fexp [data-vreload] { display: flex !important; }
-#w-viola.vnarrow #v-main::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 44px; z-index: 6; background: #0c0c0d; pointer-events: none; }
-html[data-phone] #w-viola.vnarrow #v-web.start { background: var(--isle); }   /* the status bar gets its own ground over any page */
-.vaddr2 { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 14px; border-radius: 20px; background: var(--well); box-shadow: var(--well-edge); font-size: 15px; font-weight: 600; color: var(--ink); }
-.vaddr2 > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vaddr2 svg.i { width: 16px; height: 16px; } .vaddr2 .lock { display: grid; color: oklch(0.72 0.14 150); } .vaddr2:has(> svg.i:first-child) { color: var(--ink-3); font-weight: 500; }
-.vtabsb .vtc { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 7px; box-shadow: inset 0 0 0 2px currentColor; font-size: 11.5px; font-weight: 750; }
-.vphbar [data-vpx="more"] { position: relative; } .vdot { position: absolute; top: 11px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: oklch(0.6 0.17 255); }
-.vpins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; } .vpins button { display: grid; justify-items: center; gap: 6px; padding: 4px 0; font-size: 12px; color: var(--ink-2); }
-.vpins button > span { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 18px; background: var(--well); box-shadow: var(--well-edge); } .vpins img { width: 28px; height: 28px; }
-.vfav2 { width: 22px; height: 22px; flex: none; } .vphbar .fexr2 > span { display: grid; min-width: 0; } .vphbar .fexr2 > span > small { font-size: 12px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vphbar .fexr2 .lcount { margin-left: auto; }
-.vtabs2 .fexs { margin-bottom: 6px; } .vtabs2 .fsch .dot { width: 8px; height: 8px; border-radius: 50%; margin: 0; } .vtabs2 .fsch em { font-style: normal; color: var(--ink-3); font-size: 12px; }
-.vtabs2 .media { margin: 2px 0 8px; } .vtabs2 .fexh { display: flex; align-items: center; gap: 8px; } .vtabs2 .fexh .dot { width: 8px; height: 8px; border-radius: 50%; }
-.vtrow { display: flex; align-items: center; gap: 2px; border-radius: 16px; } .vtrow.on { background: var(--chip); box-shadow: var(--chip-edge); }
-.vtgo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 10px; text-align: left; font-size: 14.5px; color: var(--ink); } .vtgo img { width: 22px; height: 22px; flex: none; } .vtgo > span { display: grid; min-width: 0; } .vtgo > span, .vtgo small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vtgo small { font-size: 12px; color: var(--ink-3); } .vtgo > svg.i { width: 16px; height: 16px; color: var(--ink-3); }
-.vtrow .ib { width: 40px !important; height: 40px !important; color: var(--ink-3); }
-.vnewt { position: sticky; bottom: 0; z-index: 1; width: 100% !important; margin-top: 8px; justify-content: center; font-size: 15px !important; gap: 8px !important; padding: 0 16px !important; }
-.vmore2 .fsha { margin-bottom: 6px; } .vmore2 .fsha .fvt.on svg.i { color: oklch(0.8 0.15 85); fill: currentColor; } .vmore2 .fsha .fvt:disabled { opacity: .4; }
-.vphbar .fexp .crmi { display: flex; align-items: center; gap: 12px; width: 100%; height: 48px; padding: 0 10px; border-radius: 16px; font-size: 15px; color: var(--ink); text-align: left; }
-.vdl2 .dlls { display: grid; gap: 6px; }
-/* the sample site, as a real site would lay out on a phone */
-@container win (max-width: 559px) {
-  .vwin .w-nav { top: 52px; margin: 52px 12px 0; gap: 0; height: 48px; padding: 0 6px 0 16px; } .vwin .w-nav > span:not(.dl2) { display: none; } .vwin .w-nav .dl2 { height: 36px; font-size: 13px; }
-  .vwin .w-hero { height: 640px; margin-top: -100px; } .vwin .w-hero .copy { padding: 0 20px; bottom: 34px; } .vwin .w-hero h2 { font-size: 46px; line-height: .98; } .vwin .w-hero p { font-size: 15px; line-height: 1.45; }
-  .vwin .w-post { padding: 28px 16px 140px; } .vwin .w-start { padding-top: 60px; } .vwin .w-post h2 { font-size: 34px; } .vwin .w-post p { font-size: 17px; } .vwin .w-hub { padding: 24px 16px 140px; } .vwin .w-hub .cats { overflow-x: auto; scrollbar-width: none; } .vwin .w-hub .cats span { flex: none; }
-  .vwin .w-sec { padding: 28px 16px 140px; } .vwin .w-sec h3 { font-size: 27px; } .vwin .w-cards { grid-template-columns: 1fr; gap: 12px; } .vwin .w-card { aspect-ratio: 16 / 11; }
-}
 
 .crtop2 { margin: 8px 0 6px; } html[data-phone] #w-charlie.phone .crtop2 { margin-top: 46px; } .crtop2 h1 { margin: 0 0 12px; font-size: 24px; font-weight: 700; letter-spacing: -.025em; line-height: 1.18; }
 .crsc { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px 12px 12px; border-radius: 20px; background: var(--card); box-shadow: var(--chip-edge); text-align: left; color: var(--ink); }
@@ -400,24 +369,9 @@ html[data-phone] #w-weather.phone .wxphbar .fexp { flex: 0 0 100%; max-height: 5
 .wxalp .fexr2 > span { flex: 1; display: grid; } .wxalp .fexr2 small, .wxplp .fexr2 small { font-size: 12px; color: var(--ink-3); } .wxalp .wxalert { color: var(--ink); } .wxnone { margin: 6px 8px; font-size: 13.5px; color: var(--ink-3); }
 .wxplp .fexr2 > span { flex: 1; display: grid; } .wxplp .fexr2 em { font-style: normal; font-size: 16px; font-weight: 650; } .wxplp .fexr2.on { background: var(--chip); box-shadow: var(--chip-edge); }
 
-/* Write on a phone */
-#w-write.wrph #d-out, #w-write.wrph #d-insp, #w-write.wrph #d-stat, #w-write.wrph #d-zoom { display: none !important; }
-#w-write.wrph > .tbar { position: absolute; left: 0; right: 0; top: 0; z-index: 20; height: 100px !important; padding: 48px 16px 8px !important; display: flex !important; align-items: center; gap: 10px; background: linear-gradient(var(--win) 70%, transparent) !important; }
-.wrback { display: flex !important; align-items: center; gap: 2px; width: auto !important; min-width: 0 !important; height: 44px; padding: 0 14px 0 8px !important; border-radius: 16px; background: var(--float); box-shadow: var(--sh-float), inset 0 0 0 1px var(--hair); font-size: 14px; font-weight: 600; color: var(--ink); } .wrback svg.i { width: 20px; height: 20px; }
-.wrtt { flex: 1; min-width: 0; display: grid; font-size: 14px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wrtt small { font-size: 11.5px; font-weight: 500; color: var(--ink-3); }
-.wravs2 { display: flex !important; width: auto !important; min-width: 0 !important; margin-left: auto; padding: 4px !important; border-radius: 16px; background: var(--float); box-shadow: var(--sh-float), inset 0 0 0 1px var(--hair); } .wravs2 .av + .av { margin-left: -8px; }
-#w-write.wrph #d-desk { padding: 104px 0 0 !important; } #w-write.wrph #d-sheet { width: auto !important; min-height: 0 !important; margin: 0 !important; padding: 24px 18px 180px !important; border-radius: 22px 22px 0 0; zoom: 1 !important; box-shadow: none !important; }
-#w-write.wrph #wr-doc h1 { font-size: 30px; line-height: 1.12; } #w-write.wrph #wr-doc p, #w-write.wrph #wr-doc li { font-size: 17px; line-height: 1.6; }
-html[data-phone] #w-write.phone .wrphbar { left: 16px !important; right: auto; width: calc(100% - 32px) !important; max-width: none !important; transform: none !important; margin: 0 !important; bottom: 34px !important; height: auto !important; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px !important; border-radius: 26px !important; }
-html[data-phone] #w-write.phone .wrphbar > :is(.ib, .bt) { flex: 1; width: auto !important; } html[data-phone] #w-write.phone .wrphbar .fexp { flex: 0 0 100%; max-height: 520px; overflow-y: auto; scrollbar-width: none; }
-html[data-phone] #w-write.phone .wrphbar .wrdone { flex: 1.4 !important; padding: 0 14px !important; font-size: 15px !important; justify-content: center; }
-.wrcb { position: relative; } .wrcb em { position: absolute; top: 6px; right: calc(50% - 20px); min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: oklch(0.6 0.17 255); color: #fff; font: 700 10px/16px var(--font); font-style: normal; }
-.wrfmt { gap: 8px; } .wrfrow { display: flex; gap: 4px; } .wrfrow button { flex: 1; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--well); box-shadow: var(--well-edge); color: var(--ink-2); } .wrfrow button.on { background: var(--chip); box-shadow: var(--chip-edge); color: var(--ink); } .wrfrow svg.i { width: 18px; height: 18px; }
+.wrfrow { display: flex; gap: 4px; } .wrfrow button { flex: 1; height: 44px; display: grid; place-items: center; border-radius: 14px; background: var(--well); box-shadow: var(--well-edge); color: var(--ink-2); } .wrfrow button.on { background: var(--chip); box-shadow: var(--chip-edge); color: var(--ink); } .wrfrow svg.i { width: 18px; height: 18px; }
 .wrhl { display: flex; gap: 8px; padding: 0 4px; } .wrhl button { width: 34px; height: 34px; border-radius: 50%; background: var(--hc); box-shadow: inset 0 0 0 1px var(--hair); } .wrhl button[style*="transparent"] { background: linear-gradient(135deg, transparent 45%, oklch(0.6 0.2 25) 45% 55%, transparent 55%); }
-.wrmore .cfield { margin-bottom: 4px; } .wrol span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wrol.l2 { padding-left: 18px; } .wrol.l3 { padding-left: 32px; font-size: 14px; color: var(--ink-2); } .wrol { height: 42px !important; }
-.wrcount { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 4px; } .wrcount span { display: grid; justify-items: center; padding: 10px 0; border-radius: 16px; background: var(--well); box-shadow: var(--well-edge); font-size: 11.5px; color: var(--ink-3); } .wrcount b { font-size: 17px; color: var(--ink); }
-.wrwho { display: flex; align-items: center; gap: 12px; padding: 4px 6px; } .wrwho > span { display: grid; } .wrwho b { font-size: 14.5px; } .wrwho small { font-size: 12px; color: var(--ink-3); } .fsha.c2 { grid-template-columns: 1fr 1fr; margin-top: 6px; }
-.wrcms { gap: 8px; } .wrnone { margin: 4px 8px; font-size: 13px; color: var(--ink-3); }
+.fsha.c2 { grid-template-columns: 1fr 1fr; margin-top: 6px; }
 
 /* Tasks on a phone */
 html[data-phone] #w-tasks.phone #tk-det { display: none !important; } html[data-phone] #w-tasks.phone #tk-side { display: none !important; }
@@ -578,13 +532,6 @@ html[data-phone] .win.phone :is(#lmenu, .crpop, .pop) .crmi { min-height: 48px; 
 .ckal2 .fexr2 .cfsw { margin-left: auto; } .ckal2 .fexr2.red { color: oklch(0.66 0.19 25); }
 .ckalrow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex: 0 0 100%; } html[data-phone] #w-clock.phone .ckalrow .bt { width: auto !important; height: 48px; justify-content: center; font-size: 15px !important; border-radius: 20px; }
 .ckrow[data-ckedit] { cursor: pointer; }
-
-/* Viola: tabs as live cards */
-.vtcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 2px; } .vtcards .vtgh { grid-column: 1 / -1; margin-top: 4px; }
-.vtcard { position: relative; border-radius: 18px; overflow: hidden; background: var(--well); box-shadow: var(--well-edge); } .vtcard.on { box-shadow: 0 0 0 2.5px oklch(0.7 0.14 var(--acc)); }
-.vtcgo { display: grid; width: 100%; text-align: left; } .vtch { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 30px 0 8px; font-size: 11.5px; color: var(--ink); } .vtch img { width: 14px; height: 14px; flex: none; } .vtch b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vtch svg.i { width: 12px; height: 12px; color: var(--ink-3); flex: none; }
-.vtcp { position: relative; display: block; height: 200px; overflow: hidden; background: #f4f3ef; pointer-events: none; } .vtcpi { position: absolute; left: 0; top: 0; width: 402px; transform: scale(.43); transform-origin: 0 0; color: #1b1b19; } .vtcpi .w-nav { margin-top: 10px !important; } .vtcpi.start { background: var(--isle); height: 470px; }
-.vtcx { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--ink-2); } .vtcx:hover { background: var(--fill-1); } .vtcx svg.i { width: 13px; height: 13px; }
 
 /* Maps: Guides */
 .mpguides { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; } .mpguides button { flex: none; width: 150px; height: 104px; display: flex; align-items: flex-end; padding: 10px; border-radius: 16px; background: center/cover; position: relative; overflow: hidden; text-align: left; color: #fff; }

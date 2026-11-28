@@ -58,7 +58,6 @@ html[data-phone] .win.phone .fbar > :is(label.srch, .ib, .bt) { margin-left: 0 !
 .cmzoom2 button.on { background: rgba(255,255,255,.12) !important; color: oklch(0.88 0.15 90) !important; }
 .pnctrl2.v { background: rgba(38,38,42,.78) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px rgba(0,0,0,.6), 0 12px 32px -8px rgba(0,0,0,.6); }
 
-.vtcp { contain: layout paint; } .vtcstart { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--isle); } .vtcstart img { width: 44px; height: 44px; } .vtcstart i { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 10px; background: var(--well); box-shadow: var(--well-edge); font-style: normal; font-size: 10.5px; color: var(--ink-3); } .vtcstart i svg.i { width: 11px; height: 11px; }
 /* Filer and Notes: no sidebar toggle in the desktop title bar (F9 still toggles; on a phone the button still opens the drawer) */
 .win:not(.phone):is(#w-filer, #w-notes) > .tbar .lsidebtn { display: none; }
 /* Filer: Back sits beside the folder's name, on the title's line, not above it */
@@ -394,7 +393,7 @@ html[data-phone] .win.phone .fbar.phsearch > .phsx { flex: none; }
 
 /* ── Tablet (a .phone window 600 wide or more): the app's own layout, clear of the clock ─────────────
    Sidebars stay beside the content (no drawers); their tops start below the status bar like the content does. */
-html[data-phone] .win.phone:not(.navopen) :is(.rail, .pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar, .cside, .crside, .crnav, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) { padding-top: 50px !important; }
+html[data-phone] .win.phone:not(.navopen) :is(.rail, .pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar, .cside, .crside, .crnav, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) { padding-top: 50px !important; }
 
 /* ── List-first apps on a phone (desktop/phone.js stackStart): the list is the screen ─────────────────
    Messages, Charlie, Contacts and Settings open on their list, full screen, in the app's own ground. Picking an item
@@ -563,12 +562,12 @@ html[data-phone] #w-charlie.phone.phboxes .crnav .crni { min-height: 44px; font-
 /* ── The drawer, v71b: it comes out of the bottom-left corner, below the header ──────────────────────
    Square to the screen's left and bottom edges, one rounded corner at top right, starting under the top row so the
    app's header stays in view above it. */
-html[data-phone] .win.phone.navopen :is(.rail, .pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar):not(.phstack *) {
+html[data-phone] .win.phone.navopen :is(.rail, .pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar):not(.phstack *) {
   top: 64px !important; bottom: 0 !important; padding: 16px 12px 40px !important; border-radius: 0 30px 0 0 !important;
   box-shadow: 0 0 0 100vmax rgba(0,0,0,.4), 14px -6px 40px -16px rgba(0,0,0,.55), inset -1px 0 0 var(--hair), inset 0 1px 0 var(--hair) !important;
   animation: phdrawer2 .34s cubic-bezier(.3,1.05,.4,1) both !important; }
 @keyframes phdrawer2 { from { translate: -100% 0; } }
-@supports (corner-shape: squircle) { html[data-phone] .win.phone.navopen :is(.rail, .pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) { corner-shape: round !important; } }
+@supports (corner-shape: squircle) { html[data-phone] .win.phone.navopen :is(.rail, .pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) { corner-shape: round !important; } }
 
 html[data-phone] #w-charlie.phone.phboxes .crnav:not(*) { top: 108px !important;   /* superseded: the island grows into the mailboxes (see 'the title island grows') */ bottom: 0 !important; border-radius: 0 30px 0 0 !important; padding-top: 18px !important; }
 
@@ -798,7 +797,7 @@ html[data-phone] .win.phone .tphbar { height: auto; } html[data-phone] .win.phon
 /* ── The drawer: every app's sidebar, one way ──────────────────────────────────────────────────
    Full height from the left edge, clear of the clock and the home bar, rounded on its open side, solid, over a
    dimmed app. It slides in. Each app keeps its own contents; only the surface is shared. */
-html[data-phone] .win.phone.navopen :is(.rail, .pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) {
+html[data-phone] .win.phone.navopen :is(.rail, .pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) {
   position: absolute !important; z-index: 46 !important; inset: 0 auto 0 0 !important; width: min(328px, calc(100% - 52px)) !important; max-width: none !important; height: auto !important;
   margin: 0 !important; padding: 54px 12px 38px !important; opacity: 1 !important; transform: none !important;
   display: flex !important; flex-direction: column; align-items: stretch !important; gap: 0;
@@ -806,7 +805,7 @@ html[data-phone] .win.phone.navopen :is(.rail, .pside, .vside, .nside, .dpside, 
   box-shadow: 0 0 0 100vmax rgba(0,0,0,.44), 18px 0 50px -18px rgba(0,0,0,.55), inset -1px 0 0 var(--hair) !important;
   animation: phdrawer .38s cubic-bezier(.3,1.1,.4,1) both; }
 @keyframes phdrawer { from { translate: -104% 0; } }
-@supports (corner-shape: squircle) { html[data-phone] .win.phone.navopen :is(.rail, .pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) { corner-shape: squircle; border-radius: 0 44px 44px 0 !important; } }
+@supports (corner-shape: squircle) { html[data-phone] .win.phone.navopen :is(.rail, .pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) { corner-shape: squircle; border-radius: 0 44px 44px 0 !important; } }
 /* Filer's icon rail opens as rows: icon, then name, then the drive's fill where there is one */
 html[data-phone] #w-filer.phone.navopen .rail { gap: 2px; }
 html[data-phone] #w-filer.phone.navopen .rail .ri { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0 12px; min-height: 48px; padding: 0 12px; font-size: 15px; font-weight: 500; text-align: left; border-radius: 14px; }
@@ -816,6 +815,6 @@ html[data-phone] #w-filer.phone.navopen .rail .ri .cap { width: 64px; margin: 0;
 html[data-phone] #w-filer.phone.navopen .rail .rsep { width: auto; margin: 10px 12px; }
 /* rows in a drawer are thumb rows: 44 tall, 15px names; the search at its foot is 42 tall with 16px type, so
    typing into it never zooms the page */
-html[data-phone] .win.phone.navopen :is(.pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) :is(.si, .lfsi, .trow, .vside .tab) { min-height: 44px; height: auto; padding-top: 0; padding-bottom: 0; font-size: 15px; border-radius: 14px; }
-html[data-phone] .win.phone.navopen :is(.pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) :is(.si, .lfsi) svg.i { width: 19px; height: 19px; }
-html[data-phone] .win.phone.navopen :is(.pside, .vside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) .sh { font-size: 12.5px; margin-top: 18px; }
+html[data-phone] .win.phone.navopen :is(.pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) :is(.si, .lfsi, .trow) { min-height: 44px; height: auto; padding-top: 0; padding-bottom: 0; font-size: 15px; border-radius: 14px; }
+html[data-phone] .win.phone.navopen :is(.pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) :is(.si, .lfsi) svg.i { width: 19px; height: 19px; }
+html[data-phone] .win.phone.navopen :is(.pside, .nside, .dpside, .vwside, .cfside, .wxside, .lfside, .msidebar) .sh { font-size: 12.5px; margin-top: 18px; }

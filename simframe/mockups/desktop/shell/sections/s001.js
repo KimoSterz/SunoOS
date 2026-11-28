@@ -54,7 +54,7 @@
   const SHOWCASE = new URLSearchParams(location.search).has('showcase');
   /* The showcase used to pin 24 apps; since the launcher (25 Oct) the website shows the same shelf as everywhere else (27 Oct 2026). */
   /* pins whose app is not on the shelf (the showcase drops the mockup-only apps) are left out of the dock */
-  const PIN = ['filer', 'viola', 'tide', 'youtube', 'discord', 'messages', 'charlie', 'notes', 'write', 'photos', 'calendar', 'term', 'depot', 'settings'];
+  const PIN = ['filer', 'tide', 'youtube', 'discord', 'messages', 'charlie', 'notes', 'photos', 'calendar', 'term', 'depot', 'settings'];
   const LDK = a => document.querySelector(`.shelf .dk[data-app="${a}"]`), LICON = a => LDK(a)?.querySelector('img')?.getAttribute('src') || '', LNAME = a => LDK(a)?.getAttribute('aria-label') || a;
   const ALL = () => [...document.querySelectorAll('.shelf .dk[data-app]')].map(d => d.dataset.app).filter(a => a !== 'picker' && a !== 'modal' && !(SHOWCASE && a === 'playground'));
   let RUN = new Set(), APPS = [];
@@ -168,7 +168,7 @@
     I.push({ k: '5g', txt: '5G', n: 'Mobile data', v: '5G · strong signal', row: 1 });
     I.push({ k: 'vpn', g: 'shield-check', n: 'VPN', v: 'Mullvad · connected', row: 1 });
     I.push({ k: 'bt', g: 'bluetooth', n: 'Bluetooth', v: 'Headphones connected', row: 1 });
-    I.push({ k: 'cam', g: 'camera', n: 'Camera', v: 'In use by Viola', row: 2, tone: 'cam' });
+    I.push({ k: 'cam', g: 'camera', n: 'Camera', v: 'In use by Messages', row: 2, tone: 'cam' });
     if (C.on && !C.muted) I.push({ k: 'mic', g: 'mic', n: 'Microphone', v: 'In use by the call', row: 2, tone: 'mic' });
     if (S.dnd) I.push({ k: 'dnd', g: 'moon', n: 'Do Not Disturb', v: 'On until you turn it off', row: 2 });
     I.push({ k: 'caf', g: 'coffee', n: 'Caffeine', v: 'Keeping the screen awake', row: 2, ext: true });
@@ -373,7 +373,7 @@
   /* ── Notifications ─────────────────────────────────────────────────────── */
   const nl = $('#nl'), ninner = $('#ninner');
   const NA = { messages: 'Messages', calendar: 'Calendar', 'app-store': 'Depot', phone: 'Phone', files: 'Filer' };
-  let NQ = [{ id: 1, app: 'app-store', title: 'Updates are ready', body: 'Viola and 3 other apps can update tonight.', acts: ['Update', 'Later'], at: Date.now() - 38 * 60e3 }, { id: 2, app: 'calendar', title: 'Launch walkthrough', body: 'Today at 7:30 PM · Studio', acts: ['Snooze'], at: Date.now() - 12 * 60e3 }];
+  let NQ = [{ id: 1, app: 'app-store', title: 'Updates are ready', body: 'Notes and 3 other apps can update tonight.', acts: ['Update', 'Later'], at: Date.now() - 38 * 60e3 }, { id: 2, app: 'calendar', title: 'Launch walkthrough', body: 'Today at 7:30 PM · Studio', acts: ['Snooze'], at: Date.now() - 12 * 60e3 }];
   let NS = 'rest', nTimer = 0, nid = 3, fresh = false, idleBuzz = 0;
   const ago = t => { const m = Math.round((Date.now() - t) / 60e3); return m < 1 ? 'now' : m < 60 ? m + 'm' : Math.round(m / 60) + 'h'; };
   const tileOf = n => n.face ? `<span class="nt face" style="${faceBg(n.face, 34)}"><i class="mini" style="background-image:url(${IC}${n.app}.svg)"></i></span>` : `<span class="nt" style="background-image:url(${IC}${n.app}.svg)"></span>`;

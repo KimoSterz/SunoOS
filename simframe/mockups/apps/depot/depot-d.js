@@ -101,7 +101,7 @@
     t.innerHTML = deep ? `<button class="ib" type="button" data-dpd-back aria-label="Back">${ic('chevron-left')}</button>${corner(true)}` : `<img src="${K.A}app-store.svg" alt=""><b>Depot</b>${K.lSideBtn(W)}`; }
 
   /* ── the sidebar: your Suno ── */
-  function libItems() { const ids = new Set(); devs().forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'write', 'notes', 'calendar'].forEach(id => ids.add(id));
+  function libItems() { const ids = new Set(); devs().forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'notes', 'calendar'].forEach(id => ids.add(id));
     Object.keys(ST.has).forEach(k => { if (k.startsWith('app:') && ST.has[k].length) ids.add(k.slice(4)); });
     const A = [...ids].map(id => item('app', id)).filter(it => it && has(it).length).sort((a, b) => a.name.localeCompare(b.name));
     return [...A, ...D().looks.map(l => item('look', l.id)).filter(it => has(it).length), ...D().tweaks.map(t => item('tweak', t.id)).filter(it => has(it).length)]

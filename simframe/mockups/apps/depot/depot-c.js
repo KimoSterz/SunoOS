@@ -154,7 +154,7 @@
     const bg = art ? `<i class="dpc-sart" style="background-image:url(${art})"></i>` : s.kind === 'row' ? `<i class="dpc-sart mosaic">${s.items.slice(0, 6).map(([k, id]) => item(k, id)).filter(Boolean).map(x => face(x, 'xs')).join('')}</i>`
       : `<i class="dpc-sart g-${s.kind}" style="--h:${tw?.hue ?? (s.form === 'tv' ? 250 : s.form === 'home' ? 50 : 200)}">${ic(tw ? tw.x.icon : s.form ? formOf(s.form).icon : 'arrow-right')}</i>`;
     return `<button class="dpc-story${on}" type="button" data-dpc-pick="${key}">${bg}<span><small>${esc(s.kick)}</small><b>${esc(title)}</b></span></button>`; }
-  const libItems = () => { const ids = new Set(); devs().forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'write', 'notes', 'calendar'].forEach(id => ids.add(id));
+  const libItems = () => { const ids = new Set(); devs().forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'notes', 'calendar'].forEach(id => ids.add(id));
     Object.keys(ST.has).forEach(k => { if (k.startsWith('app:') && ST.has[k].length) ids.add(k.slice(4)); });
     const A = [...ids].map(id => item('app', id)).filter(it => it && has(it).length).sort((a, b) => a.name.localeCompare(b.name));
     const L = D().looks.map(l => item('look', l.id)).filter(it => has(it).length), T = D().tweaks.map(t => item('tweak', t.id)).filter(it => has(it).length);

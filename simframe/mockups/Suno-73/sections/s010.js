@@ -514,11 +514,11 @@
        Apps         where it can go, a scroller: Messages, Mail, Nearby, then apps that take it in (Notes, Photos, Canvas, Write, Ari)
        Actions      an inset list: Copy, Save a copy, Print
        Link         an inset: who the link works for (a picker), and Copy link as a raised button inside it
-     Documents people work on together (Write, Notes, Canvas, Grid, Stage, Reel) open on "Work together": add people by
+     Documents people work on together (Notes, Canvas, Grid, Stage, Reel) open on "Work together": add people by
      name or @username, choose what each can do, and who the link works for. "Send a copy" is the file sheet. */
   const SHR = { docs: {}, spec: null, anchor: null, q: '', menu: null, sent: {}, near: false, nearFound: 0, copied: '', linkFor: 'people', mode: 'together' };
   const SHPPL = ['PR', 'NF', 'TH', 'SK', 'AR', 'AC', 'JK', 'ZM'], SHROLE = [['edit', 'Can edit'], ['comment', 'Can comment'], ['view', 'Can view']];
-  const SHDOC = ['write', 'notes', 'canvas', 'grid', 'stage', 'reel'], SHNEAR = [['Priya’s ThinkPad', 'monitor'], ['Nick’s phone', 'smartphone']];
+  const SHDOC = ['notes', 'canvas', 'grid', 'stage', 'reel'], SHNEAR = [['Priya’s ThinkPad', 'monitor'], ['Nick’s phone', 'smartphone']];
   const shFirst = k => PPL[k].n.split(' ')[0];
   function shSpec(btn) { const win = btn.closest('.win'), app = win?.dataset.app || '', title = (win?.querySelector('.ttl h1, h1')?.textContent || win?.querySelector('.tbar b')?.textContent || 'Untitled').trim(), icon = `<img src="${cfIco(app)}" alt="">`;
     if (app === 'filer') { const f = fSelFile(); return f ? { kind: 'file', img: f.k === 'img', t: f.n, sub: `${KIND[f.k]} · ${f.size}`, th: f.src ? `<img src="${f.src}" alt="">` : mini(f) } : { kind: 'file', t: 'Launch', sub: `Folder · ${FILES.length} items`, th: FOLDER }; }
@@ -528,11 +528,11 @@
     if (app === 'contacts') { const k = CT.cur, p = ppl(k); return { kind: 'contact', self: k, u: p.u, t: p.n, sub: p.u ? `simplyluma.com/@${p.u}` : 'Contact card', th: av(k, 46) }; }
     if (app === 'maps') { if (btn.dataset.share === 'loc') return { kind: 'link', t: 'My location', sub: 'Live for 1 hour · Suno Studio, 2nd St', th: `<span class="shloc">${ic('navigation')}</span>` }; const p = mpP(MP.place); if (p) return { kind: 'link', t: p.n, sub: `${p.c} · ${p.addr}, Oakland`, th: `<img src="${p.img}" alt="">` }; }
     if (app === 'youtube') return ytShare();
-    if (app === 'viola' || app === 'maps' || app === 'tide') return { kind: 'link', t: title, sub: { viola: 'simplyluma.com', maps: 'A place in Maps', tide: 'An album in Tide' }[app], th: icon };
+    if (app === 'maps' || app === 'tide') return { kind: 'link', t: title, sub: { maps: 'A place in Maps', tide: 'An album in Tide' }[app], th: icon };
     const img = win?.querySelector('.main img:not([src$=".svg"]), .isle img:not([src$=".svg"])'); return { kind: 'file', img: app === 'photos' || app === 'viewer' || app === 'darkroom', t: title, sub: cfName(app), th: img ? `<img src="${img.getAttribute('src')}" alt="">` : icon }; }
   const shIc = a => `<span class="shic"><img src="${cfIco(a)}" alt=""></span>`, shSys = g => `<span class="shic sys">${ic(g)}</span>`;
   function shTargets(s) { const t = [['messages', 'Messages', shIc('messages')], ['charlie', 'Mail', shIc('charlie')], ['nearby', 'Nearby', shSys('radar')], ['notes', 'Notes', shIc('notes')]];
-    if (s.img) t.push(['photos', 'Photos', shIc('photos')], ['canvas', 'Canvas', shIc('canvas')]); else if (s.kind !== 'link') t.push(['write', 'Write', shIc('write')]);
+    if (s.img) t.push(['photos', 'Photos', shIc('photos')], ['canvas', 'Canvas', shIc('canvas')]);;
     t.push(['ari', 'Ari', shIc('ari')]); return t; }
   function shMenu(k, opts, cur) { return SHR.menu === k ? `<div class="shmenu">${opts.map(([v, n, sub]) => `<button type="button" class="${v === cur ? 'on' : ''}" data-shpick="${k}:${v}"><span><b>${n}</b>${sub ? `<small>${sub}</small>` : ''}</span>${v === cur ? ic('check') : ''}</button>`).join('')}${typeof k === 'number' ? `<span class="crsep"></span><button type="button" class="red" data-shrm="${k}"><span><b>Remove</b></span></button>` : ''}</div>` : ''; }
   function shHTML() { const s = SHR.spec, doc = s.kind === 'doc', together = doc && SHR.mode === 'together';
@@ -566,7 +566,7 @@
   function shClick(e, hit) { const s = SHR.spec; if (!s) return;
     const md = hit('[data-shmode]'); if (md) { SHR.mode = md.dataset.shmode; SHR.menu = null; shDraw(); return; }
     const to = hit('[data-shto]'); if (to) { const k = to.dataset.shto; SHR.sent[k] = true; shDraw(); shToast(`Sent to ${shFirst(k)} in Messages`); return; }
-    const ap = hit('[data-shapp]'); if (ap) { const a = ap.dataset.shapp, msg = { messages: 'A new message', charlie: 'A new email', notes: 'Added to a new note', photos: 'Added to Photos', canvas: 'Placed on a new board in Canvas', write: 'Opened in Write', ari: 'Ari has it. Ask what you like.' }[a];
+    const ap = hit('[data-shapp]'); if (ap) { const a = ap.dataset.shapp, msg = { messages: 'A new message', charlie: 'A new email', notes: 'Added to a new note', photos: 'Added to Photos', canvas: 'Placed on a new board in Canvas', ari: 'Ari has it. Ask what you like.' }[a];
       shToast(a === 'messages' || a === 'charlie' ? `${msg} with ${s.t} attached` : msg); shClose(); if (window.lumaDesk) lumaDesk.open(a); return; }
     if (hit('[data-shnearby]')) { SHR.near = !SHR.near; SHR.nearFound = 0; shDraw(); if (SHR.near) SHNEAR.forEach((_, i) => setTimeout(() => { if (!SHR.near) return; SHR.nearFound = i + 1; shDraw(); }, 700 + i * 700)); return; }
     const nd = hit('[data-shnear]'); if (nd) { SHR.sent['n:' + nd.dataset.shnear] = true; shDraw(); shToast(`Sent to ${nd.dataset.shnear}`); return; }
@@ -600,7 +600,7 @@
   /* ══ File card: one look for a file anywhere (a message, an email, a download) ═══
      The file's own face (a photo's thumbnail, or the app that opens it), its name, size and kind, and one Open. */
   const LFK = { deck: ['Stage presentation', 'presentations', 'Stage'], pdf: ['PDF document', 'viewer', 'Viewer'], sheet: ['Grid spreadsheet', 'spreadsheets', 'Grid'], img: ['Image', 'photos', 'Photos'], zip: ['ZIP archive', 'files', 'Filer'],
-    md: ['Markdown', 'documents', 'Write'], doc: ['Write document', 'documents', 'Write'], iso: ['Disk image', 'files', 'Filer'], app: ['App to install', 'valet', 'Valet'], audio: ['Audio', 'music', 'Tide'], video: ['Video', 'video-editor', 'Reel'], note: ['Note', 'notes', 'Notes'] };
+    md: ['Markdown', 'notes', 'Notes'], iso: ['Disk image', 'files', 'Filer'], app: ['App to install', 'valet', 'Valet'], audio: ['Audio', 'music', 'Tide'], video: ['Video', 'video-editor', 'Reel'], note: ['Note', 'notes', 'Notes'] };
   /* The Open button, its label, its icon and what it does all name ONE app: the kind's default (LDEF), the same app Open in marks Default */
   const lAppI = a => $(`.dk[data-app="${a}"] img`)?.getAttribute('src') || A + 'files.svg', lAppN = a => $(`.dk[data-app="${a}"]`)?.getAttribute('aria-label') || 'Filer';
   const lFileApp = k => lAppN(LDEF[k] || 'filer');
@@ -673,13 +673,13 @@
 
   /* SunoUI: Open in. lOpenIn(anchor, kind, name) lists the apps that can open it (best Suno app first, the default marked, then Other app);
      lOpenBtn(kind, attr) is an Open button wearing the default app's icon, named "Open in <App>". */
-  const LOPEN = { img: ['canvas', 'darkroom', 'viewer', 'photos'], pdf: ['viewer', 'write'], doc: ['write', 'viewer'], md: ['write', 'notes'], deck: ['stage', 'viewer'], sheet: ['grid'], video: ['reel', 'viewer'], audio: ['tide', 'session', 'memos'], zip: ['filer'], iso: ['disks', 'filer'], app: ['valet'] };
-  const LDEF = { img: 'viewer', pdf: 'viewer', doc: 'write', md: 'write', deck: 'stage', sheet: 'grid', video: 'viewer', audio: 'tide', zip: 'filer', iso: 'disks', app: 'valet', note: 'notes' };
+  const LOPEN = { img: ['canvas', 'darkroom', 'viewer', 'photos'], pdf: ['viewer'], md: ['notes'], deck: ['stage', 'viewer'], sheet: ['grid'], video: ['reel', 'viewer'], audio: ['tide', 'session', 'memos'], zip: ['filer'], iso: ['disks', 'filer'], app: ['valet'] };
+  const LDEF = { img: 'viewer', pdf: 'viewer', md: 'notes', deck: 'stage', sheet: 'grid', video: 'viewer', audio: 'tide', zip: 'filer', iso: 'disks', app: 'valet', note: 'notes' };
   function lOpenIn(anchor, kind, name = '') { const apps = LOPEN[kind] || ['filer'], def = LDEF[kind] || apps[0];
     lMenu(anchor, `<h6>Open in</h6>${apps.map(a => `<button class="crmi" type="button" data-lui-open="${a}" data-lui-name="${esc(name)}"><img class="lappi" src="${cfIco(a)}" alt=""><span>${esc(cfName(a))}</span>${a === def ? '<small>Default</small>' : ''}</button>`).join('')}<span class="crsep"></span>${crMi(`data-lui-open="other" data-lui-name="${esc(name)}"`, 'app-window', 'Other app…')}`);
     $('#lmenu')?.classList.add('lopenmenu', 'ldrawer'); }
   const lOpenBtn = (kind, attr = '', label = 'Open', cls = 'bt fill') => { const a = LDEF[kind] || 'filer'; return `<button class="${cls} lopenb" type="button" ${attr} title="Open in ${esc(cfName(a))}" aria-label="Open in ${esc(cfName(a))}"><img class="lappi" src="${cfIco(a)}" alt="">${label}</button>`; };
-  /* The name keeps its extension when it's cut: "press-rel…ase.write" never loses ".write" */
+  /* The name keeps its extension when it's cut: "press-rel…ease.md" never loses ".md" */
   const lMid = n => { const m = String(n).match(/^(.+?)(.{0,5}\.[A-Za-z0-9]{1,6})$/); return m ? `<span>${esc(m[1])}</span><span>${esc(m[2])}</span>` : `<span>${esc(n)}</span>`; };
 
   /* SunoUI: Destructive dialog. lConfirm(win, { title, body, action: 'Delete', icon: 'trash-2', option, onOK(optionOn) }).

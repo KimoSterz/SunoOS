@@ -119,7 +119,7 @@
     if (q('#cr-top b, #cr-top .chev')) { lMenu(q('#cr-top b, #cr-top .chev'), `<h6>Accounts</h6>${crMi(`data-cracct="all"`, 'inbox', 'All inboxes', CR.acct === 'all' ? ' on' : '')}${CRACCT.map(([a, n, mail]) => crMi(`data-cracct="${a}"`, 'mail', `${n}<small>${mail}</small>`, CR.acct === a ? ' on' : '')).join('')}<span class="crsep"></span>${crMi('data-craddacct', 'plus', 'Add account…')}`); return true; }
     const ac = q('[data-cracct]'); if (ac) { $('#lmenu')?.remove(); CR.acct = ac.dataset.cracct; CR.box = 'inbox'; crNav(); crSide(); const f = CRT.find(t => crInBox(t, 'inbox')); if (f) crOpen(f.id); return true; }
     if (q('[data-craddacct]')) { const a = q('[data-craddacct]'); lMenu(a.closest('#lmenu') ? $('#cr-top b') : a, `<h6>Add an account</h6>${crMi('data-craddp="suno"', 'user', 'Suno account<small>Your @username, mail and calendar together</small>')}${crMi('data-craddp="other"', 'mail', 'Another provider<small>Sign in with the provider’s own page</small>')}${crMi('data-craddp="manual"', 'settings', 'Set up by hand<small>IMAP and SMTP</small>')}`); return true; }
-    const ap = q('[data-craddp]'); if (ap) { $('#lmenu')?.remove(); crToast({ suno: 'Sign in to your Suno account to add it', other: 'The provider’s sign-in page opens in Viola', manual: 'Enter the IMAP and SMTP details for your server' }[ap.dataset.craddp], null, 'mail'); return true; }
+    const ap = q('[data-craddp]'); if (ap) { $('#lmenu')?.remove(); crToast({ suno: 'Sign in to your Suno account to add it', other: 'The provider’s sign-in page opens in a new window', manual: 'Enter the IMAP and SMTP details for your server' }[ap.dataset.craddp], null, 'mail'); return true; }
     if (!q('#cr-pop') && !q('[data-crmode],[data-crmore],[data-cradd],[data-crboxmenu]')) crPopClose();
     const tr = q('[data-crt]'); if (tr) { crPopClose(); crOpen(tr.dataset.crt); return true; }
     const nv = q('[data-crnav]'); if (nv) { [CR.acct, CR.box] = nv.dataset.crnav.split(':'); crNav(); crSide(); const f = CRT.find(t => crInBox(t, CR.box)); if (f && CR.box !== 'drafts') crOpen(f.id); return true; }
@@ -183,7 +183,7 @@
       crPop(mo, msg ? crMi('data-crunread', 'mail', 'Mark unread from here') + crMi('data-crsrc', 'file-text', 'Show original') + crMi('data-crprint', 'printer', 'Print') + '<span class="crsep"></span>' + crMi('data-crdel', 'trash-2', 'Delete message', ' red')
         : crMi('data-crunread', 'mail', 'Mark unread') + crMi('data-crmove', 'folder', 'Move to…') + crMi('data-crmute', 'bell', 'Mute this thread') + crMi('data-crprint', 'printer', 'Print') + '<span class="crsep"></span>' + crMi('data-crdel', 'trash-2', 'Delete thread', ' red'), !mo.closest('#cr-head')); return true; }
     if (q('[data-crunread]')) { const t = crT(CR.open); crLast(t).un = true; crPopClose(); crSide(); crToast('Marked unread'); return true; }
-    if (q('[data-crmute]') || q('[data-crprint]') || q('[data-crsrc]') || q('[data-crmove]')) { crPopClose(); crToast({ crmute: 'Muted. New replies skip your inbox', crprint: 'Sent to the printer', crsrc: 'Opening the original in Write', crmove: 'Pick a folder in the sidebar' }[Object.keys(q('.crmi').dataset)[0]]); return true; }
+    if (q('[data-crmute]') || q('[data-crprint]') || q('[data-crsrc]') || q('[data-crmove]')) { crPopClose(); crToast({ crmute: 'Muted. New replies skip your inbox', crprint: 'Sent to the printer', crsrc: 'Opening the original in Viewer', crmove: 'Pick a folder in the sidebar' }[Object.keys(q('.crmi').dataset)[0]]); return true; }
     // Tapping a message picks it; tapping empty space lets go.
     const bub = q('#cr-body .crmsg:not(.draft) .crbub'); if (bub && !q('button,a,iframe') && getSelection().isCollapsed) { crSelect(bub.closest('.crmsg').dataset.crm); return true; }
     if (q('#cr-body') && !q('.crmsg') && (CR.sel || CR.att)) { CR.sel = CR.att = null; $$('#cr-body .sel').forEach(x => x.classList.remove('sel')); crBar(); return true; }
@@ -210,13 +210,11 @@
      power user expects. The bar works on what you pick: an app, or one raw process. */
   const MNR = [['cpu', 'CPU', 'cpu'], ['mem', 'Memory', 'layers'], ['disk', 'Disk', 'hard-drive'], ['net', 'Network', 'wifi'], ['en', 'Energy', 'battery-medium']];
   const MNA = [
-    { id: 'viola', n: 'Viola', ic: 'browser', sub: '3 windows · 14 tabs', cpu: 16, mem: 2150, disk: .4, net: 1.4, en: 38, th: 61, procs: [['viola', 3410, 3.1, 420], ['viola-gpu', 3422, 5.6, 380], ['tab: simplyluma.com', 3440, 4.2, 310], ['tab: Photos — Offsite', 3451, 2.4, 290], ['tab: 11 more', 0, .7, 750]] },
     { id: 'photos', n: 'Photos', ic: 'photos', sub: 'Importing 42 photos', cpu: 11, mem: 1240, disk: 36, net: 0, en: 22, th: 24, procs: [['suno-photos', 3502, 4.1, 690], ['photos-thumbnailer', 3519, 6.9, 550]] },
     { id: 'terminal', n: 'Terminal', ic: 'terminal', sub: '2 tabs · cargo build', cpu: 8, mem: 610, disk: 4, net: 0, en: 14, th: 18, procs: [['suno-terminal', 3301, .3, 120], ['zsh', 3310, 0, 12], ['cargo', 3388, 1.2, 180], ['rustc', 3391, 6.5, 298]] },
     { id: 'filer', n: 'Filer', ic: 'files', sub: 'Copying 3.1 GB to Backup', cpu: 3, mem: 280, disk: 84, net: 0, en: 9, th: 11, procs: [['suno-filer', 3120, 1.1, 210], ['filer-copy', 3701, 1.9, 70]] },
     { id: 'depot', n: 'Depot', ic: 'app-store', sub: 'Updating 3 apps', cpu: 2, mem: 320, disk: 6, net: 4.2, en: 7, th: 14, procs: [['suno-depot', 3620, .6, 230], ['flatpak-system-helper', 1290, 1.4, 90]] },
     { id: 'tide', n: 'Tide', ic: 'music', sub: 'Playing · keeping the screen awake', cpu: 2.5, mem: 410, disk: .2, net: .3, en: 11, th: 19, awake: true, procs: [['suno-tide', 3208, 2.1, 380], ['tide-decoder', 3215, .4, 30]] },
-    { id: 'write', n: 'Write', ic: 'documents', sub: '2 documents', cpu: .6, mem: 380, disk: 0, net: 0, en: 3, th: 12, procs: [['suno-write', 3160, .6, 380]] },
     { id: 'messages', n: 'Messages', ic: 'messages', sub: 'Connected', cpu: .4, mem: 260, disk: 0, net: .05, en: 2, th: 18, procs: [['suno-messages', 3809, .4, 260]] },
     { id: 'charlie', n: 'Charlie', ic: 'mail', sub: 'Up to date', cpu: .2, mem: 190, disk: 0, net: .02, en: 1, th: 5, procs: [['suno-charlie', 3802, .2, 190]] },
     { id: 'calendar', n: 'Calendar', ic: 'calendar', sub: 'In the background', cpu: 0, mem: 120, disk: 0, net: 0, en: 0, th: 13, procs: [['suno-calendar', 2959, 0, 120]] }
@@ -286,7 +284,7 @@
   const mnCap = s => s[0].toUpperCase() + s.slice(1);
   function mnProps(a, raw) { const main = a.procs[0], pid = main[1], cpuT = Math.round(a.th * 7 + a.cpu * 11);
     const rows = [['Status', MN.stopped.has(a.id) ? 'Stopped (SIGSTOP)' : 'Running'], ['Main process', `${main[0]} \u00b7 PID ${pid}`], ['User', 'nick'], ['Started', `Today at 9:${String(10 + (pid % 40)).padStart(2, '0')} AM`],
-      ['CPU time', `${Math.floor(cpuT / 60)} min ${cpuT % 60} s`], ['Memory', `${mnFmtMem(a.mem)} resident \u00b7 ${mnFmtMem(a.mem * .16)} shared`], ['Priority', mnPrio(a.id)], ['Threads', a.th], ['Sandbox', a.id === 'terminal' ? 'None \u00b7 host access' : 'Flatpak \u00b7 files, network, sound'], ['Command line', `/usr/bin/suno-${a.id}${a.id === 'viola' ? ' --restore-session' : a.id === 'terminal' ? ' --tab=2' : ''}`, 1], ['Control group', `app-flatpak-org.luma.${mnCap(a.id)}-${pid}.scope`, 1]];
+      ['CPU time', `${Math.floor(cpuT / 60)} min ${cpuT % 60} s`], ['Memory', `${mnFmtMem(a.mem)} resident \u00b7 ${mnFmtMem(a.mem * .16)} shared`], ['Priority', mnPrio(a.id)], ['Threads', a.th], ['Sandbox', a.id === 'terminal' ? 'None \u00b7 host access' : 'Flatpak \u00b7 files, network, sound'], ['Command line', `/usr/bin/suno-${a.id}${a.id === 'terminal' ? ' --tab=2' : ''}`, 1], ['Control group', `app-flatpak-org.luma.${mnCap(a.id)}-${pid}.scope`, 1]];
     if (raw) return rows;
     return `<dl class="mnprops">${rows.map(([k, v, mono]) => `<div${mono ? ' class="wide"' : ''}><dt>${k}</dt><dd${mono ? ' class="mono"' : ''}>${esc(String(v))}</dd></div>`).join('')}</dl>`; }
   function mnAppRow(a, mx) { const v = mnVal(a), open = MN.open[a.id], sel = MN.sel === 'a:' + a.id;

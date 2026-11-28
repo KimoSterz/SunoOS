@@ -111,7 +111,7 @@
       + `<section class="db-names"><h3>Coming from Windows or a Mac?</h3><div>${D().switching.slice(0, 6).map(([n]) => `<button type="button" data-db-search="${esc(n)}">${esc(n)}</button>`).join('')}</div></section>`
       + `<button type="button" class="db-make" data-db-grow="make"><i>${ic('upload')}</i><span><b>Made something for Suno?</b><small>Send an app, a Look or a Tweak</small></span>${ic('chevron-right')}</button>`; }
   /* All devices: the library */
-  function allDevices() { const ds = devs(), ids = new Set(); ds.forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'write', 'notes'].forEach(id => ids.add(id)); Object.keys(ST.sent).filter(k => k.startsWith('app')).forEach(k => ids.add(k.slice(3)));
+  function allDevices() { const ds = devs(), ids = new Set(); ds.forEach(d => (D().installed[d.id] || []).forEach(id => ids.add(id))); ['tide', 'photos', 'messages', 'notes'].forEach(id => ids.add(id)); Object.keys(ST.sent).filter(k => k.startsWith('app')).forEach(k => ids.add(k.slice(3)));
     const its = [...ids].map(id => item('app', id)).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
     const waiting = ds.reduce((n, d) => n + pending(d.id).length, 0);
     return (waiting || sysWaiting() ? `<section class="db-ups"><header><i>${ic('refresh-cw')}</i><span><b>${waiting + (sysWaiting() ? 1 : 0)} updates across your devices</b><small>Suno installs them overnight, or now</small></span><button class="db-act" type="button" data-db-upall="all">Update everything</button></header></section>` : '')

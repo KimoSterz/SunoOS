@@ -183,7 +183,7 @@
     K.lMenu(b, `<div class="arx-menu"><h6>${J ? J[1] : 'For everything'}</h6>${J ? `<button class="crmi${!cur ? ' on' : ''}" type="button" data-arx-setrole="${k}:">${ic('equal')}<span>Same as everything<small class="arx-msub">${esc(who(ST.def)?.n || '')}</small></span>${!cur ? ic('check') : ''}</button>` : ''}
       ${ls.map(m => it(m.id, m.n, 'On this computer', mono(m, 20))).join('')}${cl.map(c => it(c.id, c.n, `${c.via}, in the cloud`, K.arMono(c, 20))).join('')}
       <span class="crsep"></span><button class="crmi" type="button" data-arx-findjob="${k}">${ic('download')}Get a model${J ? ` for ${J[1].toLowerCase()}` : ''}…</button></div>`); }
-  function signIn() { ST.signing = true; keep(render); K.lToast(W, 'Sign in to ChatGPT in Viola, then come back', { icon: 'external-link' });
+  function signIn() { ST.signing = true; keep(render); K.lToast(W, 'Sign in to ChatGPT in a new window, then come back', { icon: 'external-link' });
     setTimeout(() => { const g = gpt(); g.on = true; ST.signing = false; ST.was = { def: ST.def, over: { ...ST.over } }; ST.def = 'gpt5'; ST.over = {}; ST.custom = false; keep(all);
       K.lToast(W, 'Signed in. Ari uses ChatGPT for everything', { icon: 'circle-check', undo: () => { ST.def = ST.was.def; ST.over = ST.was.over; keep(all); } }); }, 1800); }
 

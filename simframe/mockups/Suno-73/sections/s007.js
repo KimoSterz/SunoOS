@@ -526,13 +526,13 @@
      The one picker every app uses, for opening, saving and choosing a folder. It always says who is
      asking and what for, in the title and again as the first thing on its bar. Files that don't fit
      the request stay visible but dimmed, so a folder still looks like itself. Pictures show as pictures. */
-  const FPK = { doc: ['file-text', 'Document'], md: ['file-text', 'Markdown'], pdf: ['file-text', 'PDF'], sheet: ['table', 'Spreadsheet'], img: ['image', 'Image'], audio: ['music', 'Audio'], video: ['film', 'Video'], iso: ['disc', 'Disk image'], pkg: ['package', 'App package'], txt: ['file-text', 'Text'], dir: ['folder', 'Folder'] };
+  const FPK = { md: ['file-text', 'Markdown'], pdf: ['file-text', 'PDF'], sheet: ['table', 'Spreadsheet'], img: ['image', 'Image'], audio: ['music', 'Audio'], video: ['film', 'Video'], iso: ['disc', 'Disk image'], pkg: ['package', 'App package'], txt: ['file-text', 'Text'], dir: ['folder', 'Folder'] };
   const fpF = (n, k, sz, when, img) => ({ n, k, sz, when, img: img ? PH + img : null });
   const FPFS = {
     home: { n: 'Home', items: [['Desktop', 'desktop'], ['Documents', 'documents'], ['Downloads', 'downloads'], ['Music', 'music'], ['Pictures', 'pictures'], ['Videos', 'videos']].map(([n, id]) => ({ n, k: 'dir', id, when: '' })) },
     desktop: { n: 'Desktop', up: 'home', items: [fpF('Screenshot 21.40.png', 'img', '2.4 MB', 'Today, 21:40', 'life-work-suite.webp'), fpF('Launch deck.pdf', 'pdf', '8.1 MB', 'Yesterday, 18:02')] },
-    documents: { n: 'Documents', up: 'home', items: [{ n: 'Launch', k: 'dir', id: 'launch', when: 'Today, 9:12' }, { n: 'Taxes 2026', k: 'dir', id: 'taxes', when: '4 Apr' }, fpF('Launch notes.md', 'md', '12 KB', 'Today, 9:12'), fpF('Lease 2026.pdf', 'pdf', '1.8 MB', '2 Sep'), fpF('Launch budget.xlsx', 'sheet', '88 KB', '12 Aug'), fpF('Wedding toast.docx', 'doc', '34 KB', '30 Jul'), fpF('Reading list.txt', 'txt', '3 KB', '14 Jun')] },
-    launch: { n: 'Launch', up: 'documents', items: [fpF('Walkthrough script.md', 'md', '9 KB', 'Today, 9:40'), fpF('Press note.docx', 'doc', '41 KB', 'Yesterday, 16:12'), fpF('Homepage crop.png', 'img', '3.2 MB', 'Monday, 11:05', 'life-hero-home.webp')] },
+    documents: { n: 'Documents', up: 'home', items: [{ n: 'Launch', k: 'dir', id: 'launch', when: 'Today, 9:12' }, { n: 'Taxes 2026', k: 'dir', id: 'taxes', when: '4 Apr' }, fpF('Launch notes.md', 'md', '12 KB', 'Today, 9:12'), fpF('Lease 2026.pdf', 'pdf', '1.8 MB', '2 Sep'), fpF('Launch budget.xlsx', 'sheet', '88 KB', '12 Aug'), fpF('Wedding toast.md', 'md', '34 KB', '30 Jul'), fpF('Reading list.txt', 'txt', '3 KB', '14 Jun')] },
+    launch: { n: 'Launch', up: 'documents', items: [fpF('Walkthrough script.md', 'md', '9 KB', 'Today, 9:40'), fpF('Press note.md', 'md', '41 KB', 'Yesterday, 16:12'), fpF('Homepage crop.png', 'img', '3.2 MB', 'Monday, 11:05', 'life-hero-home.webp')] },
     taxes: { n: 'Taxes 2026', up: 'documents', items: [fpF('Receipts.xlsx', 'sheet', '210 KB', '4 Apr'), fpF('Return.pdf', 'pdf', '640 KB', '4 Apr')] },
     downloads: { n: 'Downloads', up: 'home', items: [fpF('SunoOS-0.1-eclipse.iso', 'iso', '6.2 GB', 'Today, 18:00'), fpF('kiln-2.4.1.flatpakref', 'pkg', '1 KB', 'Today, 14:31'), fpF('Invoice 0923.pdf', 'pdf', '96 KB', 'Today, 10:02'), fpF('Pet Sounds cover.webp', 'img', '412 KB', 'Yesterday, 22:10', 'pet-sounds.webp'), fpF('setup-notes.txt', 'txt', '2 KB', '19 Sep')] },
     music: { n: 'Music', up: 'home', items: [{ n: 'Beach Boys', k: 'dir', id: 'bb', when: '3 Sep' }, { n: 'Demos', k: 'dir', id: 'demos', when: 'Yesterday' }, { n: 'Field recordings', k: 'dir', id: 'field', when: '21 Aug' }, fpF('Melody.m4a', 'audio', '520 KB', 'Sunday, 23:40')] },
@@ -545,15 +545,12 @@
   };
   FPFS.recent = { n: 'Recent', items: [['documents', 2], ['desktop', 0], ['pictures', 1], ['downloads', 2], ['launch', 0], ['downloads', 3], ['documents', 4]].map(([f, i]) => ({ ...FPFS[f].items[i], where: FPFS[f].n })) };
   const FPS = { // who is asking, and for what
-    'write-open': { app: 'Write', icon: A + 'documents.svg', ask: 'Open a document', mode: 'open', start: 'recent', filter: 'docs' },
     'photos-add': { app: 'Photos', icon: '../icons/Suno-v4-photos.svg', ask: 'Add photos', mode: 'open', start: 'pictures', filter: 'images' },
     'viewer-open': { app: 'Viewer', icon: A + 'viewer.svg', ask: 'Open an image', mode: 'open', start: 'pictures', filter: 'images' },
     'tide-folder': { app: 'Tide', icon: A + 'music.svg', ask: 'Add a music folder', mode: 'folder', start: 'music' },
-    'browser-save': { app: 'Browser', icon: A + 'browser.svg', ask: 'Save download', mode: 'save', start: 'downloads', name: 'Suno launch deck.pdf', fmts: ['PDF'] },
-    'write-save': { app: 'Write', icon: A + 'documents.svg', ask: 'Save a copy', mode: 'save', start: 'documents', name: 'Launch notes copy.md', fmts: ['Markdown (.md)', 'Word (.docx)', 'PDF (.pdf)', 'Plain text (.txt)'] }
   };
-  const FPFILT = { docs: ['Documents', k => ['doc', 'md', 'pdf', 'txt', 'sheet'].includes(k)], images: ['Images', k => k === 'img'], all: ['All files', () => true] };
-  const FP = { sc: 'write-open', at: 'recent', sel: null, view: 'list', q: '', filter: 'docs', name: '', fmt: 0, done: false, pop: null, sort: null };
+  const FPFILT = { docs: ['Documents', k => ['md', 'pdf', 'txt', 'sheet'].includes(k)], images: ['Images', k => k === 'img'], all: ['All files', () => true] };
+  const FP = { sc: 'photos-add', at: 'recent', sel: null, view: 'list', q: '', filter: 'docs', name: '', fmt: 0, done: false, pop: null, sort: null };
   const fpS = () => FPS[FP.sc];
   function fpStart(sc) { const s = FPS[sc]; Object.assign(FP, { sc, at: s.start, sel: null, q: '', filter: s.filter || 'all', name: s.name || '', fmt: 0, view: s.filter === 'images' ? 'grid' : 'list' }); fpAll(); }
   const fpOk = it => { const s = fpS(); if (s.mode === 'folder' || s.mode === 'save') return it.k === 'dir'; return it.k === 'dir' || FPFILT[FP.filter][1](it.k); };   // what can be picked here

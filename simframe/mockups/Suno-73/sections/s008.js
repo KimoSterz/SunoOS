@@ -44,7 +44,7 @@
     const o = q('[data-mdopen]'); if (o) { mdShow(o.dataset.mdopen); return true; }
     const td = q('[data-mdtodo]'); if (td) { mdToast(td.dataset.mdtodo); return true; }
     return false; }
-  function renderModal() { $('#md-sheet').addEventListener('click', mdSheetClick); $('#md-sysscrim').addEventListener('click', () => MD.open && mdNudge()); $('#md-top').innerHTML = `<img src="${A}documents.svg" alt=""><b>Write</b><button class="chev mdmenu" type="button" aria-label="Ways Suno asks">${ic('chevron-down')}</button>`; mdHost();
+  function renderModal() { $('#md-sheet').addEventListener('click', mdSheetClick); $('#md-sysscrim').addEventListener('click', () => MD.open && mdNudge()); $('#md-top').innerHTML = `<img src="${A}notes.svg" alt=""><b>Notes</b><button class="chev mdmenu" type="button" aria-label="Ways Suno asks">${ic('chevron-down')}</button>`; mdHost();
     $('#w-modal').addEventListener('pointerdown', e => { const m = e.target.closest('.mdmenu'); if (!m) return; e.stopPropagation(); e.preventDefault(); if ($('#md-pop')) { $('#md-pop').remove(); return; }
       let g = ''; mdPop(m, MDLIST.map(([k, grp, n]) => (grp !== g ? `${g ? '<span class="crsep"></span>' : ''}<h6>${(g = grp)}</h6>` : '') + crMi(`data-mdpick="${k}"`, '', n)).join('')); }, true); }
   document.addEventListener('keydown', e => { if (!MD.open) return; if (e.key === 'Escape') { e.preventDefault(); MDK[MD.open].cancel || MDK[MD.open].cancelLabel ? mdClose() : null; } else if (e.key === 'Enter' && !e.target.closest?.('[data-mdchoice]')) { e.preventDefault(); $('#md-sheet [data-mdyes]')?.click(); } }, true);
@@ -560,7 +560,7 @@
         ${seg([['layers', 'Layers'], ['assets', 'Assets']], CV.tab, 'data-cvtab', 'Panel', 'sutabs')}<div class="suscroll">${CV.tab === 'layers' ? cvLayers() : cvAssets()}</div>`; }
   const cvHex = c => /^#/.test(c) ? c.toUpperCase().slice(1) : c.includes('gradient') ? 'Gradient' : c;
   function cvInsp() { const el = $('#cv-right'), S = cvSel(); el.classList.toggle('gone', CV.focus);
-    const zp = $('#cv-zoompill'); if (zp) { zp.innerHTML = `${Math.round(CV.cam.z * 100)}%${ic('chevron-down')}`; zp.classList.toggle('gone', CV.focus); }   // zoom is a tool for now, so it sits in the bottom corner (as in Write)
+    const zp = $('#cv-zoompill'); if (zp) { zp.innerHTML = `${Math.round(CV.cam.z * 100)}%${ic('chevron-down')}`; zp.classList.toggle('gone', CV.focus); }   // zoom is a tool for now, so it sits in the bottom corner
     if (!S.length) { el.className = 'supanel r min gone'; el.innerHTML = ''; return; }   // nothing selected: no inspector; Export lives with Share at the top right
     if (cvPhone() && !CV.pinsp && !cvNarrow()) { el.className = 'supanel r min' + (CV.focus ? ' gone' : ''); el.innerHTML = `<button class="supill" type="button" data-cvpinsp>${ic(S.length === 1 ? CVIC[S[0].t] : 'layers')}<b>${S.length === 1 ? esc(S[0].name) : S.length + ' layers'}</b></button>`; return; }
     el.className = 'supanel r' + (CV.focus ? ' gone' : '');

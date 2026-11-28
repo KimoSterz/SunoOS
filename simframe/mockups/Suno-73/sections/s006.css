@@ -12,14 +12,12 @@
 /* ══ One window, any width ═════════════════════════════════════════════════ */
 @container win (max-width: 1100px) { .wout { display: none; } }
 @container win (max-width: 900px) { .tside { width: 72px; padding: 16px 8px 10px; align-items: center; } .tside .srch, .tside .sh, .tbrand span, .tside .si .lab, .tstatus .tx { display: none; } .tside .si { width: 44px; justify-content: center; padding: 0; } .tstatus { padding: 10px; }
-  .vside { width: 64px; padding: 12px 8px; align-items: center; } .vside .pins, .wsbtn, .grph, .vside .tab .lab, .vside .tab .snd, .vside .tab .x, .playing .tx, .playing .ib { display: none !important; } .vside .tab, .vside .grp .tab { width: 44px; padding: 0; justify-content: center; } .vbrand img { margin: 0; } .playing { justify-content: center; } }
+  }
 @container win (max-width: 720px) {
-  .rail, .tside, .vside, .wcm { display: none; }
+  .rail, .tside { display: none; }
   .win.navopen .rail { display: flex; position: absolute; z-index: 35; left: 8px; top: 8px; bottom: 8px; border-radius: 16px; box-shadow: var(--sh-float); }
   .navbtn { display: grid !important; } .ttl { display: flex; align-items: flex-start; gap: 8px; padding: 16px 16px 10px 12px; } .ttl .navbtn { margin-top: -3px; }
   .fbar .wide { display: none; } .fbar .srch { width: 36px; padding: 0 10px; } .fbar .srch input { display: none; }
-  .sheet { width: 100% !important; min-height: auto; padding: 36px 24px; zoom: 1 !important; } .wcols { min-width: 0; padding: 12px 12px 110px; } .wtop { padding-right: 12px; } .wtop .wide { display: none; }
-  .vtop { padding-right: 12px; } .vtop .wide { display: none; } .vpage { margin-left: 8px; }
   .player { grid-template-columns: minmax(0, 1fr) auto; } .player .outp, .ctrl .scrub, .ctrl .wide { display: none; }
   .hero { flex-direction: column; align-items: flex-start; gap: 18px; padding: 56px 20px 20px; } .hero > .cv { width: 62%; } .hero h2 { font-size: 34px; }
   .now { grid-template-columns: 1fr; padding: 60px 22px 22px; } .now .side2 { display: none; } .feat2 { grid-template-columns: 1fr; } .tl { padding: 0 8px 20px; } .pagepad, .row2 { padding-left: 16px; padding-right: 16px; }
@@ -335,7 +333,7 @@
 .wbtabs .sp { display: none; } .wbtplaces { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--well); box-shadow: var(--well-edge); }
 .wbtplaces .wbt { height: 30px; border-radius: 9px; padding: 0 11px 0 8px; } .wbtabs .ib { width: 36px; height: 36px; border-radius: 12px; }
 #wb-body .wbpad { padding-top: 92px; }
-/* Document title bars: Share is a quiet button, like Write's; only Present is a key */
+/* Document title bars: Share is a quiet button; only Present is a key */
 .sutopr .bt.sm.fill { background: transparent; box-shadow: none; height: 32px; padding: 0 10px; font-size: 13px; } .sutopr .bt.sm.fill:hover { background: var(--fill-1); }
 /* Ari v68: the trace is a quiet list, not a poster */
 .arich { padding: 12px 14px 10px; border-radius: 16px; background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--hair); }
@@ -597,7 +595,7 @@ body[data-mode="dark"][data-mat] .iwin.tmwin { --isle: oklch(0.185 0.006 265); }
 /* SunoUI: Contact actions (Contacts owns them: Message, Call, Video, Email, in that order) */
 .lcacts { max-width: 376px; }
 
-/* SunoUI: Selection bubble (.selbar, from Write)
+/* SunoUI: Selection bubble (.selbar)
    Floats 10 above the selection, centred and kept inside its host; flips below near the top edge. Arrows move inside it, Esc hides it. */
 .selbar.below { animation: morph .14s var(--ease); } .selbar .ib:focus-visible, .selbar .bt:focus-visible { outline-offset: -2px; }
 .win.phone .selbar .wrsel { display: none; }
@@ -655,7 +653,7 @@ body[data-mode="dark"][data-mat] .iwin.tmwin { --isle: oklch(0.185 0.006 265); }
 
 /* SunoUI: Sidebar toggle
    lSideBtn(win) in the title bar, just after the app's name: Lucide panel-left, F9; pressed while the sidebar shows. Each app says what
-   "closed" means (Viola keeps a strip of tab icons; the others give the room to the content). On a phone it opens the sidebar as a drawer. */
+   "closed" means (the others give the room to the content). On a phone it opens the sidebar as a drawer. */
 .tbar .lsidebtn { width: 30px; height: 30px; flex: none; border-radius: 9px; color: var(--ink-3); } .tbar .lsidebtn:hover { color: var(--ink); background: var(--fill-1); } .tbar .lsidebtn svg.i { width: 16px; height: 16px; }
 .tbar .lsidebtn[aria-pressed="false"] { color: var(--ink-2); } .win.phone:has(.navbtn, .navback) .tbar .lsidebtn { display: none !important; }
 /* SunoUI: Message bubble

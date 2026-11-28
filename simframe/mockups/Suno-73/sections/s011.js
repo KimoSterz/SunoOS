@@ -43,8 +43,8 @@
   function lSideBtn(w) { const on = !w.classList.contains('lsideoff'), l = on ? 'Hide sidebar' : 'Show sidebar'; return `<button class="ib lsidebtn" type="button" data-lside aria-pressed="${on}" aria-label="${l}" title="${l} (F9)" aria-keyshortcuts="F9">${ic('panel-left')}</button>`; }
   function lSide(w, on) { if (!w) return; if (w.classList.contains('phone') && w.clientWidth < 600) { w.classList.toggle('navopen'); return; } on = on ?? w.classList.contains('lsideoff'); w.classList.toggle('lsideoff', !on);
     try { localStorage.setItem(lSideKey(w), on ? '1' : '0'); } catch (e) {} w.querySelectorAll('.lsidebtn').forEach(b => b.outerHTML = lSideBtn(w)); }
-  desk.addEventListener('click', e => { const b = e.target.closest('[data-lside]'); if (b) { e.stopPropagation(); lSide(b.closest('.win')); return; } const w = e.target.closest('.win.navopen'); if (w && e.target.closest('.vside :is([data-vtab], [data-vopen], [data-vnew]), :is(.dpside, .cfside) .si, .nside [data-nopen]:not(:has([data-ntw]:hover)), .vwside [data-vwopen]')) w.classList.remove('navopen');
-    else if (w?.classList.contains('phone') && w.querySelector('.lsidebtn') && !e.target.closest('.vside, .dpside, .cfside, .nside, .vwside, .rail, .pside, [data-navtoggle], #lmenu')) w.classList.remove('navopen');   /* a tap beside the drawer closes it */ }, true);
+  desk.addEventListener('click', e => { const b = e.target.closest('[data-lside]'); if (b) { e.stopPropagation(); lSide(b.closest('.win')); return; } const w = e.target.closest('.win.navopen'); if (w && e.target.closest(':is(.dpside, .cfside) .si, .nside [data-nopen]:not(:has([data-ntw]:hover)), .vwside [data-vwopen]')) w.classList.remove('navopen');
+    else if (w?.classList.contains('phone') && w.querySelector('.lsidebtn') && !e.target.closest('.dpside, .cfside, .nside, .vwside, .rail, .pside, [data-navtoggle], #lmenu')) w.classList.remove('navopen');   /* a tap beside the drawer closes it */ }, true);
   document.addEventListener('keydown', e => { if (e.key !== 'F9' || e.ctrlKey || e.metaKey || e.altKey) return; const w = front(); if (w?.querySelector('.lsidebtn')) { e.preventDefault(); lSide(w); } });
 
   /* SunoUI: Title island. On a phone, ☰ and the name of what you're looking at are ONE island: the menu glyph, a title, a line under it.
@@ -165,7 +165,7 @@
         `<div class="luisky d">${[['Rain', '80%', 'Light rain 6 PM to 9 PM.'], ['Wind', '11 mph', 'From the west'], ['UV index', '5', 'Moderate']].map(([h, b, p]) => `<section class="lskycard"><h6>${h}</h6><b class="t-numeric">${b}</b><p>${p}</p></section>`).join('')}</div><div class="luisky g" style="margin-top:10px">${[['Sunset', '7:02 PM', 'Sunrise was 7:01 AM'], ['Humidity', '64%', 'Dew point 50°']].map(([h, b, p]) => `<section class="lskycard"><h6>${h}</h6><b class="t-numeric">${b}</b><p>${p}</p></section>`).join('')}<section class="lcard" style="padding:12px 14px 14px"><h6 class="t-label" style="margin:0 0 8px">Plain card</h6><b class="t-numeric">+3 h</b><p class="t-caption">Lisbon, today</p></section></div>`)}
       ${sec('share', 'Share, Export, Upload', 'Each icon has one meaning. Share is <code>share-2</code> everywhere; <code>share</code> means Export (save a copy elsewhere); <code>upload</code> means Upload.',
         `<div class="luistage luiicons"><span>${ic('share-2')}Share</span><span>${ic('share')}Export</span><span>${ic('upload')}Upload</span></div>`)}
-      ${sec('side', 'Sidebar toggle', 'One control hides and shows a sidebar: panel-left in the title bar just after the app’s name, F9, pressed while the sidebar shows, remembered per window. Each app says what closed means (Viola keeps its tab icons; the others give the room to the content); on a phone it opens the sidebar as a drawer. <code>lSideBtn(win)</code>, <code>lSide(win)</code>, <code>lSideOn(win)</code>, <code>.lsideoff</code>. Used in Filer, Photos, Viola, Depot, Settings, Notes and Viewer.',
+      ${sec('side', 'Sidebar toggle', 'One control hides and shows a sidebar: panel-left in the title bar just after the app’s name, F9, pressed while the sidebar shows, remembered per window. Each app says what closed means (the others give the room to the content); on a phone it opens the sidebar as a drawer. <code>lSideBtn(win)</code>, <code>lSide(win)</code>, <code>lSideOn(win)</code>, <code>.lsideoff</code>. Used in Filer, Photos, Depot, Settings, Notes and Viewer.',
         `<div class="luiframe luisidef${LUI.side ? '' : ' off'}"><div class="tbar"><img src="${A}files.svg" alt=""><b>Filer</b><button class="ib lsidebtn" type="button" data-luiside aria-pressed="${LUI.side}" aria-label="${LUI.side ? 'Hide' : 'Show'} sidebar" title="${LUI.side ? 'Hide' : 'Show'} sidebar (F9)">${ic('panel-left')}</button></div><div><nav class="luisb">${[['house', 'Home', 1], ['file-text', 'Documents'], ['download', 'Downloads'], ['image', 'Pictures']].map(([i, n, on]) => `<div class="luirow${on ? ' on' : ''}">${ic(i)}<span>${n}</span></div>`).join('')}</nav><main class="isle"><div class="luicontent"><b>Home</b>12 folders · 4 files</div></main></div></div>`)}
       ${sec('menu', 'Menu drawer', 'Every shared menu (Open in, the sidebar-foot filter, ···, style and zoom) is the usual popover on a computer and a bottom drawer on a phone: full width, a grab handle, rows sized for a thumb, the window dimmed behind it. Nothing to do per app: <code>lMenu(anchor, html)</code> does it. Try it with Phone on.',
         `<div class="luistage"><button class="bt fill" type="button" data-luimenu>${ic('ellipsis')}Open a menu</button></div>`)}
@@ -220,7 +220,7 @@
     d: { int: { res: '1920 × 1200', hz: '60 Hz', scale: '125', rot: 'Landscape', bright: 72, prof: 'Built-in, factory calibrated', primary: false },
       ext: { res: '3840 × 2160', hz: '60 Hz', scale: '150', rot: 'Landscape', hdr: false, prof: 'Dell U2723QE', primary: true } },
     night: true, nightWhen: 'sun', nightFrom: '21:00', nightTo: '06:30', nightT: 55,
-    out: 'spk', vol: 62, bal: 0, cfg: 'Stereo', overamp: false, inDev: 'int', inVol: 70, alert: 'Default', lv: { system: 80, tide: 100, viola: 70, messages: 90, reel: 100 },
+    out: 'spk', vol: 62, bal: 0, cfg: 'Stereo', overamp: false, inDev: 'int', inVol: 70, alert: 'Default', lv: { system: 80, tide: 100, messages: 90, reel: 100 },
     pmode: 'bal', charge: 'max', pbtn: 'suspend', pct: true, autoBright: true, dim: true, autoSaver: true, blank: '5', susBat: true, susBatD: '15', susAc: false, susAcD: '60',
     mtab: 'touchpad', mBtn: 'left', mSpeed: 0, mAccel: true, mNat: false, tp: true, tpType: true, tSpeed: 20, tSec: 'two', tTap: true, tScroll: 'two', tNat: true,
     srcs: ['English (US)'], src: 'English (US)', perWin: 'all', altKey: 'AltRight', compose: 'off',
@@ -230,7 +230,7 @@
     dnd: false, lockN: true, nshow: '6', na: { messages: true, charlie: true, calendar: true, phone: true, tasks: true, clock: true, depot: true, tide: false, maps: false },
     sa: [['filer', true], ['settings', true], ['calc', true], ['contacts', true], ['calendar', true], ['charlie', true], ['notes', true], ['tide', true], ['depot', true], ['term', false]], askAri: true,
     sl: { Home: true, Documents: true, Downloads: true, Music: true, Pictures: true, Videos: true, 'Archive HD': false },
-    def: { web: 'viola', mail: 'charlie', cal: 'calendar', music: 'tide', video: 'viewer', photo: 'photos' }, media: { audio: 'tide', photos: 'photos', video: 'viewer', software: 'ask' }, neverMedia: false,
+    def: { mail: 'charlie', cal: 'calendar', music: 'tide', video: 'viewer', photo: 'photos' }, media: { audio: 'tide', photos: 'photos', video: 'viewer', software: 'ask' }, neverMedia: false,
     lock: { blank: '5', auto: true, delay: '0', notes: true }, loc: true, cam: true, mic: true, hist: true, histKeep: '30', trash: true, temp: true, trashAge: '30', diag: 'ask', tbolt: false,
     appLoc: { maps: true, weather: true, clock: false }, appCam: { camera: true, messages: true, phone: true }, appMic: { memos: true, messages: true, phone: true, session: true },
     limit: false, limitH: '6', gray: true, eyes: true, move: false, moveS: '5-60', brSound: true,
@@ -300,8 +300,8 @@
     IN: ['India', 'Thursday, 24 September 2026', '3:42 pm', '12,34,567.89', '₹1,234.56', 'Metric', 'A4'], JP: ['日本', '2026年9月24日木曜日', '15:42', '1,234,567.89', '￥1,235', 'Metric', 'A4'] };
   const CFLANG = [['en-US', 'English (United States)'], ['en-GB', 'English (United Kingdom)'], ['de-DE', 'Deutsch'], ['es-ES', 'Español'], ['fr-FR', 'Français'], ['hi-IN', 'हिन्दी'], ['ja-JP', '日本語'], ['pt-BR', 'Português (Brasil)']];
   const CFZONE = [['America/Chicago', 'Chicago'], ['America/New_York', 'New York'], ['America/Los_Angeles', 'Los Angeles'], ['Europe/London', 'London'], ['Europe/Berlin', 'Berlin'], ['Asia/Kolkata', 'Kolkata'], ['Asia/Tokyo', 'Tokyo'], ['Australia/Sydney', 'Sydney']];
-  const CFAPPS = ['filer', 'photos', 'viola', 'write', 'tide', 'messages', 'notes', 'contacts', 'calendar', 'charlie', 'maps', 'camera', 'memos', 'ari', 'canvas', 'reel', 'term', 'depot'];
-  const CFSZ = { filer: [12, 3, 41], photos: [38, 2100, 610], viola: [210, 340, 820], write: [64, 88, 12], tide: [52, 18400, 230], messages: [71, 960, 140], notes: [9, 14, 3], contacts: [8, 22, 1], calendar: [14, 6, 4], charlie: [48, 3200, 260],
+  const CFAPPS = ['filer', 'photos', 'tide', 'messages', 'notes', 'contacts', 'calendar', 'charlie', 'maps', 'camera', 'memos', 'ari', 'canvas', 'reel', 'term', 'depot'];
+  const CFSZ = { filer: [12, 3, 41], photos: [38, 2100, 610], tide: [52, 18400, 230], messages: [71, 960, 140], notes: [9, 14, 3], contacts: [8, 22, 1], calendar: [14, 6, 4], charlie: [48, 3200, 260],
     maps: [96, 410, 1300], camera: [22, 0, 18], memos: [11, 640, 2], ari: [140, 5200, 90], canvas: [180, 720, 400], reel: [320, 9800, 2400], term: [6, 1, 0], depot: [58, 30, 380] };
   const CFPERMS = { maps: ['loc'], weather: ['loc'], camera: ['cam', 'mic'], messages: ['cam', 'mic', 'notif', 'bg'], memos: ['mic'], reel: ['mic'], ari: ['bg', 'shot', 'search'], filer: ['search'], charlie: ['notif', 'bg', 'search'], calendar: ['notif', 'bg', 'search'], tide: ['notif', 'bg', 'search', 'wall'] };
   const CFPERM = { search: ['Search', 'Offers results when you search'], notif: ['Notifications', 'Shows notifications'], bg: ['Run in background', 'Keeps working when its window is closed'], shot: ['Screenshots', 'Can take pictures of the screen at any time'],
@@ -414,7 +414,7 @@
         { h: 'Input', r: [rPk('inDev', 'Microphone', '', [['int', 'Built-in microphone'], ['hp', 'WH-1000XM5']]), rRg('inVol', 'Input volume', '', 0, 100, 1, { fmt: v => v + '%' }), rCu(`<span class="cft"><b>Level</b><em>Speak to test it</em></span><span class="cfc"><span class="cfmeter in" id="cf-inm">${'<i></i>'.repeat(24)}</span></span>`, { t: 'Microphone level' })] },
         { h: 'More', r: [rNv('sound-levels', 'Volume by app', 'Each app’s own level'), rNv('sound-alert', 'Alert sound', 'The sound when something needs you', CF.alert)] }] },
     'sound-levels': { n: 'Volume by app', up: 'sound', meta: () => 'Apps playing sound now, and system sounds',
-      body: () => [{ r: [['system', 'System sounds', null, 'volume-2'], ['tide', 'Tide'], ['viola', 'Viola'], ['messages', 'Messages'], ['reel', 'Reel']].map(([k, n, _, i]) => rRg('lv.' + k, n, '', 0, 100, 1, { fmt: v => v + '%', ...(i ? { i } : { img: cfIco(k) }) })) }] },
+      body: () => [{ r: [['system', 'System sounds', null, 'volume-2'], ['tide', 'Tide'], ['messages', 'Messages'], ['reel', 'Reel']].map(([k, n, _, i]) => rRg('lv.' + k, n, '', 0, 100, 1, { fmt: v => v + '%', ...(i ? { i } : { img: cfIco(k) }) })) }] },
     'sound-alert': { n: 'Alert sound', up: 'sound', meta: () => CF.alert,
       body: () => [{ r: ['Default', 'Click', 'Hum', 'String', 'Swing', 'None'].map(n => rRd('alert', n, n)) }] },
     power: { n: 'Power', i: 'battery-medium', g: 'Devices', h: 145, em: () => '78%', meta: () => 'On battery · about 5 h 10 min left',
@@ -447,7 +447,7 @@
       body: () => [{ r: [rNv('defaults', 'Default apps', 'Which app opens links, mail, music and photos', null, { i: 'app-window' }), rNv('media', 'Removable media', 'What happens when you plug in a drive or phone', null, { i: 'usb' })] },
         { h: 'Installed', r: CFAPPS.map(a => rNv('app:' + a, cfName(a), null, cfGB(CFSZ[a].reduce((x, y) => x + y, 0)), { img: cfIco(a), pill: cfCat(a) })) }] },
     defaults: { n: 'Default apps', up: 'apps', meta: () => 'Opens links, files and media',
-      body: () => [{ r: [['web', 'Web', ['viola']], ['mail', 'Mail', ['charlie']], ['cal', 'Calendar', ['calendar']], ['music', 'Music', ['tide']], ['video', 'Video', ['viewer', 'reel']], ['photo', 'Photos', ['photos', 'viewer', 'darkroom']]].map(([k, n, o]) => rPk('def.' + k, n, '', o.map(a => [a, cfName(a)]))) }] },
+      body: () => [{ r: [['mail', 'Mail', ['charlie']], ['cal', 'Calendar', ['calendar']], ['music', 'Music', ['tide']], ['video', 'Video', ['viewer', 'reel']], ['photo', 'Photos', ['photos', 'viewer', 'darkroom']]].map(([k, n, o]) => rPk('def.' + k, n, '', o.map(a => [a, cfName(a)]))) }] },
     media: { n: 'Removable media', up: 'apps', meta: () => CF.neverMedia ? 'Nothing opens on its own' : 'When you plug in a drive, phone or disc',
       body: () => [{ r: [rSw('neverMedia', 'Never open anything on its own')] }, { hide: CF.neverMedia, r: [['audio', 'Music'], ['photos', 'Photos'], ['video', 'Videos'], ['software', 'Software']].map(([k, n]) => rPk('media.' + k, n, '', [['ask', 'Ask what to do'], ['folder', 'Open the folder'], ['nothing', 'Do nothing'], ...(k === 'audio' ? [['tide', 'Play in Tide']] : k === 'photos' ? [['photos', 'Import into Photos']] : k === 'video' ? [['viewer', 'Play in Viewer']] : [])])) }] },
 
@@ -543,7 +543,7 @@
       body: () => [{ h: 'Allowed to', r: perms.map(p => rSw('perm_' + a + p, CFPERM[p][0], CFPERM[p][1])) },
         { h: 'Storage', r: [rVl('App', cfGB(sz[0])), rVl('Documents and data', cfGB(sz[1])), rVl('Cache', cfGB(sz[2])), rBt('clearcache', 'Clear cache', 'It fills up again as you use the app', 'Clear')] },
         CFSYS.includes(a) ? { r: [rVl('Part of Suno', '', { i: 'lock', s: `${esc(cfName(a))} comes with the system and updates with it, so it can’t be uninstalled` })] } : { r: [rBt('uninstall', `Uninstall ${cfName(a)}`, 'Keeps your documents unless you choose otherwise', 'Uninstall…', { danger: true })] }] }; }
-  const CFSYS = ['filer', 'viola', 'term', 'depot', 'settings'], cfCat = a => { const d = typeof app === 'function' && app({ term: 'terminal', memos: 'memo' }[a] || a); return d ? lCat(d.cat) : ''; };
+  const CFSYS = ['filer', 'term', 'depot', 'settings'], cfCat = a => { const d = typeof app === 'function' && app({ term: 'terminal', memos: 'memo' }[a] || a); return d ? lCat(d.cat) : ''; };
   const cfPg = id => id.startsWith('app:') ? cfAppPage(id.slice(4)) : CFP[id] || CFP.wifi;
   const CFGRPS = [['', ['wifi', 'network', 'bluetooth']], ['Desktop', ['appearance', 'shelf', 'windows', 'notifications', 'search']], ['Devices', ['displays', 'sound', 'power', 'mouse', 'keyboard', 'printers']],
     ['You', ['apps', 'accounts', 'privacy', 'wellbeing', 'a11y']], ['System', ['sharing', 'region', 'datetime', 'users', 'remote', 'ssh', 'about']]];
@@ -565,7 +565,7 @@
     const box = (id, x, y, w, h, n) => `<div class="cfmon${CF.dsel === id ? ' on' : ''}" data-cfdisp="${id}" style="left:${ox + (x - x0) * k}px;top:${oy + (y - y0) * k}px;width:${w * k - 4}px;height:${h * k - 4}px"><b>${n}</b><em>${CF.d[id].primary ? 'Main' : ''}</em></div>`;
     return box('int', 0, 0, iw, ih, 'Built-in') + box('ext', ex, ey, ew, eh, 'Dell'); }
   function cfShelf() { const e = CF.edge, sp = CF.spread === 'spread', jn = CF.joined === 'joined', at = CF.float === 'edge', split = CF.preset === 'split', free = CF.preset === 'free', vert = e !== 'bottom';
-    const apps = ['filer', 'viola', 'tide', 'messages', 'charlie', 'photos', 'write'].map(a => `<img src="${cfIco(a)}" alt="">`).join('');
+    const apps = ['filer', 'tide', 'messages', 'charlie', 'photos'].map(a => `<img src="${cfIco(a)}" alt="">`).join('');
     const clock = `<span class="cfclk">${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/ ?[AP]M/, '')}</span>`;
     const cls = `cfsh ${vert ? 'v ' + e : 'h'}${at ? ' at' : ''}`;
     if (free) return `<div class="${cls} free" style="left:18px;bottom:14px">${apps}</div><div class="cfsh h free" style="right:18px;top:14px">${clock}</div>`;
@@ -574,7 +574,7 @@
     return `<div class="${cls} ${sp ? 'mid' : 'pair'}">${apps}</div><div class="${cls} ${sp ? 'end' : 'pair2'}">${clock}</div>`; }
   function cfTiles() { const g = CF.gap * .6 + 2, W = 360, H = 176;
     const t = CF.tile ? [[g, g, W * .56 - g * 1.5, H - g * 2], [W * .56 + g * .5, g, W * .44 - g * 1.5, H / 2 - g * 1.5], [W * .56 + g * .5, H / 2 + g * .5, W * .44 - g * 1.5, H / 2 - g * 1.5]] : [[22, 18, 200, 120], [120, 44, 190, 112], [70, 70, 160, 92]];
-    return `<div class="cftiles" style="background-image:url('${WP}${CF.wall}.png')">${t.map(([x, y, w, h], i) => `<i style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${3 - i}"><img src="${cfIco(['write', 'viola', 'messages'][i])}" alt=""></i>`).join('')}</div>`; }
+    return `<div class="cftiles" style="background-image:url('${WP}${CF.wall}.png')">${t.map(([x, y, w, h], i) => `<i style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${3 - i}"><img src="${cfIco(['notes', 'photos', 'messages'][i])}" alt=""></i>`).join('')}</div>`; }
   function cfBatDay() { const L = [100, 100, 100, 100, 100, 100, 99, 97, 93, 86, 79, 71, 64, 80, 94, 88, 78], now = L.length; let h = '';
     for (let i = 0; i < 24; i++) { const v = L[i], ch = i > 0 && L[i] > L[i - 1] || i < 7; h += `<i class="${v == null ? 'fut' : ch ? 'chg' : ''}" style="height:${v == null ? 6 : Math.max(6, v * .56)}px"></i>`; }
     return `<div class="cfbars">${h}</div><div class="cfdayl"><span>Midnight</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span></span></div>`; }

@@ -59,7 +59,7 @@ input { cursor: text; outline: none; }
 .screen[data-theme="dark"] .mat { box-shadow: inset 0 1px 0 var(--hi), inset 0 0 0 1px var(--rimc), var(--elev); }
 .row.mat { position: absolute; }
 .row.joined.spread.mat, .slot.mat { transition: none; }
-/* Protruding: grown out of the screen edge, with concave shoulders like the drawers in Write. */
+/* Protruding: grown out of the screen edge, with concave shoulders like the suite drawers. */
 .prot.e-bottom .mat, .prot.e-bottom.mat { border-bottom-left-radius: 0; border-bottom-right-radius: 0; box-shadow: inset 0 1px 0 var(--rimc), inset 1px 0 0 var(--rimc), inset -1px 0 0 var(--rimc), 0 -8px 26px -14px rgba(0,0,0,.55); }
 .prot.e-top .mat, .prot.e-top.mat { border-top-left-radius: 0; border-top-right-radius: 0; box-shadow: inset 0 -1px 0 var(--rimc), inset 1px 0 0 var(--rimc), inset -1px 0 0 var(--rimc), 0 8px 26px -14px rgba(0,0,0,.55); }
 .prot.e-left .mat, .prot.e-left.mat { border-top-left-radius: 0; border-bottom-left-radius: 0; box-shadow: inset -1px 0 0 var(--rimc), inset 0 1px 0 var(--rimc), inset 0 -1px 0 var(--rimc), 8px 0 26px -14px rgba(0,0,0,.55); }

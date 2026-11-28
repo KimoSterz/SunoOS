@@ -124,20 +124,6 @@ html[data-ink] #desk .win .lfglow { display: none !important; }
 html[data-ink] #desk .win .lfcf :is(.fan, .lfmk, .fr) { opacity: 1 !important; }
 html[data-ink] #desk .win .lfpr i { background: var(--dink-ink) !important; }
 
-/* ── Write: the desk is paper and so is the page; the document is ink ── */
-html[data-ink] #desk #w-write :is(.main.isle.wrdesk, .sheet) { background: var(--dink-sheet) !important; }
-html[data-ink] #desk #w-write .tbar.sutop { background: var(--dink-sheet) !important; background-image: none !important; }
-html[data-ink] #desk #w-write .sheet :is(h1, h2, h3, p, blockquote, li, mark) { color: var(--dink-ink) !important; }
-html[data-ink] #desk #w-write .sheet .subtitle { color: var(--dink-ink-2) !important; }
-html[data-ink] #desk #w-write .sheet mark.cm { background: transparent !important; text-decoration: underline 2px; text-underline-offset: 3px; }
-html[data-ink] #desk #w-write .wrcb em { background: var(--dink-ink) !important; color: var(--dink-sheet) !important; }
-html[data-ink] #desk #w-write .wravs2 .av, html[data-ink] #desk #w-write .av img { box-shadow: 0 0 0 2px var(--dink-sheet) !important; }
-
-/* ── Viola: the page is the site's own; the browser around it is ink ── */
-html[data-ink] #desk .win .vdot { background: var(--dink-ink) !important; }
-html[data-ink] #desk .win .vnav :is(.vaddr2, .vtc) { box-shadow: none !important; }
-html[data-ink] #desk .win .vnav .vtc { box-shadow: inset 0 0 0 1.5px var(--dink-ink) !important; }
-
 /* ── Calculator: digits are 2px keys, operators the same key in bold, equals the fill ── */
 html[data-ink] #desk .win .cak { background: transparent !important; background-image: none !important; box-shadow: var(--dink-E) !important; }
 html[data-ink] #desk .win .cak span { color: var(--dink-ink) !important; }
