@@ -96,8 +96,6 @@ html.opaque [data-mode="light"] :is(.win, .win.lightframe) { --win: oklch(0.99 0
 [data-mode="light"] .win:not(.phone) { box-shadow: var(--sh-win), inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,22,26,.1), inset 0 0 0 1px rgba(255,255,255,.4); }
 /* the search field leaves the sidebar and floats on its own glass island at the bottom of the content window —
    the island height is the canonical one (--isle-h), its fade stops where the padding ends */
-.cfwin .cfsrch { bottom: 16px; padding: 3px; height: var(--isle-h); justify-content: center; }
-.cfwin .cfsrch .cfq { width: min(430px, 100%); height: 38px; margin: 0; }
 /* SunoOS 0.1: one island height — every action island in a window is --isle-h (44px: a 36px control plus
    4px of glass on each side, the shelf's rhythm). Bottom bars and floating islands take it alike. */
 .win:not(.phone) .fbar { height: var(--isle-h); }
@@ -148,14 +146,14 @@ html.opaque :is(.crpop, .shmenu):not(#_) { background: var(--float-solid) !impor
 
 /* the pooled top reflection rides inside the edge stack (an inset shadow, so it never fights the paint
    rules that own background) — deeper on light glass, quieter on dark */
-body[data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+body[data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac, .shelf, .lshare) {
   box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.65), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,22,26,.14),
               inset 0 0 0 1px rgba(20,22,26,.08), 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
-body[data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+body[data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac, .shelf, .lshare) {
   box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.4), inset 0 1.5px 0 oklch(1 0 0 / .26), inset 0 -1px 0 rgba(0,0,0,.45),
               inset 0 0 0 1px oklch(1 0 0 / .1), 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
 /* opaque mode keeps the fill but drops the blur — the edge stack stays, the rings go quiet */
-html.opaque :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf)::before { content: none; }
+html.opaque :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac, .shelf)::before { content: none; }
 
 /* the rounded-pane illusion: a 3px ring hugging the edge blurs the scene a second time, so whatever sits
    behind the glass bends near the border like it does behind real thick glass. The ring lives under the
@@ -164,7 +162,7 @@ html.opaque :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf)
    its whole surface takes the bend through the backdrop-filter instead */
 .lshare { background: var(--float); -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
 html.opaque .lshare { background: var(--float-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-:is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac)::before {
+:is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac)::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 3px; pointer-events: none; z-index: -1;
   -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
@@ -184,7 +182,7 @@ html:not(.opaque) .shelf {
   -webkit-backdrop-filter: blur(calc(30px * var(--bscale))) saturate(1.8); backdrop-filter: blur(calc(30px * var(--bscale))) saturate(1.8);
   -webkit-backdrop-filter: url(#suno-warp) blur(calc(30px * var(--bscale))) saturate(1.8); backdrop-filter: url(#suno-warp) blur(calc(30px * var(--bscale))) saturate(1.8); }
 /* bars outside a window's paint scope (.panel, .mbar) — in-window islands take the bend through --blur-bar */
-html:not(.opaque) :is(.fbar, .panel, .flo, .mbar, .pview, .cfsrch) {
+html:not(.opaque) :is(.fbar, .panel, .flo, .mbar, .pview) {
   -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.7);
   -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.7); }
 
@@ -192,9 +190,9 @@ html:not(.opaque) :is(.fbar, .panel, .flo, .mbar, .pview, .cfsrch) {
    With the Transparency toggle off the glass reflections (the pooled top glow, the lit rim) belong to the
    glass, not to the material — every surface keeps its fill and the floating shadow, but reads flat, the
    way the shell's islands do in opaque. Appended last: same weight as the thick-glass blocks, later wins. */
-html.opaque [data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+html.opaque [data-mode="light"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac, .shelf, .lshare) {
   box-shadow: 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
-html.opaque [data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+html.opaque [data-mode="dark"] :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac, .shelf, .lshare) {
   box-shadow: 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
 
 /* ═══ SunoOS 0.1: wells join the glass ═══════════════════════════════════════
@@ -248,10 +246,10 @@ html:not(.opaque) [data-mode="dark"] .win.viewing .lac {
    over 2 px — same design intent, one specificity point apart. Re-assert the
    stack one level up so bars, floats and menus all wear the same glass;
    opaque mode keeps its flat stack by not matching. */
-html:not(.opaque) body[data-mode="light"] .win :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+html:not(.opaque) body[data-mode="light"] .win :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac, .shelf, .lshare) {
   box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.65), inset 0 1.5px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(20,22,26,.14),
               inset 0 0 0 1px rgba(20,22,26,.08), 0 2px 6px rgba(20,22,26,.12), 0 14px 36px -10px rgba(20,22,26,.32), 0 32px 80px -24px rgba(20,22,26,.28); }
-html:not(.opaque) body[data-mode="dark"] .win :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .cfsrch, .lac, .shelf, .lshare) {
+html:not(.opaque) body[data-mode="dark"] .win :is(.fbar, .flo, .mbar, .pop, .crpop, .pview, .lac, .shelf, .lshare) {
   box-shadow: inset 0 14px 18px -14px rgba(255,255,255,.4), inset 0 1.5px 0 oklch(1 0 0 / .26), inset 0 -1px 0 rgba(0,0,0,.45),
               inset 0 0 0 1px oklch(1 0 0 / .1), 0 2px 6px rgba(0,0,0,.35), 0 14px 36px -10px rgba(0,0,0,.5), 0 32px 80px -24px rgba(0,0,0,.4); }
 
@@ -291,10 +289,9 @@ html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .iwin
 html.opaque body[data-mode="dark"] .iwin, html.solidwin body[data-mode="dark"] .iwin { --frame: linear-gradient(180deg, #232428, #1c1d20); --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"] .iwin { --frame: #eceef1; --blur-win: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 
-/* SunoOS 0.1: Settings — the search island moves into the sidebar (still an island, at its
-   top, above the account card), and the account card leaves the masked scroll so the top fade
-   never runs over it: the fade belongs to the list's scroll, not to the whole sidebar. */
+/* SunoOS 0.1: Settings — the search lives in the sidebar's foot as a well (the original
+   Luma arrangement), and the account card leaves the masked scroll so the top fade never
+   runs over it: the fade belongs to the list's scroll, not to the whole sidebar. */
 .cfwin .cfside { mask-image: none; }
-.cfwin .cfside .cfsrch { position: static; transform: none; width: auto; max-width: none; margin: 0 0 10px; flex: none; }
 #cf-me { flex: none; }
 .cfwin .cfside .scr { mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 16px), transparent); }
