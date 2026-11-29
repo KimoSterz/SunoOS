@@ -359,7 +359,8 @@ html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(cal
 /* ═══ SunoOS 0.1: sidebar active buttons take glass ═══════════════════════════════════════════
    The selected place in a sidebar (.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .trow.on) stops being a
    flat chip and becomes a piece of the frame's own glass lifted one step: frosted and bent like
-   the in-window islands, over the window dial's blur (--wbscale). The "10 slider points" rule:
+   the window itself — the STRONG bend (#suno-warp-win, the windows' filter) so the distortion
+   reads on a chip too — over the window dial's blur (--wbscale). The "10 slider points" rule:
    the window dial moves a surface's alfa by .0076 a point, so the chip paints at the frame's own
    base alfa × (wfscale + .076) — at dial 100 that is dark .72 → .775 against the frame's .74.
    The base alfa tracks the frame per state: dark .72, light frost .74 (the smoked frame both
@@ -370,7 +371,7 @@ html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(cal
 html:not(.opaque):not(.solidwin) body .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
   --chip-lift: 0;   /* the recorded +10-dial-points variant: .076 */
   -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5);
-  -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
+  -webkit-backdrop-filter: url(#suno-warp-win) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: url(#suno-warp-win) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
 html:not(.opaque):not(.solidwin) body[data-mode="dark"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
   background: oklch(0.405 0.008 265 / calc(.72 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
