@@ -360,7 +360,7 @@ html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(cal
    The selected place in a sidebar (.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .trow.on) stops being a
    flat chip and becomes a piece of the frame's own glass lifted one step: frosted and bent like
    the window itself — the STRONGEST bend (#suno-warp-chip, a third filter at scale 180 — a chip is
-   small and smooth, so only a heavy displacement reads on it) — over the window dial's blur (--wbscale). The "10 slider points" rule:
+   small and smooth, so only a heavy displacement reads on it) — over the ISLANDS dial's blur (--bscale) — the chip follows the surface slider, not the window one. The "10 slider points" rule:
    the window dial moves a surface's alfa by .0076 a point, so the chip paints at the frame's own
    base alfa × (wfscale + .076) — at dial 100 that is dark .72 → .775 against the frame's .74.
    The base alfa tracks the frame per state: dark .72, light frost .74 (the smoked frame both
@@ -370,14 +370,14 @@ html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(cal
    above s001's (0,6,0) light-frame pin for .pside .si.on. */
 html:not(.opaque):not(.solidwin) body .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
   --chip-lift: 0;   /* the recorded +10-dial-points variant: .076 */
-  -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5);
-  -webkit-backdrop-filter: url(#suno-warp-chip) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: url(#suno-warp-chip) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
+  -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5);
+  -webkit-backdrop-filter: url(#suno-warp-chip) blur(calc(24px * var(--bscale))) saturate(1.5); backdrop-filter: url(#suno-warp-chip) blur(calc(24px * var(--bscale))) saturate(1.5); }
 html:not(.opaque):not(.solidwin) body[data-mode="dark"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
-  background: oklch(0.405 0.008 265 / calc(.72 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
+  background: oklch(0.405 0.008 265 / calc(.72 * (var(--fscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
 html:not(.opaque):not(.solidwin) body[data-mat="frost"][data-mode="light"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
-  background: oklch(0.405 0.008 265 / calc(.74 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
+  background: oklch(0.405 0.008 265 / calc(.74 * (var(--fscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
 html:not(.opaque):not(.solidwin) body[data-mode="light"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
-  background: oklch(0.99 0.002 265 / calc(.78 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
+  background: oklch(0.99 0.002 265 / calc(.78 * (var(--fscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
