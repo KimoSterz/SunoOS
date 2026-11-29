@@ -104,7 +104,7 @@
     else if (s) body = `${back}<div class="ldphero">${tSrcIco(s, 1)}<b>${esc(s.n)}</b><small>${esc(s.sub)}</small></div>${lDP.kv(s.kv.map(([k, v]) => [k, esc(v)]))}${tSrcBtns(s)}`;
     else body = `<div class="ldplist">${TSRC.map(x => lDP.row({ av: tSrcIco(x), n: x.n, sub: x.sub, attr: `data-tsrcat="${x.id}" data-tsrcrow="${x.id}"`, acts: lDP.act('refresh-cw', 'Sync now', `data-tsrcsync="${x.id}"`) + lDP.act('ellipsis', 'More', `data-tsrcmore="${x.id}" data-lmenu`) })).join('')}${lAddRow('Add source', 'data-tsrcat="add"', 'plus')}</div>`;
     p.setAttribute('aria-label', 'Sources'); p.innerHTML = lDP({ title: ed ? 'Edit ' + ed.n : at === 'add' ? 'Add source' : s ? s.n : 'Sources', close: 'data-tpane="sources"', body }); requestAnimationFrame(shapeDeck); }
-  function tideNow() { const n = $('#t-now'); n.hidden = !T.now; if ($('#t-phbar')) $('#t-phbar').hidden = !!T.now; $('#t-bot')?.classList.toggle('nowing', T.now); if (!T.now) return; const a = curAl(), t = curTr();
+  function tideNow() { const n = $('#t-now'); n.hidden = !T.now; if ($('#t-phbar')) $('#t-phbar').hidden = !!T.now; $('#t-bot')?.classList.toggle('nowing', T.now); $('#w-tide')?.classList.toggle('nowing', T.now); if (!T.now) return; const a = curAl(), t = curTr();
     n.classList.toggle('tnowph', tNarrow());
     if (tNarrow()) { const dur = secs(t.d), lk = T.liked[a.id + ':' + T.cur.i], q = T.nowq;
       /* Now Playing on a phone: the sleeve large, then the song, the scrubber, the transport, the volume, and a row for
@@ -123,7 +123,7 @@
   function tideBot() { const a = curAl(), t = curTr(), dur = secs(t.d), lk = T.liked[a.id + ':' + T.cur.i];
     const deck = $('#t-bot'), setH = h => { deck.style.setProperty('--ah', h); deck.style.setProperty('--dh', h); }; if (a.img) sampleHue(a.img, setH); else setH(a.h);   // lit by what is playing
     deck.classList.toggle('tmini', tNarrow());
-    if (tNarrow()) { deck.style.width = deck.style.left = ''; deck.innerHTML = ''; tidePhBar(); return; }
+    if (tNarrow()) { deck.style.width = deck.style.left = ''; deck.style.clipPath = ''; deck.parentElement.querySelector(':scope > .sleeve')?.remove(); deck.innerHTML = ''; tidePhBar(); return; }
     deck.querySelector(':scope > .dkshape')?.remove(); deck.innerHTML = `<button class="sleeve" type="button" data-talbum="${a.id}" aria-label="Open ${esc(a.t)}" title="Open ${esc(a.t)}">${cover(a, 1)}</button>
       <div class="dmid"><div class="dtx"><span class="dtl"><b>${esc(t.t)}</b><button class="ib dlove${lk ? ' loved' : ''}" type="button" data-tlike="${a.id}:${T.cur.i}" aria-label="Love" title="Love">${ic('heart')}</button></span><span><button type="button" data-tview="artists">${esc(a.a)}</button> · <button type="button" data-talbum="${a.id}">${esc(a.t)}</button></span></div></div>
       <div class="dctlw"><div class="dctl"><button class="ib wide${T.shuf ? ' on' : ''}" type="button" data-tshuf aria-label="Shuffle">${ic('shuffle')}</button><button class="ib fillicon" type="button" data-tstep="-1" aria-label="Previous">${ic('skip-back')}</button>
@@ -138,18 +138,21 @@
   function shapeDeck() { const deck = $('#t-bot'), body = deck?.parentElement; if (!deck || !body.clientWidth || deck.classList.contains('tmini')) return; const F = 18, R = 20, B = 84, H = B + 7;
     const room = $('#t-main'), rw = room?.offsetWidth || body.clientWidth, rl = room?.offsetLeft || 0; const Wd = Math.round(Math.min(880, rw - ($('#w-tide').classList.contains('phone') ? 44 : 96))); deck.style.width = Wd + 'px'; deck.style.left = Math.round(rl + (rw - Wd) / 2) + 'px';
     let svg = deck.querySelector(':scope > .dkshape'); if (!svg) { deck.insertAdjacentHTML('afterbegin', '<svg class="dkshape" aria-hidden="true"><defs><radialGradient id="dkglow" cx="14%" cy="0%" r="75%" gradientTransform="scale(1 2.4)"><stop offset="0" style="stop-color:var(--dglow)"/><stop offset="1" style="stop-color:var(--dglow);stop-opacity:0"/></radialGradient></defs><path class="s"/><path class="f"/><path class="g"/><path class="h"/><path class="e"/></svg>'); svg = deck.querySelector(':scope > .dkshape'); }
-    const path = d => `M0 ${B - d} A${F - d} ${F - d} 0 0 0 ${F - d} ${B - F} L${F - d} ${R} A${R + d} ${R + d} 0 0 1 ${F + R} ${-d} L${F + Wd - R} ${-d} A${R + d} ${R + d} 0 0 1 ${F + Wd + d} ${R} L${F + Wd + d} ${B - F} A${F - d} ${F - d} 0 0 0 ${2 * F + Wd} ${B - d}`;
+    const path = (d, ox = 0) => `M${ox} ${B - d} A${F - d} ${F - d} 0 0 0 ${ox + F - d} ${B - F} L${ox + F - d} ${R} A${R + d} ${R + d} 0 0 1 ${ox + F + R} ${-d} L${ox + F + Wd - R} ${-d} A${R + d} ${R + d} 0 0 1 ${ox + F + Wd + d} ${R} L${ox + F + Wd + d} ${B - F} A${F - d} ${F - d} 0 0 0 ${ox + 2 * F + Wd} ${B - d}`;
     const W2 = 2 * F + Wd; svg.setAttribute('width', W2); svg.setAttribute('height', H + 1); svg.setAttribute('viewBox', `0 -1 ${W2} ${H + 1}`);
     const fill = `${path(0)} L${W2} ${H} L0 ${H} Z`; svg.querySelector('.f').setAttribute('d', fill); svg.querySelector('.g').setAttribute('d', fill);
     svg.querySelector('.e').setAttribute('d', path(.5)); svg.querySelector('.h').setAttribute('d', path(-.5)); svg.querySelector('.s').setAttribute('d', path(.5));
-    /* The frost lives on its own layer, clipped to the deck's exact shape and stopped at the island's
-       bottom line (B): a backdrop-filter on the deck's box would frost the whole rectangle — leaking
-       past the concave shoulders onto the flanks and re-frosting the frame band below the island
-       ('two masks overlapping'). This way the frost covers exactly the shape, and the frame band
-       beneath the deck stays raw and continuous with the flanks. */
-    let glass = deck.querySelector(':scope > .dkglass'); if (!glass) { glass = document.createElement('div'); glass.className = 'dkglass'; deck.insertBefore(glass, svg); }
-    glass.style.width = W2 + 'px'; glass.style.height = (H + 1) + 'px';
-    glass.style.clipPath = `path('${path(0)} L0 ${B} Z')`; }
+    /* The frost is the deck's OWN backdrop-filter — the one mechanism that has held in the user's
+       browser through every earlier round — trimmed to the deck's exact shape by a clip-path closed
+       on the island's bottom line (B). (Its coordinates live in the deck's box, hence the -18 offset
+       against the SVG's, whose x=0 is the shape's left flank.) A bare backdrop-filter frosts the
+       deck's whole RECTANGLE: it leaks past the concave shoulders onto the island's flanks and
+       re-frosts the already-frosted frame band below the island ('two masks overlapping'). Clipped,
+       the frost covers exactly the shape and stops at B, so the frame band stays raw and continuous
+       with the flanks. The cover art is re-parented to the ibody so the clip can't cut it — it keeps
+       rising unclipped above the deck, seated by the same left the deck got. */
+    deck.style.clipPath = `path('${path(0, -18)} Z')`;
+    const sl = deck.querySelector(':scope > .sleeve'); if (sl) { if (sl.parentElement !== deck.parentElement) deck.parentElement.appendChild(sl); sl.style.left = (deck.offsetLeft + 18) + 'px'; } }
   new ResizeObserver(() => { shapeDeck(); const nw = tNarrow(); if (nw !== T.wasNarrow) { T.wasNarrow = nw; tidePhBar(); tideBot(); tideNow(); } }).observe($('#w-tide .ibody'));
   $('#w-tide').addEventListener('contextmenu', e => { const r = e.target.closest('[data-tsrcrow]'); if (!r) return; e.preventDefault(); tSrcMenu(r, r.dataset.tsrcrow); });
   $('#w-tide').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-tsrcf]')) $('#t-pane [data-tsrcconnect]')?.click(); });
