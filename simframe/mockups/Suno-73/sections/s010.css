@@ -337,6 +337,12 @@ html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .twin
    glass it pools dark under the artwork and reads as the same dark rectangle. It follows the dial too. */
 .twin .sleeve .cv { box-shadow: 0 0 0 .5px rgba(0,0,0,calc(.35 * var(--wfscale, 1))), 0 18px 34px -10px rgba(0,0,0,calc(.7 * var(--wfscale, 1))), 0 4px 10px rgba(0,0,0,calc(.35 * var(--wfscale, 1))); }
 html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
+/* The frost's region is the deck's border BOX: a backdrop-filter is NOT trimmed by the element's
+   own clip-path (measured in chromium 158 — the corners of the box stayed frosted), so at the top
+   corners the frost spilled past the shape's roundings as sharp right angles. A border-radius DOES
+   clip the backdrop region (it always has), so the box rounds exactly where the shape rounds
+   (R=20); the concave flares lie outside the box and were never frosted anyway. */
+.twin .deck { border-radius: 20px 20px 0 0; }
 /* The cover art lives in the ibody now (shapeDeck re-parents it out of the clipped deck), so it
    gets its own seat ABOVE the deck's glass, and the nowing mirror rides on the window — the deck's
    own .deck.nowing .sleeve can no longer reach it. */
