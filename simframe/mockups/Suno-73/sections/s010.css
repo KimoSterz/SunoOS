@@ -381,3 +381,10 @@ html:not(.opaque):not(.solidwin) body[data-mat="frost"][data-mode="light"] .win 
 html:not(.opaque):not(.solidwin) body[data-mode="light"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
   background: oklch(0.99 0.002 265 / calc(.78 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
+
+/* ═══ SunoOS 0.1: the viewer's window controls read the theme ═════════════════════════════════
+   s001 pins the viewer's wctl (close/min/max) to white for the dark photo behind it. In the light
+   theme that white rides on light glass and vanishes, so the controls take the theme's ink instead
+   (the close hover keeps its white glyph on the red). (0,4,1) and (0,5,2) — above s001's pins. */
+[data-mode="light"] .win.viewing .wctl button { color: oklch(0.2 0.008 265 / .62); }
+[data-mode="light"] .win.viewing .wctl button:hover { color: oklch(0.2 0.008 265); }
