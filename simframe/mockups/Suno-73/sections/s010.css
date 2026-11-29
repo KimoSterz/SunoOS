@@ -318,8 +318,14 @@ html:not(.opaque):not(.solidwin) body[data-mode="dark"] .twin { --win: oklch(0.2
 html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .twin { --win: oklch(0.97 0.004 265 / calc(.66 * var(--wfscale, 1))); }
 /* The deck's own fill would stack a second dark layer on the island's face (a folded alpha of ~.94
    — the 'full-colour backing'), so the shape's fill steps aside: the deck's face is the island's
-   face, with the window's own content blurring beneath it. When transparency is off the kits pin
-   the frame solid, so the deck goes solid with it. The deck's own atmosphere —
+   face, with the window's own content blurring beneath it. The BLUR itself lives on a dedicated
+   glass layer (.dkglass, shaped by shapeDeck) instead of the deck's box: a backdrop-filter on the
+   deck frosts the deck's whole RECTANGLE — over the concave shoulders that rectangle leaks past the
+   deck's shape onto the island's flanks, and in the frame band below the island it re-frosts the
+   already-frosted frame (a visible step where the panel meets the frame — 'two masks overlapping').
+   The layer is clipped to the deck's exact path and stops at the island's bottom line, so the frost
+   covers exactly the shape and the frame band stays raw and continuous with the flanks. When
+   transparency is off the kits pin the frame solid, so the deck goes solid with it. The deck's own atmosphere —
    the playing hue's glow rising from the top corner and the soft shadow inside the boundary — was
    painted for an opaque deck; over clear glass it reads as a dark rectangle under the panel (worst at
    the corners), so both now follow the window's dial like the fill they decorate. */
@@ -329,6 +335,11 @@ html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .twin
 /* The cover art carries a heavy float shadow of its own, painted for an opaque deck; over clear
    glass it pools dark under the artwork and reads as the same dark rectangle. It follows the dial too. */
 .twin .sleeve .cv { box-shadow: 0 0 0 .5px rgba(0,0,0,calc(.35 * var(--wfscale, 1))), 0 18px 34px -10px rgba(0,0,0,calc(.7 * var(--wfscale, 1))), 0 4px 10px rgba(0,0,0,calc(.35 * var(--wfscale, 1))); }
-html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
+html:not(.opaque):not(.solidwin) .twin .deck .dkglass { -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
+/* The glass layer sits under the shape (its strokes stay crisp above the frost); the deck's own
+   isolation would fence the layer's backdrop off at the deck's box, so it steps aside — the deck's
+   z-index already keeps the shape's -1 children inside. */
+.twin .deck { isolation: auto; }
+.twin .deck .dkglass { position: absolute; left: -18px; top: -1px; z-index: -2; pointer-events: none; }
 .twin .ibody { padding-left: 0; }
 .twin:not(.tnarrow) .tpane { margin: 8px; }

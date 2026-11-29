@@ -141,7 +141,15 @@
     const path = d => `M0 ${B - d} A${F - d} ${F - d} 0 0 0 ${F - d} ${B - F} L${F - d} ${R} A${R + d} ${R + d} 0 0 1 ${F + R} ${-d} L${F + Wd - R} ${-d} A${R + d} ${R + d} 0 0 1 ${F + Wd + d} ${R} L${F + Wd + d} ${B - F} A${F - d} ${F - d} 0 0 0 ${2 * F + Wd} ${B - d}`;
     const W2 = 2 * F + Wd; svg.setAttribute('width', W2); svg.setAttribute('height', H + 1); svg.setAttribute('viewBox', `0 -1 ${W2} ${H + 1}`);
     const fill = `${path(0)} L${W2} ${H} L0 ${H} Z`; svg.querySelector('.f').setAttribute('d', fill); svg.querySelector('.g').setAttribute('d', fill);
-    svg.querySelector('.e').setAttribute('d', path(.5)); svg.querySelector('.h').setAttribute('d', path(-.5)); svg.querySelector('.s').setAttribute('d', path(.5)); }
+    svg.querySelector('.e').setAttribute('d', path(.5)); svg.querySelector('.h').setAttribute('d', path(-.5)); svg.querySelector('.s').setAttribute('d', path(.5));
+    /* The frost lives on its own layer, clipped to the deck's exact shape and stopped at the island's
+       bottom line (B): a backdrop-filter on the deck's box would frost the whole rectangle — leaking
+       past the concave shoulders onto the flanks and re-frosting the frame band below the island
+       ('two masks overlapping'). This way the frost covers exactly the shape, and the frame band
+       beneath the deck stays raw and continuous with the flanks. */
+    let glass = deck.querySelector(':scope > .dkglass'); if (!glass) { glass = document.createElement('div'); glass.className = 'dkglass'; deck.insertBefore(glass, svg); }
+    glass.style.width = W2 + 'px'; glass.style.height = (H + 1) + 'px';
+    glass.style.clipPath = `path('${path(0)} L0 ${B} Z')`; }
   new ResizeObserver(() => { shapeDeck(); const nw = tNarrow(); if (nw !== T.wasNarrow) { T.wasNarrow = nw; tidePhBar(); tideBot(); tideNow(); } }).observe($('#w-tide .ibody'));
   $('#w-tide').addEventListener('contextmenu', e => { const r = e.target.closest('[data-tsrcrow]'); if (!r) return; e.preventDefault(); tSrcMenu(r, r.dataset.tsrcrow); });
   $('#w-tide').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-tsrcf]')) $('#t-pane [data-tsrcconnect]')?.click(); });
