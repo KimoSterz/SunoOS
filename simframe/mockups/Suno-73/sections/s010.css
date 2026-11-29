@@ -368,14 +368,15 @@ html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(cal
    colour. !important beats the old frost kit's white-gradient chip (s006). Specificity (0,7,2) —
    above s001's (0,6,0) light-frame pin for .pside .si.on. */
 html:not(.opaque):not(.solidwin) body .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
+  --chip-lift: 0;   /* the recorded +10-dial-points variant: .076 */
   -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5);
   -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
 html:not(.opaque):not(.solidwin) body[data-mode="dark"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
-  background: oklch(0.405 0.008 265 / calc(.72 * (var(--wfscale, 1) + .076))) !important;
+  background: oklch(0.405 0.008 265 / calc(.72 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
 html:not(.opaque):not(.solidwin) body[data-mat="frost"][data-mode="light"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
-  background: oklch(0.405 0.008 265 / calc(.74 * (var(--wfscale, 1) + .076))) !important;
+  background: oklch(0.405 0.008 265 / calc(.74 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
 html:not(.opaque):not(.solidwin) body[data-mode="light"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
-  background: oklch(0.99 0.002 265 / calc(.78 * (var(--wfscale, 1) + .076))) !important;
+  background: oklch(0.99 0.002 265 / calc(.78 * (var(--wfscale, 1) + var(--chip-lift, 0)))) !important;
   box-shadow: var(--chip-edge) !important; }
