@@ -224,7 +224,7 @@
     pmode: 'bal', charge: 'max', pbtn: 'suspend', pct: true, autoBright: true, dim: true, autoSaver: true, blank: '5', susBat: true, susBatD: '15', susAc: false, susAcD: '60',
     mtab: 'touchpad', mBtn: 'left', mSpeed: 0, mAccel: true, mNat: false, tp: true, tpType: true, tSpeed: 20, tSec: 'two', tTap: true, tScroll: 'two', tNat: true,
     srcs: ['English (US)'], src: 'English (US)', perWin: 'all', altKey: 'AltRight', compose: 'off',
-    acc: 250, wall: 'prism', tint: true, anim: true, trans: true, frost: 100, winglass: true, winfrost: 100,
+    acc: 250, wall: 'prism', tint: true, anim: true, trans: true, frost: 15, winglass: true, winfrost: 80,
     preset: 'suno', edge: 'bottom', spread: 'spread', joined: 'separate', float: 'floating', hide: 'never', isz: 40,
     tile: true, gap: 8, edgeTile: true, hot: true, edges: true, ws: 'dynamic', wsN: 4, wsMon: 'primary', swi: 'current',
     dnd: false, lockN: true, nshow: '6', na: { messages: true, charlie: true, calendar: true, phone: true, tasks: true, clock: true, depot: true, tide: false, maps: false },
