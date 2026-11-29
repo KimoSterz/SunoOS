@@ -708,7 +708,7 @@ svg.i { display: block; flex: none; width: 18px; height: 18px; }
 .tsplit { display: flex; gap: 2px; margin-left: auto; } .tsplit .ib { width: 30px; height: 30px; border-radius: 9px; color: var(--ink-3); } .tsplit .ib:hover { color: var(--ink); } .tsplit svg.i { width: 16px; height: 16px; }
 .tmwin .ibody { padding: 0 8px 8px; } .tpanes { flex: 1; min-width: 0; min-height: 0; display: flex; --tfs: 13px; }
 .tsplitbox { flex: 1; min-width: 0; min-height: 0; display: flex; gap: 8px; } .tsplitbox.col { flex-direction: column; }
-.tpane { flex: 1; min-width: 0; min-height: 0; margin: 0 !important; cursor: text; transition: box-shadow .2s; }
+#tm-panes .tpane { flex: 1; min-width: 0; min-height: 0; margin: 0 !important; cursor: text; transition: box-shadow .2s; }
 [data-mode="dark"] .tmwin { --isle: oklch(0.185 0.006 265); }
 .tpane.act { box-shadow: var(--isle-out), 0 0 0 1px oklch(0.7 0.1 var(--acc) / .45); } .tpane:not(.act) .tscroll { opacity: .72; }
 .tscroll { height: 100%; overflow-y: auto; padding: 14px 16px 18px; scrollbar-width: thin; scrollbar-color: var(--fill-3) transparent; transition: opacity .2s; }
@@ -723,8 +723,8 @@ svg.i { display: block; flex: none; width: 18px; height: 18px; }
 @container win (max-width: 720px) { .tmbar b, .tmbar .chev { display: none; } .tsplit { display: none; } .lf img { display: none; } }
 
 /* Terminal polish: a room like the others, commands read as blocks, a quiet prompt. */
-.tpane { position: relative; isolation: isolate; overflow: hidden; } .tpane::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: -1; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg, oklch(0.45 0.08 var(--acc) / .22), transparent); }
-[data-mode="light"] .tpane::before { background: linear-gradient(180deg, oklch(0.9 0.05 var(--acc) / .55), transparent); }
+#tm-panes .tpane { position: relative; isolation: isolate; overflow: hidden; } #tm-panes .tpane::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 160px; z-index: -1; pointer-events: none; border-radius: inherit; background: linear-gradient(180deg, oklch(0.45 0.08 var(--acc) / .22), transparent); }
+[data-mode="light"] #tm-panes .tpane::before { background: linear-gradient(180deg, oklch(0.9 0.05 var(--acc) / .55), transparent); }
 .tscroll { padding: 18px 22px 22px; } .tpanes { --tfs: 13.5px; } .tln { line-height: 1.62; }
 .tln:has(.cmdl) { margin-top: 16px; } .tln:first-child, .tln.tpl { margin-top: 16px; } .tscroll .tout > .tln:first-child { margin-top: 0; }
 .tm-hello { font-size: 12px; letter-spacing: .01em; }

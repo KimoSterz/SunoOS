@@ -300,26 +300,22 @@ html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"]
 #cf-me { flex: none; }
 .cfwin .cfside .scr { margin-top: -10px; padding-top: 10px; mask-image: linear-gradient(180deg, transparent, #000 10px, #000 calc(100% - 16px), transparent); }
 
-/* ═══ SunoOS 0.1: Tide's deck is the frame ═════════════════════════════════
-   The deck grows from the window's glass, so it now paints the frame's own
-   material and nothing opaque sits behind it: the content island and the Up
-   next pane end a 100px foot above the window's bottom (the deck's 92px plus
-   the ring's 8px), leaving the deck's whole band to the frame — the wallpaper
-   shows through the deck exactly as it does through the ring, frosted by the
-   window's own blur chain (the deck needs no backdrop-filter of its own).
-   The fill is --win, which the material kits (s006) pin opaque one weight above
-   the mode tokens — re-asserted here, gated to the glass states, so the WINDOW
-   dials steer the deck like the frame: --wfscale scales the alpha; Transparency
-   off or 'Windows take the transparency' off falls through to the kits' opaque
-   fill. The pane shares the island's foot (it stopped beside the deck, hanging
-   over the frame) and takes the ring's 8px at the top ('same top, 8 from the
-   edges' — the details pane's own contract). The ibody's 8px left padding was
-   the frame before the island grew a top margin — doubled since; gone. */
+/* ═══ SunoOS 0.1: Tide's deck takes the window dials ═══════════════════════
+   The deck paints the frame's own material: its fill is --win, which the
+   material kits (s006) pin opaque one weight above the mode tokens —
+   re-asserted here, gated to the glass states, so the WINDOW dials steer the
+   deck like the frame: --wfscale scales the alpha; Transparency off or
+   'Windows take the transparency' off falls through to the kits' opaque fill.
+   The deck also joins the frame's blur chain (scaled by --wbscale), so the
+   tracks scrolling beneath it frost exactly like the room's glass — the
+   layout stays the original one: the island keeps its foot, and the Up next
+   pane keeps the details pane's own contract ('same top, 8 from the edges'),
+   holds its natural height and stops at the deck's shoulder line (its body
+   scrolls inside), so it never runs over the deck or the frame again.
+   The ibody's 8px left padding was the frame before the island grew a top
+   margin — doubled since; gone. */
 html:not(.opaque):not(.solidwin) body[data-mode="dark"] .twin { --win: oklch(0.208 0.006 265 / calc(.72 * var(--wfscale, 1))); }
 html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .twin { --win: oklch(0.97 0.004 265 / calc(.66 * var(--wfscale, 1))); }
+html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
 .twin .ibody { padding-left: 0; }
-.twin:not(.tnarrow) .tmain { margin-bottom: 100px; }
-.twin:not(.tnarrow) .tpane { margin: 8px 8px 100px 8px; }
-.twin #t-body::after { height: 16px; }
-.twin .now { padding-bottom: 16px; }
-@container win (max-width: 720px) { .twin:not(.tnarrow) .tmain, .twin:not(.tnarrow) .tpane { margin-bottom: 92px; } }
+.twin:not(.tnarrow) .tpane { align-self: flex-start; margin: 8px 8px 0 8px; max-height: calc(100% - 100px); }
