@@ -141,13 +141,7 @@
     const path = d => `M0 ${B - d} A${F - d} ${F - d} 0 0 0 ${F - d} ${B - F} L${F - d} ${R} A${R + d} ${R + d} 0 0 1 ${F + R} ${-d} L${F + Wd - R} ${-d} A${R + d} ${R + d} 0 0 1 ${F + Wd + d} ${R} L${F + Wd + d} ${B - F} A${F - d} ${F - d} 0 0 0 ${2 * F + Wd} ${B - d}`;
     const W2 = 2 * F + Wd; svg.setAttribute('width', W2); svg.setAttribute('height', H + 1); svg.setAttribute('viewBox', `0 -1 ${W2} ${H + 1}`);
     const fill = `${path(0)} L${W2} ${H} L0 ${H} Z`; svg.querySelector('.f').setAttribute('d', fill); svg.querySelector('.g').setAttribute('d', fill);
-    svg.querySelector('.e').setAttribute('d', path(.5)); svg.querySelector('.h').setAttribute('d', path(-.5)); svg.querySelector('.s').setAttribute('d', path(.5));
-    /* The deck is the frame's glass: the island's own face is cut away under the deck's exact shape (a mask
-       with the deck's path punched out), so what the deck frosts is what the frame shows — the wallpaper. */
-    const Wi = room.offsetWidth, Hi = room.offsetHeight;
-    if (Wi && Hi) { const x0 = Math.round(deck.offsetLeft - F - room.offsetLeft), y0 = Math.round(deck.offsetTop - 1 - room.offsetTop);
-      const hd = `M${x0} ${y0 + B} A${F} ${F} 0 0 0 ${x0 + F} ${y0 + B - F} L${x0 + F} ${y0 + R} A${R} ${R} 0 0 1 ${x0 + F + R} ${y0} L${x0 + F + Wd - R} ${y0} A${R} ${R} 0 0 1 ${x0 + F + Wd} ${y0 + R} L${x0 + F + Wd} ${y0 + B - F} A${F} ${F} 0 0 0 ${x0 + 2 * F + Wd} ${y0 + B} L${x0 + 2 * F + Wd} ${y0 + H} L${x0} ${y0 + H} Z`;
-      room.style.setProperty('--dmask', 'url("data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${Wi}" height="${Hi}" viewBox="0 0 ${Wi} ${Hi}"><path fill="#000" fill-rule="evenodd" d="M0 0 H${Wi} V${Hi} H0 Z ${hd}"/></svg>`) + '")'); } }
+    svg.querySelector('.e').setAttribute('d', path(.5)); svg.querySelector('.h').setAttribute('d', path(-.5)); svg.querySelector('.s').setAttribute('d', path(.5)); }
   new ResizeObserver(() => { shapeDeck(); const nw = tNarrow(); if (nw !== T.wasNarrow) { T.wasNarrow = nw; tidePhBar(); tideBot(); tideNow(); } }).observe($('#w-tide .ibody'));
   $('#w-tide').addEventListener('contextmenu', e => { const r = e.target.closest('[data-tsrcrow]'); if (!r) return; e.preventDefault(); tSrcMenu(r, r.dataset.tsrcrow); });
   $('#w-tide').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches?.('[data-tsrcf]')) $('#t-pane [data-tsrcconnect]')?.click(); });

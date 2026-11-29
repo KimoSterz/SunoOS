@@ -307,20 +307,19 @@ html.opaque body[data-mode="light"] .iwin, html.solidwin body[data-mode="light"]
    deck like the frame: --wfscale scales the alpha; Transparency off or
    'Windows take the transparency' off falls through to the kits' opaque fill.
    The deck also joins the frame's blur chain (scaled by --wbscale), so the
-   tracks scrolling beneath it frost exactly like the room's glass — the
-   layout stays the original one, and the island's own FACE is cut away under
-   the deck's exact shape (a mask shaped by shapeDeck), so the deck frosts the
-   same wallpaper the ring does instead of the island's opaque surface — no
-   more full-colour backing under it. The Up next pane keeps the details
-   pane's contract (8 from the edges) on the FULL height of the window, and
-   the ibody's 8px left padding was the frame before the island grew a top
-   margin — doubled since; gone. */
+   tracks scrolling beneath it frost like the room's glass. The deck is glass
+   over the WINDOW's own content, not over the room: the island's face stays
+   whole beneath it, so the wallpaper never leaks through the panel — what
+   shows through is the track list (and the rest of the window) sliding under
+   the glass. The Up next pane keeps the details pane's contract (8 from the
+   edges) on the FULL height of the window, and the ibody's 8px left padding
+   was the frame before the island grew a top margin — doubled since; gone. */
 html:not(.opaque):not(.solidwin) body[data-mode="dark"] .twin { --win: oklch(0.208 0.006 265 / calc(.72 * var(--wfscale, 1))); }
 html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .twin { --win: oklch(0.97 0.004 265 / calc(.66 * var(--wfscale, 1))); }
-/* With the island cut away, the deck's own fill would stack a second dark layer on the frame's face
-   (a folded alpha of ~.94 — the 'full-colour backing'). The face under the deck IS the frame's face:
-   the shape's fill steps aside and the same surface the ring shows frosts the deck. When transparency
-   is off the kits pin the frame solid, so the deck goes solid with it. The deck's own atmosphere —
+/* The deck's own fill would stack a second dark layer on the island's face (a folded alpha of ~.94
+   — the 'full-colour backing'), so the shape's fill steps aside: the deck's face is the island's
+   face, with the window's own content blurring beneath it. When transparency is off the kits pin
+   the frame solid, so the deck goes solid with it. The deck's own atmosphere —
    the playing hue's glow rising from the top corner and the soft shadow inside the boundary — was
    painted for an opaque deck; over clear glass it reads as a dark rectangle under the panel (worst at
    the corners), so both now follow the window's dial like the fill they decorate. */
@@ -332,7 +331,4 @@ html:not(.opaque):not(.solidwin) body[data-mat="solid"][data-mode="light"] .twin
 .twin .sleeve .cv { box-shadow: 0 0 0 .5px rgba(0,0,0,calc(.35 * var(--wfscale, 1))), 0 18px 34px -10px rgba(0,0,0,calc(.7 * var(--wfscale, 1))), 0 4px 10px rgba(0,0,0,calc(.35 * var(--wfscale, 1))); }
 html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
 .twin .ibody { padding-left: 0; }
-.twin:not(.tnarrow) .tmain { background: transparent; }
-.twin:not(.tnarrow) .tmain::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--isle); box-shadow: var(--isle-out);
-  -webkit-mask-image: var(--dmask, none); mask-image: var(--dmask, none); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .twin:not(.tnarrow) .tpane { margin: 8px; }
