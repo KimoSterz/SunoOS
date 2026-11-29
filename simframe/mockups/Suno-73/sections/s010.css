@@ -369,7 +369,7 @@ html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(cal
    colour. !important beats the old frost kit's white-gradient chip (s006). Specificity (0,7,2) —
    above s001's (0,6,0) light-frame pin for .pside .si.on. */
 html:not(.opaque):not(.solidwin) body .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
-  --chip-lift: 0;   /* the recorded +10-dial-points variant: .076 */
+  --chip-lift: -.076;   /* the chip is 10 DIAL POINTS more translucent than the window (the window dial moves an alfa by .0076 a point); the earlier variants are recorded here: 0 = the same transparency as the frame, .076 = the +10-points lift */
   -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5);
   -webkit-backdrop-filter: url(#suno-warp-chip) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: url(#suno-warp-chip) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
 html:not(.opaque):not(.solidwin) body[data-mode="dark"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
