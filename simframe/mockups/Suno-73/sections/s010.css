@@ -173,11 +173,16 @@ html.opaque .lshare { background: var(--float-solid) !important; -webkit-backdro
    like it does behind thick rounded glass. The #suno-warp filter (defs in the page and in the shell's
    shadow root; displacement map desktop/warp-map.png — neutral centre, edge-weighted radial bend sampling
    inward, full alpha as in the proven Chromium pattern) is chained BEFORE the blur, so the frost slider
-   still owns the frost and the bend owns the geometry. Every bend declaration is preceded by a plain-blur
-   twin: where url() filters are unsupported the twin survives and the glass just loses the bend. */
-html:not(.opaque) .win {
-  -webkit-backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--bscale))) saturate(1.5);
-  -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.5); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--bscale))) saturate(1.5); }
+   still owns the frost and the bend owns the geometry. The WINDOWS carry their own, stronger bend
+   (#suno-warp-win, the same map at twice the displacement) — the smooth wallpaper behind a whole window
+   reads the bend weaker than the sharp content behind a small island — and their frost follows the
+   window's own dial (--wbscale, the window-translucency slider, falling back to the global --bscale).
+   Every bend declaration is preceded by a plain-blur twin: where url() filters are unsupported the twin
+   survives and the glass just loses the bend. The selector matches the window-dial rule's weight
+   ((0,3,1), the plain-blur declaration above) — a tie the later bend block wins. */
+html:not(.opaque):not(.solidwin) .win {
+  -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5);
+  -webkit-backdrop-filter: url(#suno-warp-win) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: url(#suno-warp-win) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
 html:not(.opaque) .shelf {
   -webkit-backdrop-filter: blur(calc(30px * var(--bscale))) saturate(1.8); backdrop-filter: blur(calc(30px * var(--bscale))) saturate(1.8);
   -webkit-backdrop-filter: url(#suno-warp) blur(calc(30px * var(--bscale))) saturate(1.8); backdrop-filter: url(#suno-warp) blur(calc(30px * var(--bscale))) saturate(1.8); }
@@ -350,3 +355,27 @@ html:not(.opaque):not(.solidwin) .twin .deck { -webkit-backdrop-filter: blur(cal
 .twin.nowing .sleeve { opacity: 0; transform: translateY(-40px) scale(1.4); pointer-events: none; }
 .twin .ibody { padding-left: 0; }
 .twin:not(.tnarrow) .tpane { margin: 8px; }
+
+/* ═══ SunoOS 0.1: sidebar active buttons take glass ═══════════════════════════════════════════
+   The selected place in a sidebar (.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .trow.on) stops being a
+   flat chip and becomes a piece of the frame's own glass lifted one step: frosted and bent like
+   the in-window islands, over the window dial's blur (--wbscale). The "10 slider points" rule:
+   the window dial moves a surface's alfa by .0076 a point, so the chip paints at the frame's own
+   base alfa × (wfscale + .076) — at dial 100 that is dark .72 → .775 against the frame's .74.
+   The base alfa tracks the frame per state: dark .72, light frost .74 (the smoked frame both
+   share), light solid .78 (the cool grey). The chip keeps its lit rim (--chip-edge). Gated, so
+   Transparency off or 'Windows take the transparency' off drops the chips back to the kit's full
+   colour. !important beats the old frost kit's white-gradient chip (s006). Specificity (0,7,2) —
+   above s001's (0,6,0) light-frame pin for .pside .si.on. */
+html:not(.opaque):not(.solidwin) body .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
+  -webkit-backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5);
+  -webkit-backdrop-filter: url(#suno-warp) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); backdrop-filter: url(#suno-warp) blur(calc(24px * var(--wbscale, var(--bscale)))) saturate(1.5); }
+html:not(.opaque):not(.solidwin) body[data-mode="dark"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
+  background: oklch(0.405 0.008 265 / calc(.72 * (var(--wfscale, 1) + .076))) !important;
+  box-shadow: var(--chip-edge) !important; }
+html:not(.opaque):not(.solidwin) body[data-mat="frost"][data-mode="light"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
+  background: oklch(0.405 0.008 265 / calc(.74 * (var(--wfscale, 1) + .076))) !important;
+  box-shadow: var(--chip-edge) !important; }
+html:not(.opaque):not(.solidwin) body[data-mode="light"] .win :is(.pside, .cfside, .msidebar, .crside, .rail, .nside, .dpside, .vwside, .wxside, .lfside, .cside, .tside, .dskside, .mnside, .pnside, .tkside, .meside, .mpside, .ytside, .ckside) :is(.si.on, .ri.on, .crow.on, .crrow.on, .nrow.on, .nrow2.on, .trow.on) {
+  background: oklch(0.99 0.002 265 / calc(.78 * (var(--wfscale, 1) + .076))) !important;
+  box-shadow: var(--chip-edge) !important; }

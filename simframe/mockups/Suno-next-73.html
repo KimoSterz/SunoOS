@@ -32,6 +32,9 @@
 <body data-mode="dark">
 <!-- curved-glass refraction map: R bends X, G bends Y, both sample toward the middle, so edges compress like convex glass -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="suno-warp" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="desktop/warp-map.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="55" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<!-- the windows' own, stronger bend: same map, twice the displacement (the smooth wallpaper
+     behind a whole window reads the bend weaker than the sharp content behind a small island) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="suno-warp-win" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage href="desktop/warp-map.png" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 
 <div class="review" role="toolbar" aria-label="Review">
   <strong>Suno</strong><small>take seventy-three · SunoUI · Playground</small><span class="sp"></span>
